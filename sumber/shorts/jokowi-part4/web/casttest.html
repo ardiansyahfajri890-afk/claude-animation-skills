@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#9fc3e0}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});</script>
+<script type="module">
+import * as T from './toon.js';
+window.drawSheet = (list, cols = 8, cw = 300) => {
+  const ch = cw * 1000 / 600, rows = Math.ceil(list.length / cols), c = document.getElementById('c'), g = c.getContext('2d');
+  c.width = cols * cw; c.height = rows * ch;
+  g.fillStyle = '#9fc3e0'; g.fillRect(0, 0, c.width, c.height);
+  list.forEach((it, i) => {
+    const ox = (i % cols) * cw, oy = Math.floor(i / cols) * ch, k = cw / 600, s = it.s || 1;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = i % 2 ? '#a9cbe6' : '#9fc3e0'; g.fillRect(ox, oy, cw, ch);
+    g.fillStyle = '#c9b98f'; g.fillRect(ox, oy + ch * 0.975, cw, ch * 0.025);
+    g.setTransform(k * s, 0, 0, k * s, ox + cw / 2 - 300 * k * s, oy + ch * 0.975 - 975 * k * s);
+    const p = new T.Pen(g);
+    try { if (it.fx) T[it.fx](p, ...(it.args || [])); else T.personFront(p, it.who, it.o || {}); } catch (e) { console.log('ERR draw ' + (it.who || it.fx) + ': ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1a1a22'; g.font = 'bold 15px sans-serif'; g.fillText(it.label || it.who || it.fx, ox + 6, oy + 18);
+  });
+  return c.toDataURL('image/jpeg', 0.92);
+};
+window.ready = true;
+</script></body></html>

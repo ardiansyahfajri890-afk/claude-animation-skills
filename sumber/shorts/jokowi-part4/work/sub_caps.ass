@@ -1,0 +1,94 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter,92,&H00FFFFFF,&H00FFFFFF,&H00261724,&H80000000,-1,0,0,0,100,100,0,0,1,10,3,2,60,60,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.06,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}AWAL TAHUN 2012,
+Dialogue: 0,0:00:02.06,0:00:02.69,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI
+Dialogue: 0,0:00:02.69,0:00:03.52,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MEMAKAI MOBIL
+Dialogue: 0,0:00:03.52,0:00:04.40,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ESEMKA SEBAGAI
+Dialogue: 0,0:00:04.40,0:00:05.71,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MOBIL DINASNYA.
+Dialogue: 0,0:00:06.03,0:00:07.22,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MOBIL INI DIRAKIT
+Dialogue: 0,0:00:07.22,0:00:08.89,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OLEH ANAK-ANAK SMK.
+Dialogue: 0,0:00:09.04,0:00:09.55,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BERITANYA
+Dialogue: 0,0:00:09.55,0:00:10.50,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LANGSUNG RAMAI DI
+Dialogue: 0,0:00:10.50,0:00:11.41,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MANA-MANA.
+Dialogue: 0,0:00:11.63,0:00:12.55,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAMA PAK JOKOWI
+Dialogue: 0,0:00:12.55,0:00:13.53,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAKIN DIKENAL DI
+Dialogue: 0,0:00:13.53,0:00:14.98,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELURUH INDONESIA.
+Dialogue: 0,0:00:15.32,0:00:16.53,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DI TAHUN YANG SAMA,
+Dialogue: 0,0:00:16.53,0:00:17.59,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU JUGA MASUK
+Dialogue: 0,0:00:17.59,0:00:18.53,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TIGA BESAR WALI
+Dialogue: 0,0:00:18.53,0:00:20.07,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KOTA TERBAIK DUNIA.
+Dialogue: 0,0:00:20.40,0:00:20.92,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAH,
+Dialogue: 0,0:00:20.92,0:00:22.01,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAKTU ITU JAKARTA
+Dialogue: 0,0:00:22.01,0:00:22.92,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEDANG MENCARI
+Dialogue: 0,0:00:22.92,0:00:24.17,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUBERNUR BARU.
+Dialogue: 0,0:00:24.33,0:00:25.32,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DAN PAK JOKOWI
+Dialogue: 0,0:00:25.32,0:00:26.51,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIAJAK MAJU.
+Dialogue: 0,0:00:26.73,0:00:27.06,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU
+Dialogue: 0,0:00:27.06,0:00:27.66,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BERPASANGAN
+Dialogue: 0,0:00:27.66,0:00:28.92,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DENGAN PAK BASUKI,
+Dialogue: 0,0:00:28.92,0:00:29.45,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YANG BIASA
+Dialogue: 0,0:00:29.45,0:00:30.59,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIPANGGIL AHOK.
+Dialogue: 0,0:00:30.89,0:00:31.94,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CIRI KHAS MEREKA
+Dialogue: 0,0:00:31.94,0:00:32.85,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GAMPANG BANGET
+Dialogue: 0,0:00:32.85,0:00:33.79,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIKENALI.
+Dialogue: 0,0:00:33.94,0:00:35.32,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KEMEJA KOTAK-KOTAK.
+Dialogue: 0,0:00:35.55,0:00:37.13,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAPI LAWANNYA BERAT.
+Dialogue: 0,0:00:37.29,0:00:37.87,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUBERNUR YANG
+Dialogue: 0,0:00:37.87,0:00:38.92,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEDANG MENJABAT,
+Dialogue: 0,0:00:38.92,0:00:40.12,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK FAUZI BOWO.
+Dialogue: 0,0:00:40.38,0:00:41.67,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BANYAK YANG RAGU.
+Dialogue: 0,0:00:41.82,0:00:42.62,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MASA WALI KOTA
+Dialogue: 0,0:00:42.62,0:00:43.48,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DARI KOTA KECIL
+Dialogue: 0,0:00:43.48,0:00:44.29,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BISA MENANG DI
+Dialogue: 0,0:00:44.29,0:00:45.15,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}IBU KOTA?
+Dialogue: 0,0:00:45.47,0:00:46.55,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PUTARAN PERTAMA,
+Dialogue: 0,0:00:46.55,0:00:47.93,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI UNGGUL.
+Dialogue: 0,0:00:48.11,0:00:49.26,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAPI BELUM CUKUP,
+Dialogue: 0,0:00:49.26,0:00:50.22,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI HARUS LANJUT
+Dialogue: 0,0:00:50.22,0:00:51.54,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KE PUTARAN KEDUA.
+Dialogue: 0,0:00:51.77,0:00:52.54,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DAN DI PUTARAN
+Dialogue: 0,0:00:52.54,0:00:53.05,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KEDUA,
+Dialogue: 0,0:00:53.05,0:00:54.49,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU MENANG LAGI.
+Dialogue: 0,0:00:54.74,0:00:55.60,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TANGGAL LIMA
+Dialogue: 0,0:00:55.60,0:00:57.14,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELAS OKTOBER 2012,
+Dialogue: 0,0:00:57.14,0:00:58.32,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI RESMI
+Dialogue: 0,0:00:58.32,0:00:59.57,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI GUBERNUR DKI
+Dialogue: 0,0:00:59.57,0:01:00.50,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JAKARTA.
+Dialogue: 0,0:01:00.83,0:01:01.73,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DI JAKARTA,
+Dialogue: 0,0:01:01.73,0:01:02.34,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KEBIASAANNYA
+Dialogue: 0,0:01:02.34,0:01:03.45,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ENGGAK BERUBAH.
+Dialogue: 0,0:01:03.58,0:01:04.30,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU TETAP
+Dialogue: 0,0:01:04.30,0:01:05.08,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BLUSUKAN,
+Dialogue: 0,0:01:05.08,0:01:05.54,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MASUK KE
+Dialogue: 0,0:01:05.54,0:01:06.44,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GANG-GANG SEMPIT
+Dialogue: 0,0:01:06.44,0:01:07.36,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DAN PASAR.
+Dialogue: 0,0:01:07.61,0:01:08.30,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU JUGA
+Dialogue: 0,0:01:08.30,0:01:09.37,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MELUNCURKAN KARTU
+Dialogue: 0,0:01:09.37,0:01:10.44,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JAKARTA SEHAT DAN
+Dialogue: 0,0:01:10.44,0:01:11.25,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KARTU JAKARTA
+Dialogue: 0,0:01:11.25,0:01:12.04,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PINTAR,
+Dialogue: 0,0:01:12.06,0:01:12.75,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SUPAYA WARGA
+Dialogue: 0,0:01:12.75,0:01:13.39,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEBIH MUDAH
+Dialogue: 0,0:01:13.39,0:01:14.90,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BEROBAT DAN SEKOLAH.
+Dialogue: 0,0:01:15.18,0:01:16.39,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DARI TUKANG KAYU,
+Dialogue: 0,0:01:16.39,0:01:17.63,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI WALI KOTA,
+Dialogue: 0,0:01:17.65,0:01:18.51,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEKARANG JADI
+Dialogue: 0,0:01:18.51,0:01:20.06,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GUBERNUR IBU KOTA.
+Dialogue: 0,0:01:20.34,0:01:21.31,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAPI BELUM GENAP
+Dialogue: 0,0:01:21.31,0:01:22.17,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DUA TAHUN,
+Dialogue: 0,0:01:22.17,0:01:23.19,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MUNCUL KABAR YANG
+Dialogue: 0,0:01:23.19,0:01:24.56,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEBIH BESAR LAGI.
+Dialogue: 0,0:01:24.84,0:01:25.69,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KIRA-KIRA,
+Dialogue: 0,0:01:25.69,0:01:26.43,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KE MANA LANGKAH
+Dialogue: 0,0:01:26.43,0:01:26.93,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI
+Dialogue: 0,0:01:26.93,0:01:27.80,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SELANJUTNYA?

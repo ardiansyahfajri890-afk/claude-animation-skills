@@ -1,0 +1,389 @@
+{
+ "duration": 87.7975,
+ "frames30": 2634,
+ "source": "silence-align (cost 2.49)",
+ "segments": [
+  [
+   0.0,
+   1.803424
+  ],
+  [
+   2.054762,
+   5.355941
+  ],
+  [
+   6.031859,
+   7.760816
+  ],
+  [
+   7.899615,
+   8.542109
+  ],
+  [
+   9.039932,
+   11.062585
+  ],
+  [
+   11.626553,
+   14.627619
+  ],
+  [
+   15.32,
+   16.347778
+  ],
+  [
+   16.527143,
+   17.371519
+  ],
+  [
+   17.557982,
+   19.721247
+  ],
+  [
+   20.400635,
+   20.737143
+  ],
+  [
+   20.918345,
+   21.288617
+  ],
+  [
+   21.411474,
+   23.821293
+  ],
+  [
+   24.33415,
+   26.156712
+  ],
+  [
+   26.733855,
+   28.648231
+  ],
+  [
+   28.920726,
+   30.240045
+  ],
+  [
+   30.894014,
+   33.437302
+  ],
+  [
+   33.937007,
+   34.965283
+  ],
+  [
+   35.553832,
+   36.777732
+  ],
+  [
+   37.285896,
+   38.587937
+  ],
+  [
+   38.920975,
+   39.770204
+  ],
+  [
+   40.378231,
+   41.321043
+  ],
+  [
+   41.816553,
+   44.803039
+  ],
+  [
+   45.4661,
+   46.403923
+  ],
+  [
+   46.551088,
+   47.574898
+  ],
+  [
+   48.113696,
+   48.914014
+  ],
+  [
+   49.256531,
+   51.18542
+  ],
+  [
+   51.767937,
+   52.872222
+  ],
+  [
+   53.053764,
+   54.135782
+  ],
+  [
+   54.741723,
+   56.961859
+  ],
+  [
+   57.143719,
+   60.151678
+  ],
+  [
+   60.827596,
+   61.613243
+  ],
+  [
+   61.733719,
+   63.10449
+  ],
+  [
+   63.575147,
+   64.85195
+  ],
+  [
+   65.085283,
+   66.271315
+  ],
+  [
+   66.392676,
+   67.006417
+  ],
+  [
+   67.604535,
+   70.029887
+  ],
+  [
+   70.17873,
+   71.694059
+  ],
+  [
+   72.05678,
+   74.548866
+  ],
+  [
+   75.181973,
+   76.23805
+  ],
+  [
+   76.395283,
+   77.279206
+  ],
+  [
+   77.652562,
+   79.707664
+  ],
+  [
+   80.345351,
+   81.905737
+  ],
+  [
+   82.167029,
+   84.213946
+  ],
+  [
+   84.835578,
+   85.430726
+  ],
+  [
+   85.686916,
+   87.525102
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Awal tahun 2012,",
+   "s": 0.0,
+   "e": 1.803
+  },
+  {
+   "text": "Pak Jokowi memakai mobil Esemka sebagai mobil dinasnya.",
+   "s": 2.055,
+   "e": 5.356
+  },
+  {
+   "text": "Mobil ini dirakit oleh anak-anak SMK.",
+   "s": 6.032,
+   "e": 8.542
+  },
+  {
+   "text": "Beritanya langsung ramai di mana-mana.",
+   "s": 9.04,
+   "e": 11.063
+  },
+  {
+   "text": "Nama Pak Jokowi makin dikenal di seluruh Indonesia.",
+   "s": 11.627,
+   "e": 14.628
+  },
+  {
+   "text": "Di tahun yang sama,",
+   "s": 15.32,
+   "e": 16.348
+  },
+  {
+   "text": "beliau juga masuk tiga besar wali kota terbaik dunia.",
+   "s": 16.527,
+   "e": 19.721
+  },
+  {
+   "text": "Nah,",
+   "s": 20.401,
+   "e": 20.737
+  },
+  {
+   "text": "waktu itu Jakarta sedang mencari gubernur baru.",
+   "s": 20.918,
+   "e": 23.821
+  },
+  {
+   "text": "Dan Pak Jokowi diajak maju.",
+   "s": 24.334,
+   "e": 26.157
+  },
+  {
+   "text": "Beliau berpasangan dengan Pak Basuki,",
+   "s": 26.734,
+   "e": 28.648
+  },
+  {
+   "text": "yang biasa dipanggil Ahok.",
+   "s": 28.921,
+   "e": 30.24
+  },
+  {
+   "text": "Ciri khas mereka gampang banget dikenali.",
+   "s": 30.894,
+   "e": 33.437
+  },
+  {
+   "text": "Kemeja kotak-kotak.",
+   "s": 33.937,
+   "e": 34.965
+  },
+  {
+   "text": "Tapi lawannya berat.",
+   "s": 35.554,
+   "e": 36.778
+  },
+  {
+   "text": "Gubernur yang sedang menjabat,",
+   "s": 37.286,
+   "e": 38.588
+  },
+  {
+   "text": "Pak Fauzi Bowo.",
+   "s": 38.921,
+   "e": 39.77
+  },
+  {
+   "text": "Banyak yang ragu.",
+   "s": 40.378,
+   "e": 41.321
+  },
+  {
+   "text": "Masa wali kota dari kota kecil bisa menang di ibu kota?",
+   "s": 41.817,
+   "e": 44.803
+  },
+  {
+   "text": "Putaran pertama,",
+   "s": 45.466,
+   "e": 46.404
+  },
+  {
+   "text": "Pak Jokowi unggul.",
+   "s": 46.551,
+   "e": 47.575
+  },
+  {
+   "text": "Tapi belum cukup,",
+   "s": 48.114,
+   "e": 48.914
+  },
+  {
+   "text": "jadi harus lanjut ke putaran kedua.",
+   "s": 49.257,
+   "e": 51.185
+  },
+  {
+   "text": "Dan di putaran kedua,",
+   "s": 51.768,
+   "e": 52.872
+  },
+  {
+   "text": "beliau menang lagi.",
+   "s": 53.054,
+   "e": 54.136
+  },
+  {
+   "text": "Tanggal lima belas Oktober 2012,",
+   "s": 54.742,
+   "e": 56.962
+  },
+  {
+   "text": "Pak Jokowi resmi jadi Gubernur DKI Jakarta.",
+   "s": 57.144,
+   "e": 60.152
+  },
+  {
+   "text": "Di Jakarta,",
+   "s": 60.828,
+   "e": 61.613
+  },
+  {
+   "text": "kebiasaannya enggak berubah.",
+   "s": 61.734,
+   "e": 63.104
+  },
+  {
+   "text": "Beliau tetap blusukan,",
+   "s": 63.575,
+   "e": 64.852
+  },
+  {
+   "text": "masuk ke gang-gang sempit dan pasar.",
+   "s": 65.085,
+   "e": 67.006
+  },
+  {
+   "text": "Beliau juga meluncurkan Kartu Jakarta Sehat dan Kartu Jakarta Pintar,",
+   "s": 67.605,
+   "e": 71.694
+  },
+  {
+   "text": "supaya warga lebih mudah berobat dan sekolah.",
+   "s": 72.057,
+   "e": 74.549
+  },
+  {
+   "text": "Dari tukang kayu,",
+   "s": 75.182,
+   "e": 76.238
+  },
+  {
+   "text": "jadi wali kota,",
+   "s": 76.395,
+   "e": 77.279
+  },
+  {
+   "text": "sekarang jadi gubernur ibu kota.",
+   "s": 77.653,
+   "e": 79.708
+  },
+  {
+   "text": "Tapi belum genap dua tahun,",
+   "s": 80.345,
+   "e": 81.906
+  },
+  {
+   "text": "muncul kabar yang lebih besar lagi.",
+   "s": 82.167,
+   "e": 84.214
+  },
+  {
+   "text": "Kira-kira,",
+   "s": 84.836,
+   "e": 85.431
+  },
+  {
+   "text": "ke mana langkah Pak Jokowi selanjutnya?",
+   "s": 85.687,
+   "e": 87.525
+  }
+ ]
+}
