@@ -53,7 +53,8 @@ python3 ../../tanda/cekpojok.py stills/v1 work/pojok.jpg 3      # pratinjau tiap
 python3 ../../tanda/cekpojok.py frames work/pojok.jpg 30        # render penuh
 ```
 
-Part 1-4 dibuat sebelum ada cap dan dikirim tanpa cap. Kalau Part 4 dicap di posisi ini, cap menimpa (nomor frame
+Part 1-4 dibuat sebelum ada cap dan dikirim tanpa cap. User memutuskan (9 Desember 2026) cap hanya untuk part
+berikutnya, jadi Part 1-4 tidak diekspor ulang. Sebagai catatan: kalau Part 4 dicap di posisi ini, cap menimpa (nomor frame
 kira-kira, dari lembar tiap 30 frame): sudut panel peta (360-450), kalender (480 dan 1650-1710), bendera (660 dan
 1260-1320), sudut panel grafik (1380-1620), kartu Jakarta Sehat (2070-2130) dan palang hijau Puskesmas (2160-2190).
 
