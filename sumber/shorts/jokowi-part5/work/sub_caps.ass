@@ -1,0 +1,107 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Inter,92,&H00FFFFFF,&H00FFFFFF,&H00261724,&H80000000,-1,0,0,0,100,100,0,0,1,10,3,2,60,60,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.12,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KALIAN TAHU ENGGAK?
+Dialogue: 0,0:00:01.32,0:00:01.94,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELUM GENAP DUA
+Dialogue: 0,0:00:01.94,0:00:03.55,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAHUN JADI GUBERNUR,
+Dialogue: 0,0:00:03.55,0:00:04.36,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI DAPAT
+Dialogue: 0,0:00:04.36,0:00:05.42,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TUGAS YANG JAUH
+Dialogue: 0,0:00:05.42,0:00:06.35,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEBIH BESAR.
+Dialogue: 0,0:00:06.71,0:00:07.08,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KITA LANJUT
+Dialogue: 0,0:00:07.08,0:00:07.95,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}CERITANYA.
+Dialogue: 0,0:00:08.29,0:00:08.77,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TANGGAL EMPAT
+Dialogue: 0,0:00:08.77,0:00:10.70,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELAS MARET 2014,
+Dialogue: 0,0:00:10.70,0:00:11.54,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU DITUNJUK
+Dialogue: 0,0:00:11.54,0:00:13.10,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI CALON PRESIDEN.
+Dialogue: 0,0:00:13.37,0:00:14.12,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KABAR ITU BELIAU
+Dialogue: 0,0:00:14.12,0:00:14.94,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SAMPAIKAN WAKTU
+Dialogue: 0,0:00:14.94,0:00:15.84,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BLUSUKAN DI RUMAH
+Dialogue: 0,0:00:15.84,0:00:16.72,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SI PITUNG,
+Dialogue: 0,0:00:16.72,0:00:17.86,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JAKARTA UTARA.
+Dialogue: 0,0:00:17.96,0:00:18.96,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DI SANA,
+Dialogue: 0,0:00:18.96,0:00:19.86,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU MENCIUM
+Dialogue: 0,0:00:19.86,0:00:21.23,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BENDERA MERAH PUTIH.
+Dialogue: 0,0:00:21.51,0:00:22.00,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PASANGANNYA
+Dialogue: 0,0:00:22.00,0:00:22.95,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ADALAH PAK JUSUF
+Dialogue: 0,0:00:22.95,0:00:23.68,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KALLA,
+Dialogue: 0,0:00:23.68,0:00:24.10,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YANG BIASA
+Dialogue: 0,0:00:24.10,0:00:25.83,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DIPANGGIL PAK JK.
+Dialogue: 0,0:00:26.10,0:00:26.80,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LAWANNYA CUMA
+Dialogue: 0,0:00:26.80,0:00:28.09,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SATU PASANGAN.
+Dialogue: 0,0:00:28.26,0:00:28.72,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK PRABOWO
+Dialogue: 0,0:00:28.72,0:00:30.00,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SUBIANTO DAN PAK
+Dialogue: 0,0:00:30.00,0:00:31.26,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HATTA RAJASA.
+Dialogue: 0,0:00:31.49,0:00:32.18,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI DAN
+Dialogue: 0,0:00:32.18,0:00:33.04,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JK DAPAT
+Dialogue: 0,0:00:33.04,0:00:34.49,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NOMOR URUT DUA.
+Dialogue: 0,0:00:34.65,0:00:35.35,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MAKANYA,
+Dialogue: 0,0:00:35.46,0:00:36.20,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PARA PENDUKUNGNYA
+Dialogue: 0,0:00:36.20,0:00:36.78,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KOMPAK
+Dialogue: 0,0:00:36.78,0:00:37.52,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MENGACUNGKAN DUA
+Dialogue: 0,0:00:37.52,0:00:38.25,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JARI.
+Dialogue: 0,0:00:38.59,0:00:39.30,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TANGGAL SEMBILAN
+Dialogue: 0,0:00:39.30,0:00:40.91,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JULI 2014,
+Dialogue: 0,0:00:40.91,0:00:41.74,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RAKYAT INDONESIA
+Dialogue: 0,0:00:41.74,0:00:42.75,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MEMILIH.
+Dialogue: 0,0:00:43.00,0:00:43.52,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LEBIH DARI
+Dialogue: 0,0:00:43.52,0:00:44.30,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SERATUS TIGA
+Dialogue: 0,0:00:44.30,0:00:45.22,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PULUH JUTA SUARA
+Dialogue: 0,0:00:45.22,0:00:45.91,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MASUK.
+Dialogue: 0,0:00:46.12,0:00:47.19,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}HASILNYA KETAT.
+Dialogue: 0,0:00:47.44,0:00:48.16,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI DAN
+Dialogue: 0,0:00:48.16,0:00:49.33,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JK MENANG,
+Dialogue: 0,0:00:49.33,0:00:50.13,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DENGAN LIMA PULUH
+Dialogue: 0,0:00:50.13,0:00:51.53,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TIGA PERSEN SUARA.
+Dialogue: 0,0:00:51.80,0:00:52.47,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TANGGAL DUA PULUH
+Dialogue: 0,0:00:52.47,0:00:54.33,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}OKTOBER 2014,
+Dialogue: 0,0:00:54.33,0:00:55.32,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK JOKOWI RESMI
+Dialogue: 0,0:00:55.32,0:00:56.04,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DILANTIK JADI
+Dialogue: 0,0:00:56.04,0:00:56.48,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRESIDEN
+Dialogue: 0,0:00:56.48,0:00:57.22,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}INDONESIA YANG
+Dialogue: 0,0:00:57.22,0:00:58.13,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KETUJUH.
+Dialogue: 0,0:00:58.41,0:00:59.51,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SESUDAH ITU,
+Dialogue: 0,0:00:59.51,0:01:00.24,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELIAU DIARAK
+Dialogue: 0,0:01:00.24,0:01:01.12,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}NAIK KERETA KUDA
+Dialogue: 0,0:01:01.12,0:01:02.46,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DARI BUNDARAN HI
+Dialogue: 0,0:01:02.46,0:01:03.59,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MENUJU ISTANA.
+Dialogue: 0,0:01:03.86,0:01:04.60,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}RIBUAN WARGA
+Dialogue: 0,0:01:04.60,0:01:05.40,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MENYAMBUT DI
+Dialogue: 0,0:01:05.40,0:01:06.43,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEPANJANG JALAN.
+Dialogue: 0,0:01:06.72,0:01:07.36,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KURSI GUBERNUR
+Dialogue: 0,0:01:07.36,0:01:07.88,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JAKARTA
+Dialogue: 0,0:01:07.88,0:01:08.74,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DITERUSKAN OLEH
+Dialogue: 0,0:01:08.74,0:01:09.60,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}WAKILNYA,
+Dialogue: 0,0:01:09.60,0:01:10.31,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PAK AHOK.
+Dialogue: 0,0:01:10.56,0:01:11.84,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DARI TUKANG KAYU,
+Dialogue: 0,0:01:11.84,0:01:13.06,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI WALI KOTA,
+Dialogue: 0,0:01:13.06,0:01:14.11,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}JADI GUBERNUR,
+Dialogue: 0,0:01:14.11,0:01:14.68,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}SEKARANG JADI
+Dialogue: 0,0:01:14.68,0:01:15.76,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRESIDEN.
+Dialogue: 0,0:01:16.00,0:01:16.46,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BANYAK YANG
+Dialogue: 0,0:01:16.46,0:01:17.20,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MENYEBUT BELIAU
+Dialogue: 0,0:01:17.20,0:01:18.08,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRESIDEN PERTAMA
+Dialogue: 0,0:01:18.08,0:01:19.06,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}YANG BUKAN DARI
+Dialogue: 0,0:01:19.06,0:01:19.72,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KALANGAN ELITE
+Dialogue: 0,0:01:19.72,0:01:20.48,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}POLITIK ATAU
+Dialogue: 0,0:01:20.48,0:01:21.37,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MILITER.
+Dialogue: 0,0:01:21.65,0:01:22.66,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}TAPI CERITANYA
+Dialogue: 0,0:01:22.66,0:01:23.72,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}BELUM SELESAI.
+Dialogue: 0,0:01:23.96,0:01:24.68,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}MEMIMPIN LEBIH
+Dialogue: 0,0:01:24.68,0:01:25.43,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}DARI DUA RATUS
+Dialogue: 0,0:01:25.43,0:01:26.36,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}LIMA PULUH JUTA
+Dialogue: 0,0:01:26.36,0:01:26.98,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ORANG ITU ENGGAK
+Dialogue: 0,0:01:26.98,0:01:28.01,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}GAMPANG.
+Dialogue: 0,0:01:28.25,0:01:29.05,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KIRA-KIRA,
+Dialogue: 0,0:01:29.06,0:01:29.68,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}APA YANG PERTAMA
+Dialogue: 0,0:01:29.68,0:01:30.22,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KALI BELIAU
+Dialogue: 0,0:01:30.22,0:01:30.96,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}KERJAKAN SEBAGAI
+Dialogue: 0,0:01:30.96,0:01:31.79,S,,0,0,0,,{\fscx88\fscy88\t(0,90,\fscx100\fscy100)}PRESIDEN?

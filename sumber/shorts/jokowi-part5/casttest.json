@@ -1,0 +1,6 @@
+[{"who":"presJas","o":{"expr":"smile"}},{"who":"presJas","o":{"expr":"grin","R":"wave","wv":1}},{"who":"jk","o":{"expr":"smile"}},{"who":"jkJas","o":{"expr":"grin"}},
+ {"who":"prabowo","o":{"expr":"smile","R":"wave"}},{"who":"hatta","o":{"expr":"smile"}},
+ {"who":"gubKerja","o":{"expr":"smile_closed","kiss":1,"L":"lick","R":"lick","headTilt":0}},{"who":"gubKerja","o":{"expr":"grin","R":"dua"}},{"who":"jk","o":{"expr":"laugh","L":"dua"}},
+ {"who":"warga1","o":{"expr":"grin","R":"pointUp","tinta":1}},{"who":"kusir","o":{"expr":"smile","R":"hold","L":"hold"}},{"who":"kpps","o":{"expr":"smile"}},
+ {"who":"politisi","o":{"expr":"smile","L":"cross","R":"cross"}},{"who":"jenderal","o":{"expr":"firm"}},{"who":"warga4","o":{"expr":"laugh","R":"up","propR":"bendera"}},{"who":"warga5","o":{"expr":"grin","L":"up","propL":"bendera"}},
+ {"who":"anakSD","o":{"expr":"laugh","R":"up","propR":"bendera"}},{"who":"ahokWagub","o":{"expr":"grin"}}]

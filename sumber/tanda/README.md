@@ -74,7 +74,8 @@ kira-kira, dari lembar tiap 30 frame): sudut panel peta (360-450), kalender (480
 - `final.sh` tanpa `CAP`: stream video dan audio ketiga versi sama persis (MD5) dengan `final.sh` lama, diuji pada 60 frame Part 4.
 - `final.sh` dengan `CAP`: audio tidak berubah. Di luar cap, selisih terhadap frame asli sama dengan encode tanpa cap. Di dalam cap tidak ada pergeseran warna (selisih rata-rata per kanal di bawah 1 dari 255 terhadap tempelan acuan).
 - `capmp4.sh`: diuji pada potongan 3 detik versi ringan Part 4; audio tersalin utuh (MD5 sama).
-- Belum diuji: encode penuh satu part dengan cap, dan tampilan cap di aplikasi TikTok, Instagram dan YouTube.
+- Part 5 (2754 frame) di-encode penuh dengan cap pada 9 Desember 2026 dan dikirim ke user; lembar `cekpojok.py` diperiksa sebelum encode. Satu tabrakan dibiarkan: di adegan TPS jarak dekat cap menimpa sudut papan "TPS 01" (tulisannya tidak tertutup).
+- Belum diuji: tampilan cap di aplikasi TikTok, Instagram dan YouTube.
 
 ## Membuat ulang
 

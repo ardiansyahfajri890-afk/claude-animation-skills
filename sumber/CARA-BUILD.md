@@ -1,8 +1,11 @@
-# Cara build seri kartun Pak Jokowi (bahan Part 4)
+# Cara build seri kartun Pak Jokowi (bahan Part 4 dan Part 5)
 
 Folder ini berisi bahan sumber Part 4 "Dari Solo ke Jakarta" (87,8 detik, 2634 frame, 1080x1920, 30 fps).
 Untuk part baru: salin `shorts/jokowi-part4` menjadi proyek baru, lalu ganti adegan, suara dan musiknya.
 Tokoh, wajah stensil Pak Jokowi, semua latar Part 1-4, gaya subtitle dan musik gamelan sudah ada di sini.
+
+Bahan Part 5 "Jalan Menuju Istana" ada di `shorts/jokowi-part5`. Untuk part baru, salin Part 5 (bukan Part 4): isinya
+semua tokoh dan set Part 1-4 ditambah yang baru, dan potongan shot-nya mengikuti rekaman. Lihat bagian "Part 5" di bawah.
 
 Diuji 9 Desember 2026 dari salinan bersih folder ini: `toon.js`, `story.js`, `phrases.json`, `sub_caps.ass` dan
 `mix_raw.wav` terbangun sama persis dengan yang dipakai untuk video Part 4, dan frame uji identik piksel demi piksel
@@ -134,6 +137,61 @@ narasi, turun otomatis saat ada suara), efek -34,4 dB setelah ditahan paling tin
 - **Frame.** `frames/` harus berurutan dari `f0000.jpg` tanpa lubang: `ls frames | wc -l` harus sama dengan TOTAL.
 - **Error render.** Baris `ERR` atau `page error` berarti `main.js` atau `story.js` melempar error; `check4.mjs` menangkap sebagian besar lebih dulu.
 - Python yang membaca file kiriman atau unduhan dijalankan dengan `-I`.
+
+## Part 5 (`shorts/jokowi-part5`)
+
+Bahan sumber Part 5 "Jalan Menuju Istana" (91,8 detik, 2754 frame, 1080x1920, 30 fps), dikirim ke user 9 Desember 2026
+dengan cap logo. Tiga videonya ada di `video/jokowi-part5/`.
+
+Diuji 9 Desember 2026 dari salinan bersih folder ini: `work/cues.json`, `web/toon.js`, `web/story.js`, `work/sfx.json` dan
+`work/sub_caps.ass` terbangun sama persis dengan yang dipakai untuk video. Render, `audio.py` dan encode belum diulang dari
+salinan bersih (narasinya tidak disertakan).
+
+```bash
+cd sumber/shorts/jokowi-part5
+export PATH="/nix/var/nix/profiles/default/bin:$PATH"
+# symlink Playwright seperti langkah 1 di atas, lalu:
+HF_HUB_DISABLE_XET=1 python3 asr_np.py voice.mp3 work/asr5.json small id    # transkrip Whisper + waktu per kata
+python3 asr2timing.py voice.mp3 script_rec.txt work/asr5.json                # -> work/words.json + work/phrases.json
+python3 mkcues.py                                                             # -> work/cues.json (batas shot + frame tiap kata)
+bash build.sh && python3 asm5.py && node check5.mjs work/sfx.json            # story.js + daftar bunyi untuk audio.py
+bash ../../shorts-src/fullrender.sh "$PWD" 2754 4                             # sekitar 10 menit dengan 4 proses
+MASTER_DB=1.4 python3 audio.py && python3 mksub.py
+python3 ../../tanda/cekpojok.py frames work/pojok.jpg 30                      # pojok kiri atas harus kosong
+CAP=../../tanda/cap-video.png bash final.sh
+bash ../../shorts-src/gainfix.sh "$PWD" 0.7 out/Jalan-Menuju-Istana.mp4 out/Jalan-Menuju-Istana-subtitle.mp4 out/Jalan-Menuju-Istana-ringan.mp4
+```
+
+Hasil akhir Part 5: -13,9 LUFS, peak -3,8 dBFS (sesudah loudnorm -14,6 LUFS, gain akhir +0,7 dB).
+
+Yang berbeda dari Part 4:
+
+- **Potongan shot mengikuti rekaman.** `mkcues.py` (daftar `SHOTS` = id, lampu, kata pembuka) membaca timing narasi dan menulis
+  `work/cues.json`. `asm5.py` menaruhnya di penanda `/*CUES*/null` di `head5.js`. Di `body5.js`, `R('shot')` memberi rentang
+  shot dan `wf('shot', 'kata')` frame mulai sebuah kata, jadi rekaman baru menggeser semua adegan tanpa mengetik ulang nomor frame.
+  `check5.mjs` mencetak kata yang dicari adegan tetapi tidak ada di rekaman.
+- **Bunyi mengikuti gambar.** Adegan memanggil `snd(jenis, frame, gain)`. `node check5.mjs work/sfx.json` menulis daftarnya dan
+  `audio.py` membacanya, jadi jalankan `check5.mjs` setiap kali `body5.js` berubah, sebelum `audio.py`. `audio.py` mencetak
+  `UNKNOWN SOUND KINDS` kalau ada jenis bunyi yang belum dikenalnya.
+- **Timing dari Whisper.** `asr.py` gagal di sesi 9 Desember 2026 (`open() got an unexpected keyword argument 'metadata_errors'`,
+  dari PyAV), jadi dipakai `asr_np.py`: audio dibaca ffmpeg lalu diberikan ke faster-whisper sebagai array. `asr2timing.py`
+  menyelaraskan kata Whisper ke kata naskah. Whisper memendekkan angka yang ditulis dengan digit ("2014"), jadi kelompok angka
+  dan kata sesudahnya dibagi ulang menurut suku kata, dan awal/akhir frasa ditempelkan ke jeda bicara. Tetap cek tiap tanggal.
+- **Sebelum rekaman datang.** `python3 fake_timing.py script_rec.txt` membuat timing sementara dari naskah (5,8 suku kata per
+  detik), cukup untuk merancang adegan dan pratinjau. Sesudah rekaman datang, ulangi dari `asr_np.py`.
+- **Subtitle.** `mksub.py` memotong tiap frasa per kata (paling banyak 17 karakter) dan memulai tiap potongan tepat di kata pertamanya.
+- **Tokoh baru** di `web/indo.js`: `presJas` (Pak Jokowi berjas dan berpeci), `jk`, `jkJas`, `prabowo`, `hatta`, `kpps`, `kusir`,
+  `politisi`, `jenderal`, `warga4`, `warga5`. Pose lengan baru: `dua` dan `duaUp` (salam dua jari). Properti baru: `bendera`.
+- **Set baru** di `web/main.js`: `pitung` (Rumah Si Pitung), `tps`, `senayan` (gedung MPR/DPR), `thamrin` (Bundaran HI),
+  `istana` (Istana Merdeka). Sumbernya `sets5.js`, sudah ditempel di `main.js` di bawah penanda `// =============== Part 5 sets`;
+  kalau `sets5.js` diubah, salin lagi isinya ke sana.
+- **Kartu baru** di `cards5.js`: `kudaC`, `crowdC`, `garudaC`, `kotak5C`, `nomorC`, `suratC`, `petaN`.
+- **Alat bantu.** `casttest.mjs` + `casttest.json` (lembar tokoh), `settest_head.js` + `settest_body.js` (cerita uji untuk melihat tiap set).
+- **Cap logo.** Part 5 adalah part pertama yang dicap. Beberapa kartu, kalender, peta dan bendera digeser supaya pojok kiri atas
+  kosong. Satu yang dibiarkan: di adegan TPS jarak dekat (sekitar frame 1230-1284) cap menimpa sudut papan "TPS 01" dan
+  umbul-umbulnya; tulisannya tidak tertutup.
+
+Tidak disertakan untuk Part 5: `voice.mp3`, `frames/`, `stills/`, `out/`, `mix*.wav`, `node_modules`, dan berkas cadangan (`*.bak*`).
 
 ## Yang tidak disertakan
 
