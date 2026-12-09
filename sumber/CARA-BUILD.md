@@ -19,8 +19,9 @@ dengan frame video yang dikirim.
 | `shorts/jokowi-part4/final.sh` | Encode tiga versi + QA. |
 | `shorts/jokowi-part4/` lainnya | `render.mjs` (render frame), `check4.mjs` (cek logika semua frame tanpa menggambar), `proj.mjs` + `projrun.mjs` (posisi titik dunia di layar), `sheet.py`, `timing.py`, `build.sh`, `script.txt` (naskah lengkap), `script_rec.txt` (yang benar-benar direkam, tanpa paragraf pembuka). |
 | `shorts/jokowi-part4/work/` | `phrases.json` + `words.json` (timing narasi), `asr_small.json` (transkrip Whisper), `sub_caps.ass`, `stats.py` (statistik keseimbangan efek). |
-| `shorts-src/` | Alat bersama: `fullrender.sh`, `loudnorm2.sh`, `gainfix.sh`, `el2timing.py`, `asr.py`, `trace.py`, `castpick.mjs`, `sheetsb.py`, `headsheet.py`, `audiocheck.py`. |
+| `shorts-src/` | Alat bersama: `fullrender.sh`, `loudnorm2.sh`, `gainfix.sh`, `capmp4.sh`, `el2timing.py`, `asr.py`, `trace.py`, `castpick.mjs`, `sheetsb.py`, `headsheet.py`, `audiocheck.py`. |
 | `wajah/` | `referensi-dari-user.jpg` (gambar stensil kiriman user), `trace.json` (hasil `trace.py`), `stencil.js` (potongan kode wajah; sudah ada di `indo.js`), `wajah-baru-pak-jokowi.jpg` (contoh ekspresi). |
+| `tanda/` | Logo seri pilihan user ("Peci") dan cap video untuk pojok kiri atas: `logo-profil.png`, `logo-bulat.png`, `cap-video.png`, pembuatnya, dan `cekpojok.py`. Mulai Part 5 setiap video memakai cap ini. Lihat `tanda/README.md`. |
 | `LICENSE-claude-animated-shorts.txt` | Lisensi MIT untuk `toonbase.js`. |
 
 Pertahankan susunan `shorts/<proyek>/` bersebelahan dengan `shorts-src/`: `final.sh` memanggil `../../shorts-src/loudnorm2.sh`.
@@ -70,7 +71,10 @@ python3 work/stats.py; python3 ../../shorts-src/audiocheck.py   # keseimbangan s
 python3 mksub.py
 
 # 8. Encode tiga versi + QA (untuk judul baru, ubah baris V= di final.sh)
-bash final.sh
+bash final.sh                                      # Part 4 dikirim begini, tanpa cap logo
+# Mulai Part 5, dengan cap logo di pojok kiri atas (lihat tanda/README.md):
+#    python3 ../../tanda/cekpojok.py frames work/pojok.jpg 30     # pojoknya harus kosong
+#    CAP=../../tanda/cap-video.png bash final.sh
 
 # 9. Wajib, paling akhir: gain akhir + encode ulang audio dengan setelan aman
 bash ../../shorts-src/gainfix.sh "$PWD" 0.7 out/Dari-Solo-ke-Jakarta.mp4 out/Dari-Solo-ke-Jakarta-subtitle.mp4 out/Dari-Solo-ke-Jakarta-ringan.mp4
@@ -97,6 +101,9 @@ Subtitle: Inter tebal 92, putih, garis tepi 10 warna `#241726`, huruf besar, rat
 17 karakter; kata terakhir yang tersisa sendirian digabung hanya kalau hasilnya paling banyak 20 karakter
 (20 karakter = 972 px dari lebar 1080).
 
+Cap logo (mulai Part 5): `tanda/cap-video.png`, lingkaran 144 px di x 48-192, y 216-360, ditempel saat encode dengan
+`overlay=34:202`. Ketiga versi mendapat cap; audio tidak tersentuh.
+
 ## Membuat part baru
 
 1. Salin `shorts/jokowi-part4` ke `shorts/jokowi-part5`, taruh `voice.mp3`, jalankan langkah 1-2.
@@ -108,6 +115,7 @@ Subtitle: Inter tebal 92, putih, garis tepi 10 warna `#241726`, huruf besar, rat
 7. Set 3D di `web/main.js` (`mkSet(nama)`): `far` (bukit + gunung di kejauhan), `podium` (panggung), `mebel` (bengkel kayu), `kali` (kampung tepi sungai), `sekolah`, `kampus` (juga dipakai sebagai balai kota), `aceh` (hutan), `rakabu` (usaha mebel), `jakarta`, `gang`, `klinik`. Objek yang didaftarkan dengan `reg(nama, obj)` digerakkan lewat `worldAt(f).obj[nama]`. Set baru: tambah blok `mkSet` baru, bangun hanya yang terlihat kamera.
 8. `audio.py`: ganti `TOTAL`, bagian musik `SECT` / `KIND`, `MUSIC_END`, dan tabel cue. Tiap cue memakai nomor frame dari `story.js`, jadi bunyi jatuh di frame yang sama dengan gambarnya.
 9. `final.sh`: ganti `V=out/<Judul>.mp4`. `fullrender.sh` dan `render.mjs`: pakai TOTAL yang baru.
+10. Cap logo: rancang adegan supaya area x < 220, y 190-390 (pojok kiri atas) bebas dari kartu teks, kalender, papan nama, balon kata, bendera dan wajah. Cek pratinjau dengan `python3 ../../tanda/cekpojok.py stills/v1 work/pojok.jpg 3`, lalu encode dengan `CAP=../../tanda/cap-video.png bash final.sh`.
 
 Acuan keseimbangan suara Part 4 (dari `work/stats.py`): narasi -23,5 dB RMS, musik -37,2 dB (sekitar 13,5 dB di bawah
 narasi, turun otomatis saat ada suara), efek -34,4 dB setelah ditahan paling tinggi 7 dB di bawah narasi.
@@ -120,6 +128,7 @@ narasi, turun otomatis saat ada suara), efek -34,4 dB setelah ditahan paling tin
 - **Kunci kartu.** Tekstur kartu digambar ulang setiap `key` berubah. Bulatkan opsi yang dianimasikan dengan `q()`; angka mentah membuat tekstur baru tiap frame dan render jadi sangat lambat.
 - **Gambar diam.** Shot yang diam harus tetap bergerak pelan (`camFromKeys` sudah begitu). QA di `final.sh` mencetak `freeze_start` / `black_start` kalau ada; Part 4 tidak ada.
 - **Pita subtitle.** Jangan taruh wajah atau teks penting di 74-80 % tinggi frame. `sheetsb.py` menggambar dua garis pita itu di lembar pratinjau.
+- **Pojok cap.** Part 1-4 dibuat sebelum ada cap logo, jadi kartu dan kalendernya sering berada di pojok kiri atas. Kalau part lama mau dicap, cek dulu dengan `tanda/cekpojok.py`; daftar tabrakan Part 4 ada di `tanda/README.md`.
 - **Volume efek.** Bus efek di `audio.py` dinormalkan ke persentil 99,9-nya, jadi mengecilkan hanya bunyi terkeras justru menaikkan semua bunyi lain. Pakai faktor tetap (0,84 di Part 4) dan cek dengan `work/stats.py`.
 - **Timing.** `timing.py` menyelaraskan frasa ke jeda bicara, dan penghitung suku katanya dibuat untuk bahasa Inggris. Cek tiap frasa di keluarannya. Naskah yang diberikan harus sama dengan yang benar-benar direkam.
 - **Frame.** `frames/` harus berurutan dari `f0000.jpg` tanpa lubang: `ls frames | wc -l` harus sama dengan TOTAL.

@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="2160" height="2160"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});</script>
+<script type="module">
+import * as T from './toon.js';
+// Round "signature mark" of the series: the hero (stencil face) over tree rings inside a rim, drawn with the same Pen library as the videos.
+const N = 2160, C = N / 2, INK = '#241726', TAU = Math.PI * 2;
+const wob = (a, r, seed) => r * (1 + 0.018 * Math.sin(3 * a + seed) + 0.012 * Math.sin(5 * a + seed * 1.7) + 0.008 * Math.sin(9 * a + seed * 0.3));
+const ringPath = (g, cx, cy, r, seed) => { g.beginPath(); for (let i = 0; i <= 240; i++) { const a = i / 240 * TAU, rr = wob(a, r, seed); g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.closePath(); };
+const plaid = (u = 300) => {                       // shirt cloth: red ground, navy bands (darker where they cross), cream threads
+  const pc = document.createElement('canvas'); pc.width = pc.height = u; const g = pc.getContext('2d'), s = u / 240;
+  g.fillStyle = '#cf3d34'; g.fillRect(0, 0, u, u);
+  g.fillStyle = 'rgba(34,48,108,0.6)'; g.fillRect(28 * s, 0, 72 * s, u); g.fillRect(0, 28 * s, u, 72 * s);
+  g.fillStyle = 'rgba(34,48,108,0.34)'; g.fillRect(150 * s, 0, 26 * s, u); g.fillRect(0, 150 * s, u, 26 * s);
+  g.fillStyle = 'rgba(251,247,238,0.92)'; for (const x of [61, 202]) { g.fillRect(x * s, 0, 7 * s, u); g.fillRect(0, x * s, u, 7 * s); }
+  return pc;
+};
+window.drawMark = (o = {}) => {
+  const c = document.getElementById('c'), g = c.getContext('2d');
+  const bg = o.bg || ['#5cc9bd', '#1f7f86', '#145a63'], who = o.who || 'gubKerja', rimW = o.rimW || 64, R0 = C - rimW;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, N, N);
+  // background: radial gradient + tree rings (the end grain of a log: the hero started out as a carpenter)
+  const rg = g.createRadialGradient(C, C * 0.86, 60, C, C, C * 1.42); rg.addColorStop(0, bg[0]); rg.addColorStop(0.62, bg[1]); rg.addColorStop(1, bg[2]);
+  g.fillStyle = rg; g.fillRect(0, 0, N, N);
+  if (o.rings !== false) { const A = o.ringA || 0.09, col = o.ringCol || '255,255,255'; g.lineWidth = 9; for (let i = 1; i < 17; i++) { g.strokeStyle = `rgba(${col},${i % 3 ? A : A * 1.7})`; ringPath(g, C - 20, C + 40, 70 + i * 92 + (i % 2) * 16, i * 1.3); g.stroke(); } }
+  const spark = (x, y, s, col) => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - Math.PI / 2, r = i % 2 ? 0.28 : 1; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.fill(); g.restore(); };
+  for (const [x, y, s] of o.sparks || []) spark(x, y, s, o.sparkCol || '#ffe08a');
+  // the character on its own layer, so it can cast a soft shadow on the rings
+  const L = document.createElement('canvas'); L.width = L.height = N; const lg = L.getContext('2d');
+  const k = o.k || 3.7, hx = o.hx || C, hy = o.hy || 900;
+  lg.setTransform(k, 0, 0, k, hx - 300 * k, hy - T.headY(who) * k);
+  T.personFront(new T.Pen(lg), who, { blink: 0, ...(o.opts || {}) });
+  g.save(); if (o.shadow !== false) { g.shadowColor = o.shadowCol || 'rgba(6,34,40,0.45)'; g.shadowBlur = 60; g.shadowOffsetX = 18; g.shadowOffsetY = 30; } g.drawImage(L, 0, 0); g.restore();
+  // rim along the circle a profile photo is cropped to
+  if (o.rim !== 'none') {
+    g.save(); g.beginPath(); g.rect(0, 0, N, N); g.arc(C, C, R0, 0, TAU, true); g.clip('evenodd');
+    if (o.rim === 'kotak') {
+      g.fillStyle = g.createPattern(plaid(o.plaidU || 300), 'repeat'); g.fillRect(0, 0, N, N);
+      const sh = g.createRadialGradient(C, C, R0, C, C, C); sh.addColorStop(0, 'rgba(36,23,38,0.34)'); sh.addColorStop(0.3, 'rgba(36,23,38,0)'); sh.addColorStop(1, 'rgba(36,23,38,0.16)');
+      g.fillStyle = sh; g.fillRect(0, 0, N, N);
+    } else {
+      const wr = g.createRadialGradient(C, C, R0, C, C, C * 1.42);
+      wr.addColorStop(0, '#ecbd7c'); wr.addColorStop(0.05, '#cf9149'); wr.addColorStop(0.124, '#a8682f'); wr.addColorStop(0.2, '#7a4520'); wr.addColorStop(1, '#4f2c14');
+      g.fillStyle = wr; g.fillRect(0, 0, N, N);
+      g.strokeStyle = 'rgba(92,48,16,0.55)'; g.lineWidth = 6;
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(C, C, R0 + 12 + i * 14, 0, TAU); g.setLineDash([150 + i * 50, 50 + i * 20]); g.lineDashOffset = i * 131; g.stroke(); }
+      g.setLineDash([]);
+    }
+    g.restore();
+    g.lineWidth = 16; g.strokeStyle = INK; g.beginPath(); g.arc(C, C, R0, 0, TAU); g.stroke();
+  }
+  if (o.cut) {                                     // round sticker: transparent outside the circle, ink edge
+    g.globalCompositeOperation = 'destination-in'; g.beginPath(); g.arc(C, C, C - 8, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';
+    g.lineWidth = 18; g.strokeStyle = INK; g.beginPath(); g.arc(C, C, C - 17, 0, TAU); g.stroke();
+  }
+  return c.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

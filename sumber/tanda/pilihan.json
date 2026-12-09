@@ -1,0 +1,4 @@
+[
+ {"name": "profil", "who": "presiden", "opts": {"expr": "smile"}, "k": 5.0, "hy": 1130},
+ {"name": "bulat", "who": "presiden", "opts": {"expr": "smile"}, "k": 5.0, "hy": 1130, "cut": true}
+]
