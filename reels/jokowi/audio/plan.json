@@ -1,0 +1,1204 @@
+{
+ "total": 109.2,
+ "shots": [
+  {
+   "id": "A1",
+   "part": "A",
+   "start": 0,
+   "end": 3.3,
+   "tr": "whip",
+   "title": "Hook",
+   "idea": "Pak Jokowi (JKW) waves/winks at camera in front of the palace (already drafted in shots_a.js: palace, plaza, \"?\" burst). Add a red-white PRESIDEN sash + gold star popping on his shirt at \"presiden\", name tag \"Pak Jokowi\" at \"Jokowi\". Zoom punches on beats.",
+   "beats": [
+    {
+     "t": 0.1,
+     "cue": "burst",
+     "desc": "\"?\" burst pops"
+    },
+    {
+     "t": 1.32,
+     "cue": "pop",
+     "desc": "zoom punch on \"Begitu\""
+    },
+    {
+     "t": 1.86,
+     "cue": "ding",
+     "desc": "PRESIDEN sash + star pop on shirt"
+    },
+    {
+     "t": 2.76,
+     "cue": "pop",
+     "desc": "name tag \"Pak Jokowi\""
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "part": "A",
+   "start": 3.3,
+   "end": 5.06,
+   "tr": "whip",
+   "title": "Tancap gas",
+   "idea": "He crouches then DASHES off-screen at \"tancap gas\": fire/flame trail from his feet, dust puffs, radial speed lines, camera whip-pan. Plaza or road background, very fast.",
+   "beats": [
+    {
+     "t": 3.3,
+     "cue": "pop",
+     "desc": "crouch / anticipation"
+    },
+    {
+     "t": 3.86,
+     "cue": "flame",
+     "desc": "ignition: flames at feet at \"tancap\""
+    },
+    {
+     "t": 4.22,
+     "cue": "engine",
+     "desc": "\"gas\" BOOM: dash + speed lines + burst"
+    },
+    {
+     "t": 4.6,
+     "cue": "whoosh",
+     "desc": "he is gone, dust cloud remains"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "part": "A",
+   "start": 5.06,
+   "end": 6.76,
+   "tr": "whip",
+   "title": "Chapter card",
+   "idea": "Chapter title card \"PERIODE PERTAMA\" with \"2014 – 2019\" slides in with bounce on a bright flat background (rays/stripes), notebook/clapperboard feel; \"LANJUT...\" wording ok. Small JKW peeks in corner waving.",
+   "beats": [
+    {
+     "t": 5.06,
+     "cue": "whoosh",
+     "desc": "card slides in"
+    },
+    {
+     "t": 5.58,
+     "cue": "slam",
+     "desc": "\"lanjut\": year range stamps"
+    },
+    {
+     "t": 6.06,
+     "cue": "ding",
+     "desc": "sparkle / peeking JKW pops"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "part": "A",
+   "start": 6.76,
+   "end": 9.84,
+   "tr": "whip",
+   "title": "Memilih menteri",
+   "idea": "JKW at a big desk / podium picking from a lineup of candidates with a big pointer or clipboard: one by one stick figures get a green check pop. Camera pans along the lineup, energetic.",
+   "beats": [
+    {
+     "t": 6.76,
+     "cue": "pop",
+     "desc": "lineup slides in"
+    },
+    {
+     "t": 7.76,
+     "cue": "pop",
+     "desc": "\"beliau\": JKW points"
+    },
+    {
+     "t": 8.2,
+     "cue": "tick",
+     "desc": "\"memilih\": check marks pop in sequence (3-4 ticks)"
+    },
+    {
+     "t": 8.96,
+     "cue": "ding",
+     "desc": "\"menteri\": final big check + sparkle"
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "part": "A",
+   "start": 9.84,
+   "end": 12.5,
+   "tr": "cut",
+   "title": "Calendar 26 Oktober 2014",
+   "idea": "Tear-off calendar slams in (use calendar()): month OKTOBER, big 26, small 2014. Background bright burst rays + confetti on the slam.",
+   "beats": [
+    {
+     "t": 10.18,
+     "cue": "slam",
+     "desc": "\"26\": calendar slams in (set at ~10.10 so impact lands at 10.18+.34 -> choose `at` so the shockwave hits ~10.18)"
+    },
+    {
+     "t": 11.34,
+     "cue": "pop",
+     "desc": "\"2014\": year sticker pops"
+    },
+    {
+     "t": 11.9,
+     "cue": "whoosh",
+     "desc": "calendar tears away"
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "part": "A",
+   "start": 12.5,
+   "end": 15.74,
+   "tr": "whip",
+   "title": "34 menteri di halaman istana",
+   "idea": "Palace courtyard (palace() + plaza + flagpoles). 34 small white-shirt stick ministers pop in rows (counter \"34\" counts up fast, done by 13.28). Announcement: big megaphone / banner \"DIUMUMKAN\". Palace flag waves.",
+   "beats": [
+    {
+     "t": 12.5,
+     "cue": "pop",
+     "desc": "rows start popping in"
+    },
+    {
+     "t": 13.28,
+     "cue": "slam",
+     "desc": "big \"34\" lands"
+    },
+    {
+     "t": 13.72,
+     "cue": "ding",
+     "desc": "\"diumumkan\" megaphone/banner pops"
+    },
+    {
+     "t": 14.84,
+     "cue": "ding",
+     "desc": "\"istana\" palace sign/flag pop"
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "part": "A",
+   "start": 15.74,
+   "end": 18.32,
+   "tr": "whip",
+   "title": "Kemeja putih",
+   "idea": "Lineup of ministers all in white shirts doing a synchronized \"wave\" (jump one after another) with sparkles on the shirts; JKW in the middle. Camera dollies along the row.",
+   "beats": [
+    {
+     "t": 15.74,
+     "cue": "pop",
+     "desc": "lineup"
+    },
+    {
+     "t": 16.3,
+     "cue": "pop",
+     "desc": "\"kompak\": mexican wave starts"
+    },
+    {
+     "t": 17.56,
+     "cue": "sparkle",
+     "desc": "\"putih\": all shirts sparkle"
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "part": "A",
+   "start": 18.32,
+   "end": 21.06,
+   "tr": "whip",
+   "title": "Kabinet Kerja",
+   "idea": "Giant banner KABINET KERJA slams in (letters pop in one by one), with hammer/wrench/gear icons spinning; confetti on \"Kerja\". Bright blue/yellow background with rays.",
+   "beats": [
+    {
+     "t": 18.32,
+     "cue": "whoosh",
+     "desc": "banner flies in"
+    },
+    {
+     "t": 19.74,
+     "cue": "pop",
+     "desc": "\"Kabinet\" letters pop"
+    },
+    {
+     "t": 20.26,
+     "cue": "slam",
+     "desc": "\"Kerja\" slam + confetti"
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "part": "A",
+   "start": 21.06,
+   "end": 25.02,
+   "tr": "whip",
+   "title": "Pidato: Bekerja x3 (SPEECH SCENE)",
+   "idea": "JKW at a podium with mic on a stage in front of a big cheering crowd (crowd() 3 rows, flags waving). Each \"bekerja\" he punches the air and a huge word BEKERJA! slams in (bigger each time) with speed lines and camera punch. Crowd jumps harder each time. This is where the user's speech/crowd mp3 plays.",
+   "beats": [
+    {
+     "t": 21.06,
+     "cue": "cheer",
+     "desc": "crowd noise starts under VO"
+    },
+    {
+     "t": 22.1,
+     "cue": "slam",
+     "desc": "BEKERJA! #1"
+    },
+    {
+     "t": 22.92,
+     "cue": "slam",
+     "desc": "BEKERJA! #2 (bigger)"
+    },
+    {
+     "t": 24.0,
+     "cue": "slam",
+     "desc": "BEKERJA! #3 (biggest) + confetti + crowd roar"
+    },
+    {
+     "t": 24.48,
+     "cue": "cheer",
+     "desc": "crowd cheer peak"
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "part": "A",
+   "start": 25.02,
+   "end": 27.38,
+   "tr": "cut",
+   "title": "Calendar 3 November 2014",
+   "idea": "Calendar slam again, different colour (blue header): month NOVEMBER, big 3, small 2014.",
+   "beats": [
+    {
+     "t": 25.38,
+     "cue": "slam",
+     "desc": "\"3\" slam"
+    },
+    {
+     "t": 26.22,
+     "cue": "pop",
+     "desc": "\"2014\" pop"
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "part": "A",
+   "start": 27.38,
+   "end": 31.58,
+   "tr": "whip",
+   "title": "Kartu Indonesia Sehat & Pintar",
+   "idea": "JKW launches two cards like rockets: \"meluncurkan\" he pulls a lever / fires; card KIS (green/teal, heart + cross) flies up and lands centre at \"Sehat\"; card KIP (blue/yellow, graduation cap + book) at \"Pintar\". Smoke trails, sparkles, hearts/stars.",
+   "beats": [
+    {
+     "t": 27.72,
+     "cue": "engine",
+     "desc": "\"meluncurkan\": launch lever + rocket whoosh"
+    },
+    {
+     "t": 28.48,
+     "cue": "whoosh",
+     "desc": "card 1 flies in"
+    },
+    {
+     "t": 29.44,
+     "cue": "ding",
+     "desc": "\"Sehat\": KIS lands (hearts)"
+    },
+    {
+     "t": 30.24,
+     "cue": "whoosh",
+     "desc": "card 2 flies in"
+    },
+    {
+     "t": 31.18,
+     "cue": "ding",
+     "desc": "\"Pintar\": KIP lands (stars)"
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "part": "A",
+   "start": 31.58,
+   "end": 33.74,
+   "tr": "whip",
+   "title": "Mirip kartu di Jakarta",
+   "idea": "Jakarta skyline with Monas (golden flame tip) and a small card floating; label JAKARTA pops. Quick push-in.",
+   "beats": [
+    {
+     "t": 32.0,
+     "cue": "pop",
+     "desc": "card appears"
+    },
+    {
+     "t": 32.92,
+     "cue": "ding",
+     "desc": "\"Jakarta\": Monas + label pop"
+    }
+   ]
+  },
+  {
+   "id": "A13",
+   "part": "A",
+   "start": 33.74,
+   "end": 36.56,
+   "tr": "whip",
+   "title": "Seluruh Indonesia",
+   "idea": "Camera zooms out to a stylised archipelago map of Indonesia (Sumatra, Java, Kalimantan, Sulawesi, Papua...) where islands light up one after another with ping rings + little card icons; final full flash + waving red-white flag at \"Indonesia\".",
+   "beats": [
+    {
+     "t": 34.0,
+     "cue": "pop",
+     "desc": "pings start"
+    },
+    {
+     "t": 34.62,
+     "cue": "ping",
+     "desc": "\"untuk\": islands light up rapid-fire"
+    },
+    {
+     "t": 35.5,
+     "cue": "slam",
+     "desc": "\"Indonesia\": full map glows + flag"
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "part": "B",
+   "start": 36.56,
+   "end": 39.44,
+   "tr": "whip",
+   "title": "Sibuk membangun",
+   "idea": "JKW in yellow hard hat (hat:\"hardhat\") hammering at a construction site: crane swinging, sparks, a building frame rising block by block (grows at \"membangun\"), dust puffs. Camera shake on each hammer hit.",
+   "beats": [
+    {
+     "t": 36.56,
+     "cue": "slam",
+     "desc": "hammer hits start (every ~.3s tick)"
+    },
+    {
+     "t": 38.0,
+     "cue": "pop",
+     "desc": "\"sibuk\": sweat + faster hammering"
+    },
+    {
+     "t": 38.44,
+     "cue": "slam",
+     "desc": "\"membangun\": building pops up complete + confetti"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "part": "B",
+   "start": 39.44,
+   "end": 40.12,
+   "tr": "cut",
+   "title": "Jalan",
+   "idea": "Quick vignette: asphalt road with a steamroller driving through, JKW waving from the cab. Label JALAN pops. (0.7 s: very punchy)",
+   "beats": [
+    {
+     "t": 39.44,
+     "cue": "pop",
+     "desc": "label JALAN pops"
+    },
+    {
+     "t": 39.6,
+     "cue": "honk",
+     "desc": "roller horn"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "part": "B",
+   "start": 40.12,
+   "end": 40.98,
+   "tr": "cut",
+   "title": "Jembatan",
+   "idea": "Quick vignette: suspension bridge rising over a river, cars crossing. Label JEMBATAN pops.",
+   "beats": [
+    {
+     "t": 40.12,
+     "cue": "pop",
+     "desc": "label JEMBATAN pops"
+    },
+    {
+     "t": 40.4,
+     "cue": "whoosh",
+     "desc": "cars cross"
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "part": "B",
+   "start": 40.98,
+   "end": 41.96,
+   "tr": "whip",
+   "title": "Bendungan",
+   "idea": "Quick vignette: a dam wall with water gushing out in a big arc, rainbow mist. Label BENDUNGAN pops.",
+   "beats": [
+    {
+     "t": 40.98,
+     "cue": "pop",
+     "desc": "label BENDUNGAN pops"
+    },
+    {
+     "t": 41.2,
+     "cue": "water",
+     "desc": "water gushes"
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "part": "B",
+   "start": 41.96,
+   "end": 44.6,
+   "tr": "whip",
+   "title": "Bandara di banyak daerah",
+   "idea": "Airport: plane takes off with speed lines, control tower, then map pins pop all over an Indonesia silhouette (\"banyak daerah\").",
+   "beats": [
+    {
+     "t": 41.96,
+     "cue": "plane",
+     "desc": "plane starts rolling"
+    },
+    {
+     "t": 42.44,
+     "cue": "plane",
+     "desc": "\"bandara\": takeoff"
+    },
+    {
+     "t": 43.36,
+     "cue": "pop",
+     "desc": "\"banyak\": pins pop in rapid-fire"
+    },
+    {
+     "t": 43.74,
+     "cue": "ding",
+     "desc": "\"daerah\": last pins + sparkle"
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "part": "B",
+   "start": 44.6,
+   "end": 46.58,
+   "tr": "cut",
+   "title": "Calendar Desember 2018",
+   "idea": "Calendar slam, orange header: month DESEMBER, big 2018.",
+   "beats": [
+    {
+     "t": 44.6,
+     "cue": "whoosh",
+     "desc": "calendar drops"
+    },
+    {
+     "t": 45.14,
+     "cue": "slam",
+     "desc": "\"2018\" slam"
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "part": "B",
+   "start": 46.58,
+   "end": 49.46,
+   "tr": "whip",
+   "title": "Tol Trans Jawa tersambung",
+   "idea": "Toll road seen in perspective (3 lanes, dashed centre line, green road signs \"TOL TRANS JAWA\"): two road halves with a gap in the middle slide/lower together and CLICK-connect at \"tersambung\" (~48.8), then a car zooms through with speed lines.",
+   "beats": [
+    {
+     "t": 46.58,
+     "cue": "pop",
+     "desc": "\"Jalan\": sign pops"
+    },
+    {
+     "t": 47.46,
+     "cue": "pop",
+     "desc": "\"Jawa\": halves approach"
+    },
+    {
+     "t": 48.5,
+     "cue": "tick",
+     "desc": "\"tersambung\": halves slide together"
+    },
+    {
+     "t": 48.85,
+     "cue": "slam",
+     "desc": "CLICK connect + flash"
+    },
+    {
+     "t": 49.1,
+     "cue": "engine",
+     "desc": "car zooms through"
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "part": "B",
+   "start": 49.46,
+   "end": 53.04,
+   "tr": "whip",
+   "title": "Merak - Pasuruan",
+   "idea": "Stylised map of Java island (long horizontal shape) with a thick road line drawing itself from west (MERAK, Banten) to east (PASURUAN, Jawa Timur) while a little car follows; pins + labels pop at the right words.",
+   "beats": [
+    {
+     "t": 49.7,
+     "cue": "ping",
+     "desc": "\"Merak\": west pin + label"
+    },
+    {
+     "t": 50.18,
+     "cue": "pop",
+     "desc": "\"Banten\" label"
+    },
+    {
+     "t": 51.22,
+     "cue": "ping",
+     "desc": "\"Pasuruan\": east pin, line completes"
+    },
+    {
+     "t": 51.94,
+     "cue": "pop",
+     "desc": "\"Jawa\" label"
+    },
+    {
+     "t": 52.2,
+     "cue": "ding",
+     "desc": "\"Timur\" label + sparkle"
+    }
+   ]
+  },
+  {
+   "id": "B9",
+   "part": "B",
+   "start": 53.04,
+   "end": 54.74,
+   "tr": "cut",
+   "title": "Calendar Maret 2019",
+   "idea": "Calendar slam, green header: month MARET, big 2019.",
+   "beats": [
+    {
+     "t": 53.04,
+     "cue": "whoosh",
+     "desc": "calendar drops"
+    },
+    {
+     "t": 53.5,
+     "cue": "slam",
+     "desc": "\"2019\" slam"
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "part": "B",
+   "start": 54.74,
+   "end": 55.92,
+   "tr": "whip",
+   "title": "Meresmikan (potong pita)",
+   "idea": "JKW cuts a red ribbon with giant scissors; ribbon halves fly apart, confetti + streamers burst on the snip at ~55.5.",
+   "beats": [
+    {
+     "t": 54.74,
+     "cue": "pop",
+     "desc": "JKW + ribbon appear"
+    },
+    {
+     "t": 55.1,
+     "cue": "pop",
+     "desc": "\"meresmikan\": scissors open"
+    },
+    {
+     "t": 55.5,
+     "cue": "snip",
+     "desc": "SNIP + confetti burst"
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "part": "B",
+   "start": 55.92,
+   "end": 58.74,
+   "tr": "whip",
+   "title": "MRT Jakarta yang pertama",
+   "idea": "Metro platform; the MRT train rushes in from the right with speed lines and stops, doors open, passengers bounce; sign MRT JAKARTA slams in; gold \"#1 PERTAMA\" medal pops at \"pertama\". Flag at \"Indonesia\".",
+   "beats": [
+    {
+     "t": 55.92,
+     "cue": "train",
+     "desc": "\"MRT\": train rushes in + sign slam"
+    },
+    {
+     "t": 56.48,
+     "cue": "pop",
+     "desc": "\"Jakarta\" label"
+    },
+    {
+     "t": 57.52,
+     "cue": "slam",
+     "desc": "\"pertama\": gold #1 medal"
+    },
+    {
+     "t": 58.2,
+     "cue": "ding",
+     "desc": "\"Indonesia\": flag"
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "part": "B",
+   "start": 58.74,
+   "end": 62.36,
+   "tr": "whip",
+   "title": "Pedalaman Papua",
+   "idea": "Papua inland: lush green mountains, palm trees, a small hut (honai), clouds; a lone fuel stand/jerrycan with a price tag. Label PAPUA pops; the price tag creeps up as the narration says \"bisa sampai\". Camera slowly pushes in; mysterious/funny mood.",
+   "beats": [
+    {
+     "t": 59.34,
+     "cue": "pop",
+     "desc": "\"pedalaman\": scene pans in"
+    },
+    {
+     "t": 59.84,
+     "cue": "ding",
+     "desc": "\"Papua\": label pops"
+    },
+    {
+     "t": 60.94,
+     "cue": "pop",
+     "desc": "\"bensin\": jerrycan/fuel stand pops"
+    },
+    {
+     "t": 61.72,
+     "cue": "rise",
+     "desc": "\"bisa sampai\": price tag begins to climb"
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "part": "B",
+   "start": 62.36,
+   "end": 64.52,
+   "tr": "whip",
+   "title": "Rp100.000 per liter",
+   "idea": "Huge price sign \"Rp100.000\" counting up fast (62.36 -> 63.12, use counter()+fmtID) slamming into place with flashing bulbs; \"/ liter\" appears at \"liter\". Character in front shocked (F.shock), sweat drops, eyes bulge, burst behind.",
+   "beats": [
+    {
+     "t": 62.36,
+     "cue": "count",
+     "desc": "\"100.000\": number counts up fast"
+    },
+    {
+     "t": 63.12,
+     "cue": "slam",
+     "desc": "number lands, shock burst"
+    },
+    {
+     "t": 63.7,
+     "cue": "pop",
+     "desc": "\"/liter\" sticker"
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "part": "B",
+   "start": 64.52,
+   "end": 66.42,
+   "tr": "cut",
+   "title": "Calendar Oktober 2016",
+   "idea": "Calendar slam, purple header: month OKTOBER, big 2016.",
+   "beats": [
+    {
+     "t": 64.82,
+     "cue": "slam",
+     "desc": "\"Oktober\": month slam"
+    },
+    {
+     "t": 65.36,
+     "cue": "slam",
+     "desc": "\"2016\" slam"
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "part": "B",
+   "start": 66.42,
+   "end": 68.84,
+   "tr": "whip",
+   "title": "Harga disamakan dengan Jawa",
+   "idea": "Balance scale: left pan with Papua pin + price tag, right pan with Java pin + price tag; the big price tag shrinks/drops until both sides are level, then a giant \"=\" slams in between with sparkles. Labels PAPUA / JAWA.",
+   "beats": [
+    {
+     "t": 66.42,
+     "cue": "pop",
+     "desc": "scale appears"
+    },
+    {
+     "t": 67.12,
+     "cue": "tick",
+     "desc": "\"disamakan\": left tag drops, scale tilts"
+    },
+    {
+     "t": 67.72,
+     "cue": "slam",
+     "desc": "\"=\"  slams in"
+    },
+    {
+     "t": 68.5,
+     "cue": "ding",
+     "desc": "\"Jawa\": sparkle"
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "part": "C",
+   "start": 68.84,
+   "end": 70.04,
+   "tr": "cut",
+   "title": "Tertawa",
+   "idea": "VO has a real laugh here ([tertawa]). JKW laughs hard (F.laugh), body shaking, tears of joy, \"HAHA\" bubbles popping, camera shaking. Plain bright yellow background with rays.",
+   "beats": [
+    {
+     "t": 68.84,
+     "cue": "laugh",
+     "desc": "laugh starts (VO)"
+    },
+    {
+     "t": 69.4,
+     "cue": "pop",
+     "desc": "\"HAHA\" bubbles"
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "part": "C",
+   "start": 70.04,
+   "end": 72.8,
+   "tr": "whip",
+   "title": "Bagi-bagi sepeda",
+   "idea": "JKW tossing bicycles to a happy crowd: bikes fly in arcs across the screen with spinning wheels, bike bells ring, hearts/stars; a pile of colourful bikes. A big bike lands at \"sepeda\".",
+   "beats": [
+    {
+     "t": 70.32,
+     "cue": "pop",
+     "desc": "\"beliau\": JKW appears with bikes"
+    },
+    {
+     "t": 71.34,
+     "cue": "bell",
+     "desc": "\"bagi-bagi\": bikes start flying (3 or 4 throws)"
+    },
+    {
+     "t": 71.84,
+     "cue": "slam",
+     "desc": "\"sepeda\": big bike lands"
+    }
+   ]
+  },
+  {
+   "id": "B18",
+   "part": "C",
+   "start": 72.8,
+   "end": 74.86,
+   "tr": "whip",
+   "title": "Syaratnya gampang banget",
+   "idea": "A kid in front of JKW; a sign \"SYARAT?\" wobbles; then stamp \"GAMPANG BANGET!\" slams over it with a wink from JKW and a thumbs up.",
+   "beats": [
+    {
+     "t": 72.8,
+     "cue": "pop",
+     "desc": "\"Syaratnya\": SYARAT? sign pops"
+    },
+    {
+     "t": 73.64,
+     "cue": "pop",
+     "desc": "\"gampang\": GAMPANG sticker"
+    },
+    {
+     "t": 74.22,
+     "cue": "slam",
+     "desc": "\"banget\": BANGET! stamp slam"
+    }
+   ]
+  },
+  {
+   "id": "B19",
+   "part": "C",
+   "start": 74.86,
+   "end": 76.6,
+   "tr": "whip",
+   "title": "Sebutkan nama-nama ikan",
+   "idea": "JKW asks with a speech bubble \"Sebutkan nama-nama ikan!\"; the kid answers: colourful fish pop one after another around the kid (name labels like lele, mas, nila, tuna as stickers); JKW laughs and hands over the bike (bell ding).",
+   "beats": [
+    {
+     "t": 74.86,
+     "cue": "pop",
+     "desc": "\"Sebutkan\": bubble pops"
+    },
+    {
+     "t": 75.34,
+     "cue": "pop",
+     "desc": "\"nama-nama\": fish pop rapid-fire"
+    },
+    {
+     "t": 75.76,
+     "cue": "bell",
+     "desc": "\"ikan\": last fish + bike bell"
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "part": "C",
+   "start": 76.6,
+   "end": 78.22,
+   "tr": "cut",
+   "title": "Calendar Tahun 2018",
+   "idea": "Calendar slam, red header: month TAHUN, big 2018.",
+   "beats": [
+    {
+     "t": 76.6,
+     "cue": "whoosh",
+     "desc": "calendar drops"
+    },
+    {
+     "t": 77.02,
+     "cue": "slam",
+     "desc": "\"2018\" slam"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "part": "C",
+   "start": 78.22,
+   "end": 81.0,
+   "tr": "whip",
+   "title": "Tuan rumah Asian Games",
+   "idea": "Stadium full of cheering crowd, red-white flags, a big banner \"ASIAN GAMES 2018\" (plain text banner, no logos), a torch/cauldron with flame, fireworks bursting. Camera tilts up.",
+   "beats": [
+    {
+     "t": 78.22,
+     "cue": "cheer",
+     "desc": "\"Indonesia\": crowd + flags"
+    },
+    {
+     "t": 79.14,
+     "cue": "pop",
+     "desc": "\"tuan rumah\": banner slides in"
+    },
+    {
+     "t": 80.24,
+     "cue": "burst",
+     "desc": "\"Games\": fireworks burst + flash"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "part": "C",
+   "start": 81.0,
+   "end": 84.78,
+   "tr": "whip",
+   "title": "Naik motor gede",
+   "idea": "Shown inside a TV/film frame labelled VIDEO PEMBUKAAN (play icon): JKW (helmet:\"helmet\") rides a big chopper-style motorbike toward the camera across the stadium track, speed lines, wheelie at \"motor gede\", crowd blur. Name tag \"Pak Jokowi\".",
+   "beats": [
+    {
+     "t": 81.14,
+     "cue": "pop",
+     "desc": "\"video\": frame pops"
+    },
+    {
+     "t": 82.54,
+     "cue": "pop",
+     "desc": "\"Jokowi\": name tag"
+    },
+    {
+     "t": 83.04,
+     "cue": "engine",
+     "desc": "\"beraksi\": engine revs, bike enters"
+    },
+    {
+     "t": 83.82,
+     "cue": "slam",
+     "desc": "\"motor gede\": wheelie + burst"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "part": "C",
+   "start": 84.78,
+   "end": 88.12,
+   "tr": "whip",
+   "title": "Pemeran pengganti",
+   "idea": "Ramp jump: the biker flies off a ramp over a gap; mid-air a stunt double (vest \"STUNT\") is revealed; JKW himself watches calmly from the side eating popcorn / thumbs up; label PEMERAN PENGGANTI pops. Funny reveal.",
+   "beats": [
+    {
+     "t": 85.26,
+     "cue": "pop",
+     "desc": "\"aksi\": ramp approach"
+    },
+    {
+     "t": 85.5,
+     "cue": "jump",
+     "desc": "\"lompatnya\": jump (whoosh up)"
+    },
+    {
+     "t": 86.14,
+     "cue": "slam",
+     "desc": "\"dibantu\": landing + reveal"
+    },
+    {
+     "t": 86.64,
+     "cue": "ding",
+     "desc": "\"pemeran pengganti\": label pops"
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "part": "C",
+   "start": 88.12,
+   "end": 91.16,
+   "tr": "whip",
+   "title": "Tahun 2019 maju lagi",
+   "idea": "Calendar slam \"TAHUN 2019\" (blue) at 88.54, then it tears away and JKW steps forward out of a line of silhouettes with a determined face at \"maju lagi\", poster \"01\" behind him.",
+   "beats": [
+    {
+     "t": 88.54,
+     "cue": "slam",
+     "desc": "\"2019\" slam"
+    },
+    {
+     "t": 90.22,
+     "cue": "pop",
+     "desc": "\"maju\": steps forward"
+    },
+    {
+     "t": 90.54,
+     "cue": "ding",
+     "desc": "\"lagi\": 01 poster pops"
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "part": "C",
+   "start": 91.16,
+   "end": 93.4,
+   "tr": "whip",
+   "title": "Bersama Pak Ma'ruf Amin",
+   "idea": "Duo shot: JKW with Pak Ma'ruf Amin (MARUF preset) side by side holding \"01\" sign, high-five at \"Amin\"; name tag \"Pak Ma'ruf Amin\".",
+   "beats": [
+    {
+     "t": 91.7,
+     "cue": "pop",
+     "desc": "\"bersama\": duo slides in"
+    },
+    {
+     "t": 92.34,
+     "cue": "pop",
+     "desc": "\"Ma'ruf\": name tag"
+    },
+    {
+     "t": 92.7,
+     "cue": "slam",
+     "desc": "\"Amin\": high-five + sparkles"
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "part": "C",
+   "start": 93.4,
+   "end": 95.14,
+   "tr": "whip",
+   "title": "Lawannya... VS",
+   "idea": "Ominous: screen splits diagonally, lightning crack, giant \"VS\" slams in at \"lagi-lagi\", red flash, camera shake.",
+   "beats": [
+    {
+     "t": 93.4,
+     "cue": "rise",
+     "desc": "tension starts"
+    },
+    {
+     "t": 94.18,
+     "cue": "slam",
+     "desc": "\"lagi-lagi\": VS slam + lightning"
+    },
+    {
+     "t": 94.6,
+     "cue": "thunder",
+     "desc": "thunder rumble"
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "part": "C",
+   "start": 95.14,
+   "end": 97.82,
+   "tr": "whip",
+   "title": "Prabowo & Sandiaga Uno",
+   "idea": "Duo: PRABOWO and SANDI presets side by side with \"02\" sign, name tags \"Pak Prabowo\" and \"Pak Sandiaga Uno\" popping at their names; friendly cartoon, not mocking.",
+   "beats": [
+    {
+     "t": 95.14,
+     "cue": "whoosh",
+     "desc": "duo slides in"
+    },
+    {
+     "t": 95.66,
+     "cue": "pop",
+     "desc": "\"Prabowo\": name tag"
+    },
+    {
+     "t": 96.58,
+     "cue": "pop",
+     "desc": "\"Sandiaga\": name tag"
+    },
+    {
+     "t": 97.12,
+     "cue": "ding",
+     "desc": "\"Uno\": sparkle"
+    }
+   ]
+  },
+  {
+   "id": "C9",
+   "part": "C",
+   "start": 97.82,
+   "end": 100.0,
+   "tr": "whip",
+   "title": "Penghitungan suara",
+   "idea": "Ballot boxes + a big tally board with blinking numbers; tension drumroll; both duos at the sides looking nervous (sweat) with \"01\" and \"02\" signs; flicker of numbers. Ends with the board freezing.",
+   "beats": [
+    {
+     "t": 97.82,
+     "cue": "drumroll",
+     "desc": "\"Hasilnya\": tension drumroll starts"
+    },
+    {
+     "t": 98.8,
+     "cue": "tick",
+     "desc": "\"Jokowi\": 01 lamp lights"
+    },
+    {
+     "t": 99.62,
+     "cue": "tick",
+     "desc": "\"Ma'ruf\": lamps flicker faster"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "part": "C",
+   "start": 100.0,
+   "end": 102.46,
+   "tr": "whip",
+   "title": "Menang 55%",
+   "idea": "Victory: a big gauge/bar fills to 55% (counter 100.94 -> 102.04, \"55%\" huge), confetti cannons, JKW + Ma'ruf jump with raised arms, flags, crowd roars. Strong flash at the final number.",
+   "beats": [
+    {
+     "t": 100.0,
+     "cue": "rise",
+     "desc": "\"menang\": swell begins"
+    },
+    {
+     "t": 100.94,
+     "cue": "count",
+     "desc": "\"55%\": counter races up"
+    },
+    {
+     "t": 102.04,
+     "cue": "slam",
+     "desc": "55% lands: confetti + flash"
+    },
+    {
+     "t": 102.1,
+     "cue": "cheer",
+     "desc": "\"suara\": crowd roar"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "part": "C",
+   "start": 102.46,
+   "end": 103.98,
+   "tr": "cut",
+   "title": "Menghela napas",
+   "idea": "VO has a real sigh here ([menghela napas]). Colours desaturate, confetti freezes and falls limp, JKW's smile fades to worry (F.worry), a visible breath puff, light dims, slow push-in.",
+   "beats": [
+    {
+     "t": 102.46,
+     "cue": "sigh",
+     "desc": "sigh (VO)"
+    },
+    {
+     "t": 103.2,
+     "cue": "low",
+     "desc": "mood drops (music thins out)"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "part": "C",
+   "start": 103.98,
+   "end": 109.2,
+   "tr": "cut",
+   "title": "Periode kedua: ujian",
+   "idea": "Cliffhanger: dark storm clouds roll in over the palace, lightning flashes, wind blows his peci off; JKW looks up, worried; a giant dark \"?\" silhouette looms in the clouds; slow dramatic push-in, fades almost to black at the end (last 0.5 s fade to black).",
+   "beats": [
+    {
+     "t": 103.98,
+     "cue": "thunder",
+     "desc": "\"Tapi\": lightning flash + thunder"
+    },
+    {
+     "t": 104.62,
+     "cue": "low",
+     "desc": "\"periode\": clouds roll in"
+    },
+    {
+     "t": 106.02,
+     "cue": "rise",
+     "desc": "\"membawa\": wind picks up"
+    },
+    {
+     "t": 106.44,
+     "cue": "slam",
+     "desc": "\"ujian\": giant ? looms"
+    },
+    {
+     "t": 108.28,
+     "cue": "low",
+     "desc": "\"siapa pun\": fade out"
+    }
+   ]
+  }
+ ]
+}
