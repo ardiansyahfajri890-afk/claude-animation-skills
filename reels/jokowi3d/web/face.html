@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}html,body{margin:0;background:#8fb0c8}</style></head>
+<body><canvas id="c" width="2400" height="1560"></canvas>
+<script type="module">
+// face test sheet: Jokowi head crops, one per expression. ?o=<outfit>&f=<facing>&b=<blink>&l=<look>
+import * as T from './toon.js';
+await document.fonts.load('700 20px Poppins');
+const q = new URLSearchParams(location.search), outfit = q.get('o') || 'jkw', facing = +(q.get('f') || 0), blink = +(q.get('b') || 0), look = +(q.get('l') || 0);
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#b9d3e6'; g.fillRect(0, 0, 2400, 1560);
+const ex0 = ['neutral', 'stern', 'smile', 'smile_closed', 'grin', 'laugh', 'whistle', 'nervous', 'shock', 'relief', 'pained', 'lick', 'beam', 'joy', 'wink', 'worry', 'determined', 'proud', 'think', 'shout', 'smug', 'sad', 'talk', 'talkO', 'dazed'];
+const S = +(q.get('S') || 1.2), cw = Math.round(300 * S), ch = Math.round(250 * S), cols = Math.floor(2400 / cw);
+// cells=outfit:expr:facing:blink:look;...   (all but outfit optional)   or ex=a,b,c with o=/f=/b=/l=
+const cells = q.get('cells') ? q.get('cells').split(';').map(t => { const a = t.split(':'); return { o: a[0] || outfit, e: a[1] || 'neutral', f: +(a[2] || 0), b: +(a[3] || 0), l: +(a[4] || 0), t: +(a[5] || 0) }; })
+  : (q.get('ex') ? q.get('ex').split(',') : ex0).map(e => ({ o: outfit, e, f: facing, b: blink, l: look, t: 0 }));
+cells.forEach((cl, i) => {
+  const col = i % cols, row = Math.floor(i / cols);
+  g.save(); g.beginPath(); g.rect(col * cw + 5, row * ch + 5, cw - 10, ch - 10); g.clip();
+  g.translate(col * cw + cw / 2 - 300 * S, row * ch + 8 - 195 * S); g.scale(S, S);
+  const p = new T.Pen(g);
+  T.jkwFront(p, cl.o, { L: 'hang', R: 'hang', expr: cl.e, facing: cl.f, blink: cl.b, look: cl.l, headTilt: cl.t, seed: 3 });
+  g.restore();
+  g.fillStyle = '#123'; g.font = '700 15px Poppins'; g.fillText(`${cl.o} ${cl.e} f${cl.f} b${cl.b} l${cl.l}`, col * cw + 12, row * ch + 24);
+});
+window.done = true;
+</script></body></html>

@@ -18,12 +18,12 @@ const SHOE = "#2a1a14", TROUSER = "#272a3b", WHITE_SH = "#fbfbfe", GOLD = "#e8b8
 /** named cast (outfit objects). Build more on the fly with mkPerson()/mkCrowd(). */
 export const CAST = {
   // Pak Jokowi: black peci, white shirt (collar+buttons), dark trousers
-  jkw: { skin: "#e9a76d", shirt: WHITE_SH, collar: true, buttons: true, pants: TROUSER, peci: true, shoes: SHOE },
-  jkwBatik: { skin: "#e9a76d", shirt: "#8a5a2c", batik: true, pants: TROUSER, peci: true, shoes: SHOE },
-  jkwSash: { skin: "#e9a76d", shirt: WHITE_SH, collar: true, buttons: true, sash: true, pants: TROUSER, peci: true, shoes: SHOE },
-  jkwHard: { skin: "#e9a76d", shirt: WHITE_SH, collar: true, pants: TROUSER, hardhat: "#f6c21a", shoes: "#5a3b22", vest: "#f58a1f" },
-  jkwHelmet: { skin: "#e9a76d", shirt: "#26262e", collar: true, pants: "#1d1d24", helmet: "#2b6fd1", shoes: "#111", jacket: true },
-  jkwYoung: { skin: "#e9a76d", shirt: "#8a5a2c", batik: true, pants: TROUSER, hair: HAIR_K, shoes: SHOE },
+  jkw: { skin: "#e9a76d", face: "jkw", shirt: WHITE_SH, collar: true, buttons: true, pants: TROUSER, peci: true, shoes: SHOE },
+  jkwBatik: { skin: "#e9a76d", face: "jkw", shirt: "#8a5a2c", batik: true, pants: TROUSER, peci: true, shoes: SHOE },
+  jkwSash: { skin: "#e9a76d", face: "jkw", shirt: WHITE_SH, collar: true, buttons: true, sash: true, pants: TROUSER, peci: true, shoes: SHOE },
+  jkwHard: { skin: "#e9a76d", face: "jkw", shirt: WHITE_SH, collar: true, pants: TROUSER, hardhat: "#f6c21a", shoes: "#5a3b22", vest: "#f58a1f" },
+  jkwHelmet: { skin: "#e9a76d", face: "jkw", shirt: "#26262e", collar: true, pants: "#1d1d24", helmet: "#2b6fd1", shoes: "#111", jacket: true },
+  jkwYoung: { skin: "#e9a76d", face: "jkw", shirt: "#8a5a2c", batik: true, pants: TROUSER, hair: HAIR_K, shoes: SHOE },
   // the other candidates
   maruf: { skin: "#dfa06a", shirt: "#f3f1ea", collar: true, buttons: true, pants: "#3a3a44", peci: true, peciCol: "#f4f1ea", beard: "#f1efe9", brows: "#f1efe9", shoes: SHOE, stout: true },
   marufBlack: { skin: "#dfa06a", shirt: "#f3f1ea", collar: true, buttons: true, pants: "#3a3a44", peci: true, beard: "#f1efe9", brows: "#f1efe9", shoes: SHOE, stout: true },
@@ -44,7 +44,7 @@ export const CAST = {
   kid: { skin: SKN[0], shirt: "#d6382f", pants: "#2c3b6e", hair: HAIR_K, shoes: "#222", brows: HAIR_K },
   kidGirl: { skin: SKN[2], shirt: "#e8689a", pants: "#6b3c8f", hair: HAIR_K, bun: true, shoes: "#222" },
   stunt: { skin: "#e9a76d", shirt: "#1f1f24", vest: "#e8b82a", vestText: "STUNT", collar: false, pants: "#1d1d24", helmet: "#d8392b", shoes: "#111", jacket: true },
-  popcorn: { skin: "#e9a76d", shirt: WHITE_SH, collar: true, buttons: true, pants: TROUSER, peci: true, shoes: SHOE },
+  popcorn: { skin: "#e9a76d", face: "jkw", shirt: WHITE_SH, collar: true, buttons: true, pants: TROUSER, peci: true, shoes: SHOE },
 };
 /** generic crowd member from a seed (deterministic) */
 export const mkCrowd = (seed, o = {}) => {
@@ -80,11 +80,15 @@ const hardhatOn = (p, H, cx, hc, light, ow, u, col = "#f6c21a") => {
   const brim = rrect(cx - H.a * 1.16, yb - 4 * u, cx + H.a * 1.16, yb + 7 * u, 5 * u);
   p.poly(brim, mul(col, [0.9, 0.82, 0.55]), ow * 0.9);
 };
-const helmetOn = (p, H, cx, hc, light, ow, u, col = "#2b6fd1") => {
-  const HH = 2 * H.b, crown = hc - H.b, yb = crown + 0.52 * HH;
-  const shell = [...ellPts(cx, yb, H.a * 1.12, H.b * 0.86, 180, 360, 0, 40), [cx + H.a * 1.12, yb + 0.02 * HH], [cx + H.a * 1.0, yb + 0.16 * HH], [cx - H.a * 1.0, yb + 0.16 * HH], [cx - H.a * 1.12, yb + 0.02 * HH]];
+const helmetOn = (p, H, cx, hc, light, ow, u, col = "#2b6fd1", open = false) => {
+  const HH = 2 * H.b, crown = hc - H.b, yb = crown + 0.52 * HH, dome = ellPts(cx, yb, H.a * 1.12, yb - crown + 4 * u, 180, 360, 0, 40);
+  // open = face opening cut out (used with the stencil face so the brows/eyes sit on skin, not on the shell)
+  const shell = open
+    ? [...dome, [cx + H.a * 1.12, yb + 0.02 * HH], [cx + H.a * 1.0, yb + 0.16 * HH], [cx + H.a * 0.84, yb + 0.16 * HH], ...ellPts(cx, hc - 2 * u, H.a * 0.8, 15 * u, 360, 180, 0, 22), [cx - H.a * 0.84, yb + 0.16 * HH], [cx - H.a * 1.0, yb + 0.16 * HH], [cx - H.a * 1.12, yb + 0.02 * HH]]
+    : [...dome, [cx + H.a * 1.12, yb + 0.02 * HH], [cx + H.a * 1.0, yb + 0.16 * HH], [cx - H.a * 1.0, yb + 0.16 * HH], [cx - H.a * 1.12, yb + 0.02 * HH]];
+  const sy = open ? hc - 28 * u : yb + 0.03 * HH;
   p.shadedFill(shell, col, mul(col, [0.55, 0.55, 0.7]), light, H.a, 0.4);
-  p.clip(shell, () => { p.stroke(ellPts(cx - 28 * u, yb - 0.4 * H.b, 0.3 * H.a, 0.22 * H.b, 200, 300, 0, 14), 5 * u, "#ffffff88"); p.stroke([[cx - H.a * 1.2, yb + 0.03 * HH], [cx + H.a * 1.2, yb + 0.03 * HH]], 5 * u, "#ffffff"); });
+  p.clip(shell, () => { p.stroke(ellPts(cx - 28 * u, yb - 0.62 * H.b, 0.3 * H.a, 0.22 * H.b, 200, 300, 0, 14), 5 * u, "#ffffff88"); p.stroke([[cx - H.a * 1.2, sy], [cx + H.a * 1.2, sy]], 5 * u, "#ffffff"); });
   p.poly(shell, null, ow);
   // chin strap hint
   for (const s of [-1, 1]) p.stroke([[cx + s * H.a * 0.98, yb + 0.14 * HH], [cx + s * H.a * 0.9, yb + 0.62 * HH]], 2.6 * u, "#1a1a22");
@@ -121,6 +125,94 @@ const heldProp = (p, spec, hx, hy, u, side, HH) => {
     case "phone": p.poly(rrect(hx - 14 * u, hy - 40 * u, hx + 14 * u, hy + 8 * u, 5 * u), "#222", 3 * u); break;
     case "wrench": { const L = 120 * u; p.stroke([[hx, hy + 8 * u], [hx + side * 14 * u, hy - L]], 9 * u, "#9aa3b0"); p.ell(hx + side * 14 * u, hy - L - 10 * u, 20 * u, 20 * u, "#9aa3b0", 4 * u); break; }
     default: break;
+  }
+};
+
+// ============ Jokowi stencil face ============
+// Traced (contour following + Douglas-Peucker) from the black-on-white stencil the user supplied; coordinates are px of that 480x480 image.
+// Lb/Le = left brow/eye, Rn = right brow + the long nose stroke, Re = right eye, Ns = nostril dash, Mo = mouth.
+// Flat INK shapes, warped per expression (blink, smile curve, brow tilt, parted lips ...), so every FACE preset / blink / look / facing keeps working.
+const JF_RAW = {
+  Rn: [310,48,329,48,356,55,372,55,384,51,394,51,405,56,409,62,413,80,415,107,408,105,394,93,368,78,348,72,337,73,315,84,306,92,302,93,301,96,296,95,296,116,293,114,290,115,295,151,303,176,331,240,320,235,320,233,304,221,295,210,268,160,252,116,252,96,264,77,280,66,280,64,292,58,296,53],
+  Lb: [128,52,158,54,176,62,176,64,186,69,202,83,203,88,200,105,168,105,177,104,177,102,173,96,163,88,147,82,125,80,100,83,91,86,87,91,87,107,75,113,67,112,67,110,62,107,59,88,59,73,64,65,70,61,85,57],
+  Le: [128,102,200,104,200,108,196,123,192,127,179,128,172,125,165,125,152,138,136,136,128,127,120,127,107,131,98,142,89,145,82,141,87,120,104,108],
+  Re: [296,95,320,100,371,102,394,113,400,118,407,128,409,135,370,123,366,123,363,128,356,133,343,135,334,131,326,120,304,122,296,118],
+  Ns: [300,249,320,251,330,256,333,260,336,260,348,275,348,280,344,282,320,282,278,272,248,270,237,270,235,273,229,275,226,269,226,260,233,256],
+  Mo: [256,322,268,322,282,328,293,328,315,322,331,323,344,332,350,339,377,355,379,364,376,373,374,373,371,381,365,386,360,394,350,402,341,406,330,408,304,407,272,400,263,394,264,388,325,393,336,388,347,373,335,365,312,360,272,361,208,372,201,352,201,342,207,339,225,340,231,338]
+};
+const JF = (() => {
+  const sub = (a) => { const o = []; for (let i = 0; i < a.length; i++) { const P = a[i], Q = a[(i + 1) % a.length]; o.push([0.75 * P[0] + 0.25 * Q[0], 0.75 * P[1] + 0.25 * Q[1]], [0.25 * P[0] + 0.75 * Q[0], 0.25 * P[1] + 0.75 * Q[1]]); } return o; };
+  const R = {};
+  for (const k in JF_RAW) {
+    const f = JF_RAW[k]; let pts = []; for (let i = 0; i < f.length; i += 2) pts.push([f[i], f[i + 1]]);
+    pts = sub(sub(pts));
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    R[k] = { pts, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, hw: (x1 - x0) / 2, top: y0, bot: y1 };
+  }
+  return R;
+})();
+/** where the stencil sits on the head (px relative to head centre hc): top = top of the brows, bot = bottom of the mouth, kx = px per stencil px sideways */
+const JF_LAY = { std: { top: -19, bot: 92, kx: 0.37 }, brim: { top: -4, bot: 90, kx: 0.33 }, hair: { top: -13, bot: 92, kx: 0.36 } };
+const JF_X0 = 252, jfSm = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const jkwFace = (p, cx, hc, W, expr, facing, look, lid, lay, skin) => {
+  const F = FACE[expr] || FACE.neutral, u = W / 100, kx = lay.kx, ky = (lay.bot - lay.top) / 360, mir = facing < 0, lv = Math.min(1, lid);
+  const fcx = cx + 7 * u * facing, c = (u * 0.62) / ky;
+  const M = (x, y) => [fcx + ((mir ? 2 * JF_X0 - x : x) - JF_X0) * kx, hc + lay.top + (y - 47) * ky];
+  const MP = (a) => a.map(([x, y]) => M(x, y));
+  const draw = (pts, fn, fill = INK) => p.poly(pts.map(([x, y]) => { const q = fn ? fn(x, y) : [x, y]; return M(q[0], q[1]); }), fill, 0);
+  const scr = (s) => (mir ? -s : s);
+  // ---- eyes ----
+  const eyeFn = (E, kind) => {
+    const happy = kind === "happy" || kind === "squeeze";
+    let o = { dot: 1.4, small: 1.15, lid: 1, slit: 0.55, dash: 0.2, happy: 0.6, squeeze: 0.5 }[kind] ?? 1;
+    if (!happy) o += (0.2 - o) * lv;
+    const arch = kind === "happy" ? 18 : kind === "squeeze" ? 26 : 0;
+    const piv = happy ? E.cy + 8 : E.top + (E.cy - E.top) * Math.max(0, 1 - o);
+    return (x, y) => { const a = (x - E.cx) / E.hw; return [x + look * 12, piv + (y - piv) * o - arch * (1 - a * a)]; };
+  };
+  for (const [key, s] of [["Le", -1], ["Re", 1]]) {
+    const E = JF[key]; let kind = F.eye[(facing ? scr(s) === facing : scr(s) > 0) ? 1 : 0];
+    if (kind === "shock" || kind === "spiral") {
+      const k2 = eyeKind(kind, lid);
+      if (k2 === "dash") kind = "dash";
+      else { const [ex, ey] = M(E.cx, E.cy); eye(p, k2, ex, ey + 3 * u, u * 0.78, scr(s), look, skin); continue; }
+    }
+    draw(E.pts, eyeFn(E, kind));
+  }
+  // ---- brows (inner/outer tilt from the preset; the nose stroke hangs from the right brow's inner end) ----
+  const [dI, dO] = F.brow;
+  const browFn = (B, inner, wy) => (x, y) => { const a = (x - B.cx) / B.hw, t = (a * inner + 1) / 2; return [x, y + (dO + (dI - dO) * t) * c * (wy ? wy(y) : 1)]; };
+  draw(JF.Lb.pts, browFn(JF.Lb, 1));
+  draw(JF.Rn.pts, browFn(JF.Rn, -1, (y) => 1 - jfSm((y - 105) / 80)));
+  draw(JF.Ns.pts);
+  // ---- mouth ----
+  const mk = F.mouth, Mo = JF.Mo;
+  const lift = { frown: -26, smirk: 22, smile: 26, smileWide: 40, grin: 22, laugh: 26, teeth: 10, lick: 24 }[mk] ?? 0;
+  const open = { grin: 16, laugh: 34, teeth: 22, lick: 12 }[mk] || 0, sxm = mk === "smileWide" ? 1.08 : 1;
+  const mfn = (x, y) => {
+    const a = (x - Mo.cx) / Mo.hw;
+    let yy = y - (mk === "smirk" ? lift * (a > 0 ? a * a : -0.3 * a * a) : lift * a * a);
+    if (mk === "wave") yy += 8 * Math.sin(a * 5.5);
+    yy += open * (jfSm((y - 362) / 30) - 0.4);
+    return [Mo.cx + (x - Mo.cx) * sxm, yy];
+  };
+  if (mk === "o" || mk === "O") {
+    const big = mk === "O", rx = big ? 40 : 24, ry = big ? 50 : 28, mx = Mo.cx - 4, my = 368 + (big ? 8 : 0);
+    p.poly(MP(ellPts(mx, my, rx, ry, 0, 360, 0, 28)), INK, 0);
+    p.poly(MP(ellPts(mx, my, rx * 0.55, ry * 0.62, 0, 360, 0, 28)), MOUTH, 0);
+  } else {
+    if (open) {
+      const q = []; for (let x = 222; x <= 350; x += 16) q.push([x, 358]); for (let y = 358; y <= 396; y += 6) q.push([350, y]); for (let x = 350; x >= 262; x -= 16) q.push([x, 396]);
+      q.push([252, 394], [238, 386], [226, 374], [220, 364]);
+      const ip = q.map(([x, y]) => { const r = mfn(x, y); return M(r[0], r[1]); });
+      p.poly(ip, MOUTH, 2.4 * u);
+      const bot = 396 + open * 0.6, top0 = 358 - open * 0.4;
+      p.clip(ip, () => {
+        if (mk !== "lick") { const tb = top0 + (bot - top0) * (mk === "teeth" ? 0.9 : mk === "laugh" ? 0.38 : 0.5); p.poly(MP([[210, top0 - 8], [360, top0 - 8], [360, tb], [210, tb]]), WHITE, 0); }
+        if (mk === "laugh" || mk === "lick") p.poly(MP(ellPts(Mo.cx + 4, bot - 6, 36, mk === "lick" ? 22 : 16, 0, 360, 0, 24)), TONGUE, 0);
+      });
+    }
+    draw(Mo.pts, mfn);
   }
 };
 
@@ -216,15 +308,18 @@ export const jkwFront = (p, key, opts = {}) => {
   if (O.bun) bunOn(p, H, cx, hc, light, ow, u, O.hair || HAIR_K);
   if (O.peci) peciOn(p, H, cx, hc, light, ow, u, O.peciCol || PECI, a0);
   if (O.hardhat) hardhatOn(p, H, cx, hc, light, ow, u, O.hardhat);
-  if (O.helmet) helmetOn(p, H, cx, hc, light, ow, u, O.helmet);
+  if (O.helmet) helmetOn(p, H, cx, hc, light, ow, u, O.helmet, O.face === "jkw");
   if (O.hijab) { const fp = ellPts(cx, hc - H.b * 0.12, H.a * 1.0, H.b * 0.98, 180, 360, 0, 40); p.stroke(fp, 3.4 * u, O.hijab); }
   if (O.beard) {
     const bd = blobPts(cx + 6 * u * facing, hc + 0.85 * H.b, { a: 0.62 * H.a, b: 0.62 * H.b, nTop: 2.4, nBot: 1.6, egg: -0.35, asym: 0, rot: 0, noise: 0.02, seed: seed + 4 });
     p.shadedFill(bd, O.beard, mul(O.beard, [0.86, 0.86, 0.92]), light, 0.6 * H.a, 0.3);
     p.inkRing(bd, ow * 0.8, thick);
   }
-  faceFront(p, cx, hc, W, expr, facing, look, lid, !!(O.hardhat || O.helmet), skin, O.moustache, !!O.stout);
-  if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
+  if (O.face === "jkw") jkwFace(p, cx, hc, W, expr, facing, look, lid, O.hardhat ? JF_LAY.brim : (O.hair || O.cap) && !O.peci && !O.helmet ? JF_LAY.hair : JF_LAY.std, skin);
+  else {
+    faceFront(p, cx, hc, W, expr, facing, look, lid, !!(O.hardhat || O.helmet), skin, O.moustache, !!O.stout);
+    if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
+  }
   if (O.glasses) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 13 * u, hc, 13 * u, 11 * u, null, 2.6 * u);
   if (O.glasses) p.stroke([[cx + 7 * u * facing - 1 * u, hc - 1 * u], [cx + 7 * u * facing + 1 * u, hc - 1 * u]], 2.4 * u);
   if (sweat) p.ell(cx + 40 * u * (facing || 1), hc - 22 * u, 3.4 * u, 6 * u, "#9fd4ff", 2 * u);
