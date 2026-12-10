@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}html,body{margin:0;background:#8fb0c8}</style></head>
+<body><canvas id="c" width="2400" height="1560"></canvas>
+<script type="module">
+import * as T from './toon.js';
+await document.fonts.load('700 20px Poppins');
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#b9d3e6'; g.fillRect(0, 0, 2400, 1560);
+const keys = Object.keys(T.CAST);
+const S = 0.3, cw = 600 * S, ch = 1000 * S;
+const poses = [['hang', 'hang', 'neutral'], ['wave', 'hang', 'beam'], ['fist', 'fist', 'joy'], ['point', 'hip', 'determined'], ['hold', 'hold', 'smile'], ['up', 'up', 'shout']];
+keys.forEach((k, i) => {
+  const col = i % 12, row = Math.floor(i / 12);
+  const [L, R, expr] = poses[i % poses.length];
+  g.save(); g.translate(col * 200 + 10, row * 300 + 10); g.scale(S, S);
+  const p = new T.Pen(g);
+  T.jkwFront(p, k, { L, R, expr, seed: 3 + i, heldL: k === 'prabowo' ? 'sign:02:#2f6fb5' : null, heldR: k === 'jkwSash' ? 'sign:01:#e8262d' : (k === 'jkwHard' ? 'hammer' : null) });
+  g.restore();
+  g.fillStyle = '#123'; g.font = '700 16px Poppins'; g.fillText(k, col * 200 + 20, row * 300 + 292);
+});
+// crowd row
+for (let i = 0; i < 12; i++) { g.save(); g.translate(i * 200 + 10, 610 + 10 + 0); g.scale(S, S); const p = new T.Pen(g); T.jkwFront(p, T.mkCrowd(i + 1), { L: i % 2 ? 'up' : 'hang', R: 'hang', expr: ['beam', 'joy', 'smile', 'grin'][i % 4], seed: 20 + i }); g.restore(); }
+window.done = true;
+</script></body></html>
