@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# usage: still.sh <reel dir> t1,t2,...
+cd "$1" && NODE_PATH=/opt/node22/lib/node_modules node /home/user/claude-animation-skills/skills/stick-figure/engine/tools/render.js stills "$2" 2>&1 | grep -v "^\[page\]" | head -20
