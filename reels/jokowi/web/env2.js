@@ -134,9 +134,12 @@ function bubble(ctx, x, y, w, h, tx, ty, fill = '#fff', lw = 8) {
   ctx.beginPath(); ctx.moveTo(bx - 26, by - dir * 4); ctx.lineTo(tx, ty); ctx.lineTo(bx + 26, by - dir * 4); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
   ctx.beginPath(); ctx.moveTo(bx - 22, by - dir * 6); ctx.lineTo(bx + 22, by - dir * 6); ctx.lineWidth = lw + 3; ctx.strokeStyle = fill; ctx.stroke();
 }
-function nameTag(ctx, str, x, y, size = 44, col = '#2f63c9', a = 1) {
-  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width + size * 1.1, h = size * 1.5;
-  ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); fillStroke(ctx, col, size * .13); text(ctx, str, x, y + 2, size, '#fff', INK, 0, 'Poppins', 700); ctx.restore();
+function nameTag(ctx, str, x, y, size = 44, col, a = 1) {
+  // cream pill with a red border (label style of the series); `col` is ignored on purpose so every label matches
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; str = String(str).toUpperCase(); ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width + size * 1.2, h = size * 1.45;
+  ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h * .32); ctx.fillStyle = '#fff3cf'; ctx.fill(); ctx.lineWidth = size * .2; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(x - w / 2 + size * .08, y - h / 2 + size * .08, w - size * .16, h - size * .16, h * .28); ctx.lineWidth = size * .09; ctx.strokeStyle = '#b3242b'; ctx.stroke();
+  text(ctx, str, x, y + size * .04, size, '#7a1d1d', INK, 0, 'Poppins', 700); ctx.restore();
 }
 
 // ---------- text stickers & calendar ----------

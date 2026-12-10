@@ -18,21 +18,21 @@ const CHUNKS = (() => {
   const ch = []; let cur = null;
   WORDS.forEach((w, i) => {
     const prev = WORDS[i - 1];
-    const brk = !cur || cur.words.length >= 2 || (cur.text + ' ' + w.w).length > 13 || /[.,?!]$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
+    const brk = !cur || cur.words.length >= 3 || (cur.text + ' ' + w.w).length > 22 || /[.,?!]["”]?$/.test(prev ? prev.w : '') || (prev && prev.line !== w.line);
     if (brk) { cur = { words: [w], text: w.w, s: w.s, e: w.e }; ch.push(cur); } else { cur.words.push(w); cur.text += ' ' + w.w; cur.e = w.e; }
   });
   ch.forEach((c, i) => { const n = ch[i + 1]; c.e = n && n.s - c.e < .5 ? n.s : c.e + .25; });
   return ch;
 })();
-// caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
-const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/(\d)\.(\d)/g, '$1\u0001$2').replace(/(\p{L})'(\p{L})/gu, '$1\u0002$2').replace(/[^\p{L}\p{N}% \u0001\u0002]/gu, '').replace(/\u0001/g, '.').replace(/\u0002/g, "'").replace(/\s+/g, ' ').trim();
+// caption style (like the series): UPPERCASE, keeps , . ? ! and the apostrophe in names; quotes are dropped
+const capText = s => s.toUpperCase().replace(/["\u201C\u201D]/g, '').replace(/\s+/g, ' ').trim();
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1472); ctx.scale(sc, sc);
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 13, 'Poppins', 700);
-  ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, '#fff', '#111', 0, 'Poppins', 700);
+  const cs = capText(c.text); ctx.font = '700 70px Poppins'; const fz = Math.min(70, 70 * 960 / Math.max(1, ctx.measureText(cs).width)); text(ctx, cs, 0, 0, fz, '#fff', '#111', 11, 'Poppins', 700);
+  ctx.shadowColor = 'transparent'; text(ctx, cs, 0, 0, fz, '#fff', '#111', 0, 'Poppins', 700);
   ctx.restore();
 }
 function renderShot(ctx, i, t) {

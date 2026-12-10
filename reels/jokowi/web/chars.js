@@ -51,6 +51,9 @@ function drawStick(ctx, o) {
       for (let i = 0; i < 6; i++) ctx.fillRect(-tw, tTop + .035 + i * .07, tw * 2, .035);
       ctx.restore();
     }
+    if (o.batik) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = o.batik; ctx.fillRect(-tw, tTop, tw * 2, tBot - tTop + .02);
+      for (let r = 0; r < 7; r++) for (let c = -3; c <= 3; c++) { const bx = c * .05 + (r % 2) * .025, by = tTop + .05 + r * .05; circle(ctx, bx, by, .016); ctx.fillStyle = '#f0c25a'; ctx.fill(); circle(ctx, bx, by, .007); ctx.fillStyle = o.batik; ctx.fill(); }
+      ctx.restore(); }
     if (o.vest) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = o.vest; ctx.fillRect(-tw / 2 - .01, tTop, .07, 1); ctx.fillRect(tw / 2 - .06, tTop, .07, 1); ctx.restore(); }
     if (o.belt !== false) { ctx.save(); torso(); ctx.clip(); ctx.fillStyle = '#4a2c1c'; ctx.fillRect(-tw, -.34, tw * 2, .035); ctx.fillStyle = '#e8c04a'; ctx.fillRect(-.022, -.343, .044, .041); ctx.restore(); }
     if (o.shirtGrad) { ctx.save(); torso(); ctx.clip(); const gg = ctx.createLinearGradient(0, tTop, 0, tBot); gg.addColorStop(0, 'rgba(255,255,255,0)'); gg.addColorStop(.55, 'rgba(255,255,255,0)'); gg.addColorStop(1, o.shirtGrad); ctx.fillStyle = gg; ctx.fillRect(-tw, tTop, tw * 2, tBot - tTop); ctx.restore(); }
@@ -99,6 +102,7 @@ function drawStick(ctx, o) {
     if (hat === 'peci') drawPeci(ctx, hx, hy, hr, lw, o.hatCol || '#1d1a2e');
     else if (hat === 'hardhat') drawHardHat(ctx, hx, hy, hr, lw, o.hatCol || '#ffc928');
     else if (hat === 'helmet') drawHelmet(ctx, hx, hy, hr, lw, o.hatCol || '#d83a2e');
+    else if (hat === 'hair') drawHair(ctx, hx, hy, hr, lw, o.hatCol || '#1a1620');
   }
   ctx.restore();
   ctx.restore();
@@ -273,3 +277,11 @@ function drawHelmet(ctx, hx, hy, hr, lw, col) {
 // characters
 const SKIN = '#eba56b', SKIN_SH = '#d98b52';
 const JKW = { skin: SKIN, skinSh: SKIN_SH, hat: 'peci', cols: ['#f7f6fb', '#f7f6fb'], shirtGrad: 'rgba(150,160,215,.55)', shirtShade: .08, collar: '#ffffff', buttons: true, shorts: '#262b45', armCol: '#d3d4de', belt: false };
+
+function drawHair(ctx, hx, hy, hr, lw, col) {
+  // black bowl cut with a straight fringe
+  ctx.beginPath(); ctx.arc(hx, hy, hr + .006, Math.PI + .2, -.2);
+  ctx.quadraticCurveTo(hx + hr * .55, hy - hr * .55, hx + hr * .2, hy - hr * .42); ctx.quadraticCurveTo(hx - hr * .2, hy - hr * .33, hx - hr * .55, hy - hr * .5); ctx.quadraticCurveTo(hx - hr * .88, hy - hr * .5, hx - hr * .96, hy - hr * .26);
+  ctx.closePath(); fillStroke(ctx, col, lw);
+  ctx.beginPath(); ctx.ellipse(hx - hr * .35, hy - hr * .78, hr * .22, hr * .07, -.4, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
+}
