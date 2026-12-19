@@ -175,7 +175,7 @@ export const SHOTS_H = [
   { id: 'H10', skip3d: true,
     bg: (g, lf) => { grad(g, '#eef1f6', '#b9c4d8'); g.strokeStyle = 'rgba(47,99,201,.12)'; g.lineWidth = 3; for (let y = 0; y < 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); } },
     ov: (g, lf) => { const lt = ls(lf), tt = ls(W('H10', 'tuduhan')), bt = ls(W('H10', 'terbukti.'));
-      const k = popIn(lt, 0.05); g.save(); g.translate(540, 780); g.scale(k, k); g.rotate(0.03); rrect(g, -330, -420, 660, 840, 30); fillStroke(g, '#f6efd9', 12);
+      const k = popIn(lt, 0.05); g.save(); g.translate(540, 780 + Math.sin(lt * 2.4) * 14); g.scale(k, k); g.rotate(0.03 + Math.sin(lt * 1.7) * 0.025); rrect(g, -330, -420, 660, 840, 30); fillStroke(g, '#f6efd9', 12);
       rrect(g, -120, -460, 240, 80, 16); fillStroke(g, '#9aa3b0', 8); text(g, 'BERKAS', 0, -320, 70, '#2a2a33', INK, 0);
       for (let i = 0; i < 6; i++) line(g, -250, -200 + i * 70, 250 - (i % 3) * 60, -200 + i * 70, 10, '#c9c2ae'); g.restore();
       tag(g, 'TUDUHAN', 540, 260, 66, popIn(lt, tt));
