@@ -334,3 +334,8 @@ export const SHOTS_N = [
       const tEnd = (sl('N25').b - sl('N25').a) / 30; if (lt > tEnd - 1.2) tag(g, 'BAGAIMANA PENDAPATMU?', 540, 400, 50, popIn(lt, tEnd - 1.2)); },
   },
 ];
+
+// slow push-in + drift on every flat (skip3d) shot so no frame ever freezes
+const kb = (id, lf) => { const n = Math.max(1, sl(id).b - sl(id).a), t = lf / n; return { s: 1.015 + 0.045 * t, x: Math.sin(lf * 0.021) * 6, y: Math.cos(lf * 0.017) * 5 }; };
+const wrapKB = (fn, id) => (g, lf) => { const k = kb(id, lf); g.save(); g.translate(540 + k.x, 960 + k.y); g.scale(k.s, k.s); g.translate(-540, -960); fn(g, lf); g.restore(); };
+for (const s of SHOTS_N) if (s.skip3d) { if (s.bg) s.bg = wrapKB(s.bg, s.id); if (s.ov) s.ov = wrapKB(s.ov, s.id); }
