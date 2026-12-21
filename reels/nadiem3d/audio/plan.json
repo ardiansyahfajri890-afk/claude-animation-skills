@@ -1,0 +1,547 @@
+{
+ "total": 4848,
+ "fps": 30,
+ "duration": 160.287313,
+ "shots": [
+  {
+   "id": "N1",
+   "part": "N",
+   "title": "Pendiri perusahaan teknologi terbesar",
+   "a": 0,
+   "b": 199,
+   "start": 0.0,
+   "end": 6.667,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 4.32,
+     "cue": "pop",
+     "desc": "tech"
+    },
+    {
+     "t": 5.58,
+     "cue": "ding",
+     "desc": "TERBESAR"
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "part": "N",
+   "title": "Justru hadapi kasus korupsi",
+   "a": 200,
+   "b": 363,
+   "start": 6.667,
+   "end": 12.133,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 8.18,
+     "cue": "slam",
+     "desc": "KASUS"
+    },
+    {
+     "t": 10.64,
+     "cue": "pop",
+     "desc": "MENTERI"
+    }
+   ]
+  },
+  {
+   "id": "N3",
+   "part": "N",
+   "title": "Lebih dulu lewat Gojek",
+   "a": 364,
+   "b": 522,
+   "start": 12.133,
+   "end": 17.433,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 14.26,
+     "cue": "pop",
+     "desc": "name"
+    },
+    {
+     "t": 16.52,
+     "cue": "ding",
+     "desc": "GOJEK"
+    }
+   ]
+  },
+  {
+   "id": "N4",
+   "part": "N",
+   "title": "Susah cari ojek, 2010",
+   "a": 523,
+   "b": 764,
+   "start": 17.433,
+   "end": 25.5,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 20.32,
+     "cue": "boing",
+     "desc": "waiting"
+    },
+    {
+     "t": 21.76,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 22.86,
+     "cue": "pop",
+     "desc": "founders"
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "part": "N",
+   "title": "Pesan lewat telepon",
+   "a": 765,
+   "b": 914,
+   "start": 25.5,
+   "end": 30.5,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 29.54,
+     "cue": "ding",
+     "desc": "phone"
+    }
+   ]
+  },
+  {
+   "id": "N6",
+   "part": "N",
+   "title": "2015 aplikasi",
+   "a": 915,
+   "b": 1120,
+   "start": 30.5,
+   "end": 37.367,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 31.92,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 35.8,
+     "cue": "ding",
+     "desc": "app"
+    }
+   ]
+  },
+  {
+   "id": "N7",
+   "part": "N",
+   "title": "Terus tumbuh",
+   "a": 1121,
+   "b": 1192,
+   "start": 37.367,
+   "end": 39.767,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 38.92,
+     "cue": "rise",
+     "desc": "chart"
+    }
+   ]
+  },
+  {
+   "id": "N8",
+   "part": "N",
+   "title": "Layanan bertambah",
+   "a": 1193,
+   "b": 1455,
+   "start": 39.767,
+   "end": 48.533,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 43.98,
+     "cue": "pop",
+     "desc": "food"
+    },
+    {
+     "t": 45.36,
+     "cue": "pop",
+     "desc": "box"
+    },
+    {
+     "t": 47.54,
+     "cue": "pop",
+     "desc": "more"
+    }
+   ]
+  },
+  {
+   "id": "N9",
+   "part": "N",
+   "title": "Masuk pemerintahan",
+   "a": 1456,
+   "b": 1557,
+   "start": 48.533,
+   "end": 51.933,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 50.8,
+     "cue": "whoosh",
+     "desc": "walk"
+    }
+   ]
+  },
+  {
+   "id": "N10",
+   "part": "N",
+   "title": "Oktober 2019 Mendikbudristek",
+   "a": 1558,
+   "b": 1818,
+   "start": 51.933,
+   "end": 60.633,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 52.26,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 54.82,
+     "cue": "pop",
+     "desc": "jkw"
+    },
+    {
+     "t": 56.66,
+     "cue": "ding",
+     "desc": "title"
+    }
+   ]
+  },
+  {
+   "id": "N11",
+   "part": "N",
+   "title": "Jutaan anak",
+   "a": 1819,
+   "b": 1989,
+   "start": 60.633,
+   "end": 66.333,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 64.44,
+     "cue": "pop",
+     "desc": "kids"
+    }
+   ]
+  },
+  {
+   "id": "N12",
+   "part": "N",
+   "title": "Chromebook",
+   "a": 1990,
+   "b": 2213,
+   "start": 66.333,
+   "end": 73.8,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 68.76,
+     "cue": "pop",
+     "desc": "digital"
+    },
+    {
+     "t": 71.86,
+     "cue": "ding",
+     "desc": "laptops"
+    }
+   ]
+  },
+  {
+   "id": "N13",
+   "part": "N",
+   "title": "Menyeret ke kasus hukum",
+   "a": 2214,
+   "b": 2406,
+   "start": 73.8,
+   "end": 80.233,
+   "tr": "cut",
+   "beats": [
+    {
+     "t": 77.9,
+     "cue": "boing",
+     "desc": "storm"
+    },
+    {
+     "t": 79.52,
+     "cue": "slam",
+     "desc": "KASUS HUKUM"
+    }
+   ]
+  },
+  {
+   "id": "N14",
+   "part": "N",
+   "title": "Kejagung: tersangka",
+   "a": 2407,
+   "b": 2571,
+   "start": 80.233,
+   "end": 85.733,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 80.58,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 84.86,
+     "cue": "slam",
+     "desc": "TERSANGKA"
+    }
+   ]
+  },
+  {
+   "id": "N15",
+   "part": "N",
+   "title": "Dugaan korupsi 2019-2022",
+   "a": 2572,
+   "b": 2833,
+   "start": 85.733,
+   "end": 94.467,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 88.34,
+     "cue": "pop",
+     "desc": "laptop"
+    },
+    {
+     "t": 91.32,
+     "cue": "pop",
+     "desc": "2019"
+    },
+    {
+     "t": 93.02,
+     "cue": "pop",
+     "desc": "2022"
+    }
+   ]
+  },
+  {
+   "id": "N16",
+   "part": "N",
+   "title": "Kerugian negara",
+   "a": 2834,
+   "b": 3029,
+   "start": 94.467,
+   "end": 101.0,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 95.96,
+     "cue": "pop",
+     "desc": "scales"
+    },
+    {
+     "t": 99.66,
+     "cue": "slam",
+     "desc": "KERUGIAN"
+    }
+   ]
+  },
+  {
+   "id": "N17",
+   "part": "N",
+   "title": "Nadiem membantah",
+   "a": 3030,
+   "b": 3234,
+   "start": 101.0,
+   "end": 107.833,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 101.48,
+     "cue": "slam",
+     "desc": "MEMBANTAH"
+    },
+    {
+     "t": 105.24,
+     "cue": "pop",
+     "desc": "no money"
+    }
+   ]
+  },
+  {
+   "id": "N18",
+   "part": "N",
+   "title": "Perhatian publik",
+   "a": 3235,
+   "b": 3314,
+   "start": 107.833,
+   "end": 110.5,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 109.26,
+     "cue": "pop",
+     "desc": "flashes"
+    }
+   ]
+  },
+  {
+   "id": "N19",
+   "part": "N",
+   "title": "Duduk sebagai terdakwa",
+   "a": 3315,
+   "b": 3616,
+   "start": 110.5,
+   "end": 120.567,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 118.9,
+     "cue": "slam",
+     "desc": "TERDAKWA"
+    }
+   ]
+  },
+  {
+   "id": "N20",
+   "part": "N",
+   "title": "Vonis 10 tahun",
+   "a": 3617,
+   "b": 3832,
+   "start": 120.567,
+   "end": 127.767,
+   "tr": "cut",
+   "beats": [
+    {
+     "t": 121.46,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 125.24,
+     "cue": "slam",
+     "desc": "10 TAHUN"
+    }
+   ]
+  },
+  {
+   "id": "N21",
+   "part": "N",
+   "title": "Belum selesai",
+   "a": 3833,
+   "b": 3928,
+   "start": 127.767,
+   "end": 130.967,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 130.139,
+     "cue": "pop",
+     "desc": "BELUM SELESAI"
+    }
+   ]
+  },
+  {
+   "id": "N22",
+   "part": "N",
+   "title": "Banding: 9 tahun",
+   "a": 3929,
+   "b": 4123,
+   "start": 130.967,
+   "end": 137.467,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 131.3,
+     "cue": "slam",
+     "desc": "calendar"
+    },
+    {
+     "t": 135.7,
+     "cue": "slam",
+     "desc": "9 TAHUN"
+    }
+   ]
+  },
+  {
+   "id": "N23",
+   "part": "N",
+   "title": "Kasasi ke MA",
+   "a": 4124,
+   "b": 4271,
+   "start": 137.467,
+   "end": 142.4,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 139.1,
+     "cue": "pop",
+     "desc": "TIDAK BERSALAH"
+    },
+    {
+     "t": 140.62,
+     "cue": "slam",
+     "desc": "KASASI"
+    }
+   ]
+  },
+  {
+   "id": "N24",
+   "part": "N",
+   "title": "Pendiri, menteri, perkara",
+   "a": 4272,
+   "b": 4548,
+   "start": 142.4,
+   "end": 151.633,
+   "tr": "whip",
+   "beats": [
+    {
+     "t": 143.2,
+     "cue": "pop",
+     "desc": "p1"
+    },
+    {
+     "t": 146.9,
+     "cue": "pop",
+     "desc": "p2"
+    },
+    {
+     "t": 150.28,
+     "cue": "slam",
+     "desc": "p3"
+    }
+   ]
+  },
+  {
+   "id": "N25",
+   "part": "N",
+   "title": "Jabatan besar, tanggung jawab besar",
+   "a": 4549,
+   "b": 4847,
+   "start": 151.633,
+   "end": 161.6,
+   "tr": "cut",
+   "beats": [
+    {
+     "t": 154.8,
+     "cue": "pop",
+     "desc": "scale"
+    },
+    {
+     "t": 158.2,
+     "cue": "slam",
+     "desc": "title"
+    }
+   ]
+  }
+ ]
+}

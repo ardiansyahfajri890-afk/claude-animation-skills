@@ -1,0 +1,3061 @@
+{
+  "language_code": "ind",
+  "segments": [
+    {
+      "text": "Bayangkan, seorang pria yang berhasil membangun salah satu perusahaan teknologi terbesar di Indonesia, justru harus menghadapi kasus korupsi ketika dirinya menjabat sebagai Menteri Pendidikan. Sebelum dikenal sebagai menteri, Nadim lebih dulu mencuri perhatian lewat Gojek. Berawal dari keresahannya melihat sulitnya mencari ojek, pada tahun 2010, ia mendirikan Gojek bersama rekan-rekannya. Awalnya, Gojek hanya menyediakan layanan pemesanan ojek melalui telepon. Namun, pada tahun 2015, Gojek mulai berkembang pesat setelah meluncurkan aplikasi digitalnya. Perusahaan itu terus tumbuh. Dari layanan ojek online, Gojek berkembang menjadi layanan pesan antar makanan, pengiriman barang, hingga berbagai kebutuhan sehari-hari. Kesuksesannya membawa Nadim masuk ke pemerintahan. Pada Oktober 2019, Presiden Joko Widodo menunjuknya sebagai Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi. Seorang pengusaha teknologi kini dipercaya mengurus pendidikan jutaan anak Indonesia. Salah satu program yang menjadi sorotan adalah digitalisasi pendidikan melalui pengadaan laptop Chromebook untuk sekolah-sekolah. Namun, beberapa tahun kemudian, justru program inilah yang menyeret namanya ke dalam kasus hukum. Pada September 2025, Kejaksaan Agung menetapkan Nadim sebagai tersangka dalam kasus dugaan korupsi pengadaan laptop Chromebook dan Chrome Device Management periode 2019 sampai 2022. Jaksa menduga terdapat penyalahgunaan wewenang dalam proses pengadaan yang menyebabkan kerugian negara. Nadim membantah tuduhan tersebut dan menyatakan dirinya tidak menerima aliran dana sebagaimana yang dituduhkan. Kasus ini pun menjadi perhatian publik. Bagaimana mungkin seorang mantan bos perusahaan teknologi yang pernah dipercaya mengurus pendidikan nasional, kini harus duduk sebagai terdakwa di pengadilan? Pada 30 Juni 2026, Pengadilan Tipikor menjatuhkan hukuman 10 tahun penjara kepada Nadim. Namun, perjuangan hukumnya belum selesai. Pada September 2026, Pengadilan Tinggi memangkas hukumannya menjadi 9 tahun penjara. Nadim tetap menyatakan tidak bersalah dan mengajukan kasasi ke Mahkamah Agung. Dari seorang pendiri Gojek yang sukses membangun kerajaan bisnis, menjadi menteri yang mengurus pendidikan, hingga akhirnya terseret dalam perkara korupsi. Perjalanan Nadim Makarim menjadi pengingat bahwa jabatan dan kesuksesan besar selalu datang bersama tanggung jawab yang besar pula.",
+      "start_time": 0.18,
+      "end_time": 159.92,
+      "speaker": {
+        "id": "speaker_0",
+        "name": "Speaker 0"
+      },
+      "words": [
+        {
+          "text": "Bayangkan,",
+          "start_time": 0.18,
+          "end_time": 0.72
+        },
+        {
+          "text": " ",
+          "start_time": 0.72,
+          "end_time": 1.38
+        },
+        {
+          "text": "seorang",
+          "start_time": 1.38,
+          "end_time": 1.7
+        },
+        {
+          "text": " ",
+          "start_time": 1.7,
+          "end_time": 1.78
+        },
+        {
+          "text": "pria",
+          "start_time": 1.78,
+          "end_time": 2.08
+        },
+        {
+          "text": " ",
+          "start_time": 2.08,
+          "end_time": 2.14
+        },
+        {
+          "text": "yang",
+          "start_time": 2.14,
+          "end_time": 2.26
+        },
+        {
+          "text": " ",
+          "start_time": 2.26,
+          "end_time": 2.28
+        },
+        {
+          "text": "berhasil",
+          "start_time": 2.28,
+          "end_time": 2.8
+        },
+        {
+          "text": " ",
+          "start_time": 2.8,
+          "end_time": 2.84
+        },
+        {
+          "text": "membangun",
+          "start_time": 2.84,
+          "end_time": 3.24
+        },
+        {
+          "text": " ",
+          "start_time": 3.24,
+          "end_time": 3.28
+        },
+        {
+          "text": "salah",
+          "start_time": 3.28,
+          "end_time": 3.46
+        },
+        {
+          "text": " ",
+          "start_time": 3.46,
+          "end_time": 3.5
+        },
+        {
+          "text": "satu",
+          "start_time": 3.5,
+          "end_time": 3.72
+        },
+        {
+          "text": " ",
+          "start_time": 3.72,
+          "end_time": 3.78
+        },
+        {
+          "text": "perusahaan",
+          "start_time": 3.78,
+          "end_time": 4.26
+        },
+        {
+          "text": " ",
+          "start_time": 4.26,
+          "end_time": 4.32
+        },
+        {
+          "text": "teknologi",
+          "start_time": 4.32,
+          "end_time": 4.76
+        },
+        {
+          "text": " ",
+          "start_time": 4.76,
+          "end_time": 4.82
+        },
+        {
+          "text": "terbesar",
+          "start_time": 4.82,
+          "end_time": 5.44
+        },
+        {
+          "text": " ",
+          "start_time": 5.44,
+          "end_time": 5.48
+        },
+        {
+          "text": "di",
+          "start_time": 5.48,
+          "end_time": 5.54
+        },
+        {
+          "text": " ",
+          "start_time": 5.54,
+          "end_time": 5.58
+        },
+        {
+          "text": "Indonesia,",
+          "start_time": 5.58,
+          "end_time": 6.14
+        },
+        {
+          "text": " ",
+          "start_time": 6.14,
+          "end_time": 6.78
+        },
+        {
+          "text": "justru",
+          "start_time": 6.78,
+          "end_time": 7.06
+        },
+        {
+          "text": " ",
+          "start_time": 7.06,
+          "end_time": 7.12
+        },
+        {
+          "text": "harus",
+          "start_time": 7.12,
+          "end_time": 7.32
+        },
+        {
+          "text": " ",
+          "start_time": 7.32,
+          "end_time": 7.36
+        },
+        {
+          "text": "menghadapi",
+          "start_time": 7.36,
+          "end_time": 7.76
+        },
+        {
+          "text": " ",
+          "start_time": 7.76,
+          "end_time": 7.82
+        },
+        {
+          "text": "kasus",
+          "start_time": 7.82,
+          "end_time": 8.119
+        },
+        {
+          "text": " ",
+          "start_time": 8.119,
+          "end_time": 8.18
+        },
+        {
+          "text": "korupsi",
+          "start_time": 8.18,
+          "end_time": 8.72
+        },
+        {
+          "text": " ",
+          "start_time": 8.72,
+          "end_time": 9.08
+        },
+        {
+          "text": "ketika",
+          "start_time": 9.08,
+          "end_time": 9.36
+        },
+        {
+          "text": " ",
+          "start_time": 9.36,
+          "end_time": 9.4
+        },
+        {
+          "text": "dirinya",
+          "start_time": 9.4,
+          "end_time": 9.72
+        },
+        {
+          "text": " ",
+          "start_time": 9.72,
+          "end_time": 9.76
+        },
+        {
+          "text": "menjabat",
+          "start_time": 9.76,
+          "end_time": 10.22
+        },
+        {
+          "text": " ",
+          "start_time": 10.22,
+          "end_time": 10.26
+        },
+        {
+          "text": "sebagai",
+          "start_time": 10.26,
+          "end_time": 10.58
+        },
+        {
+          "text": " ",
+          "start_time": 10.58,
+          "end_time": 10.64
+        },
+        {
+          "text": "Menteri",
+          "start_time": 10.64,
+          "end_time": 10.96
+        },
+        {
+          "text": " ",
+          "start_time": 10.96,
+          "end_time": 11.02
+        },
+        {
+          "text": "Pendidikan.",
+          "start_time": 11.02,
+          "end_time": 11.58
+        },
+        {
+          "text": " ",
+          "start_time": 11.58,
+          "end_time": 12.26
+        },
+        {
+          "text": "Sebelum",
+          "start_time": 12.26,
+          "end_time": 12.62
+        },
+        {
+          "text": " ",
+          "start_time": 12.62,
+          "end_time": 12.64
+        },
+        {
+          "text": "dikenal",
+          "start_time": 12.64,
+          "end_time": 12.98
+        },
+        {
+          "text": " ",
+          "start_time": 12.98,
+          "end_time": 13.02
+        },
+        {
+          "text": "sebagai",
+          "start_time": 13.02,
+          "end_time": 13.32
+        },
+        {
+          "text": " ",
+          "start_time": 13.32,
+          "end_time": 13.36
+        },
+        {
+          "text": "menteri,",
+          "start_time": 13.36,
+          "end_time": 13.8
+        },
+        {
+          "text": " ",
+          "start_time": 13.8,
+          "end_time": 14.26
+        },
+        {
+          "text": "Nadim",
+          "start_time": 14.26,
+          "end_time": 14.6
+        },
+        {
+          "text": " ",
+          "start_time": 14.6,
+          "end_time": 14.64
+        },
+        {
+          "text": "lebih",
+          "start_time": 14.64,
+          "end_time": 14.84
+        },
+        {
+          "text": " ",
+          "start_time": 14.84,
+          "end_time": 14.9
+        },
+        {
+          "text": "dulu",
+          "start_time": 14.9,
+          "end_time": 15.16
+        },
+        {
+          "text": " ",
+          "start_time": 15.16,
+          "end_time": 15.2
+        },
+        {
+          "text": "mencuri",
+          "start_time": 15.2,
+          "end_time": 15.58
+        },
+        {
+          "text": " ",
+          "start_time": 15.58,
+          "end_time": 15.64
+        },
+        {
+          "text": "perhatian",
+          "start_time": 15.64,
+          "end_time": 16.18
+        },
+        {
+          "text": " ",
+          "start_time": 16.18,
+          "end_time": 16.219
+        },
+        {
+          "text": "lewat",
+          "start_time": 16.219,
+          "end_time": 16.46
+        },
+        {
+          "text": " ",
+          "start_time": 16.46,
+          "end_time": 16.52
+        },
+        {
+          "text": "Gojek.",
+          "start_time": 16.52,
+          "end_time": 16.96
+        },
+        {
+          "text": " ",
+          "start_time": 16.96,
+          "end_time": 17.56
+        },
+        {
+          "text": "Berawal",
+          "start_time": 17.56,
+          "end_time": 18.0
+        },
+        {
+          "text": " ",
+          "start_time": 18.0,
+          "end_time": 18.04
+        },
+        {
+          "text": "dari",
+          "start_time": 18.04,
+          "end_time": 18.2
+        },
+        {
+          "text": " ",
+          "start_time": 18.2,
+          "end_time": 18.24
+        },
+        {
+          "text": "keresahannya",
+          "start_time": 18.24,
+          "end_time": 18.92
+        },
+        {
+          "text": " ",
+          "start_time": 18.92,
+          "end_time": 18.98
+        },
+        {
+          "text": "melihat",
+          "start_time": 18.98,
+          "end_time": 19.3
+        },
+        {
+          "text": " ",
+          "start_time": 19.3,
+          "end_time": 19.38
+        },
+        {
+          "text": "sulitnya",
+          "start_time": 19.38,
+          "end_time": 19.88
+        },
+        {
+          "text": " ",
+          "start_time": 19.88,
+          "end_time": 19.92
+        },
+        {
+          "text": "mencari",
+          "start_time": 19.92,
+          "end_time": 20.22
+        },
+        {
+          "text": " ",
+          "start_time": 20.22,
+          "end_time": 20.32
+        },
+        {
+          "text": "ojek,",
+          "start_time": 20.32,
+          "end_time": 20.68
+        },
+        {
+          "text": " ",
+          "start_time": 20.68,
+          "end_time": 21.16
+        },
+        {
+          "text": "pada",
+          "start_time": 21.16,
+          "end_time": 21.34
+        },
+        {
+          "text": " ",
+          "start_time": 21.34,
+          "end_time": 21.38
+        },
+        {
+          "text": "tahun",
+          "start_time": 21.38,
+          "end_time": 21.62
+        },
+        {
+          "text": " ",
+          "start_time": 21.62,
+          "end_time": 21.76
+        },
+        {
+          "text": "2010,",
+          "start_time": 21.76,
+          "end_time": 22.46
+        },
+        {
+          "text": " ",
+          "start_time": 22.46,
+          "end_time": 22.72
+        },
+        {
+          "text": "ia",
+          "start_time": 22.72,
+          "end_time": 22.82
+        },
+        {
+          "text": " ",
+          "start_time": 22.82,
+          "end_time": 22.86
+        },
+        {
+          "text": "mendirikan",
+          "start_time": 22.86,
+          "end_time": 23.32
+        },
+        {
+          "text": " ",
+          "start_time": 23.32,
+          "end_time": 23.4
+        },
+        {
+          "text": "Gojek",
+          "start_time": 23.4,
+          "end_time": 23.78
+        },
+        {
+          "text": " ",
+          "start_time": 23.78,
+          "end_time": 23.84
+        },
+        {
+          "text": "bersama",
+          "start_time": 23.84,
+          "end_time": 24.3
+        },
+        {
+          "text": " ",
+          "start_time": 24.3,
+          "end_time": 24.34
+        },
+        {
+          "text": "rekan-rekannya.",
+          "start_time": 24.34,
+          "end_time": 25.02
+        },
+        {
+          "text": " ",
+          "start_time": 25.02,
+          "end_time": 25.62
+        },
+        {
+          "text": "Awalnya,",
+          "start_time": 25.62,
+          "end_time": 26.08
+        },
+        {
+          "text": " ",
+          "start_time": 26.08,
+          "end_time": 26.52
+        },
+        {
+          "text": "Gojek",
+          "start_time": 26.52,
+          "end_time": 26.9
+        },
+        {
+          "text": " ",
+          "start_time": 26.9,
+          "end_time": 26.94
+        },
+        {
+          "text": "hanya",
+          "start_time": 26.94,
+          "end_time": 27.14
+        },
+        {
+          "text": " ",
+          "start_time": 27.14,
+          "end_time": 27.18
+        },
+        {
+          "text": "menyediakan",
+          "start_time": 27.18,
+          "end_time": 27.76
+        },
+        {
+          "text": " ",
+          "start_time": 27.76,
+          "end_time": 27.8
+        },
+        {
+          "text": "layanan",
+          "start_time": 27.8,
+          "end_time": 28.16
+        },
+        {
+          "text": " ",
+          "start_time": 28.16,
+          "end_time": 28.22
+        },
+        {
+          "text": "pemesanan",
+          "start_time": 28.22,
+          "end_time": 28.68
+        },
+        {
+          "text": " ",
+          "start_time": 28.68,
+          "end_time": 28.78
+        },
+        {
+          "text": "ojek",
+          "start_time": 28.78,
+          "end_time": 29.12
+        },
+        {
+          "text": " ",
+          "start_time": 29.12,
+          "end_time": 29.16
+        },
+        {
+          "text": "melalui",
+          "start_time": 29.16,
+          "end_time": 29.48
+        },
+        {
+          "text": " ",
+          "start_time": 29.48,
+          "end_time": 29.54
+        },
+        {
+          "text": "telepon.",
+          "start_time": 29.54,
+          "end_time": 30.04
+        },
+        {
+          "text": " ",
+          "start_time": 30.04,
+          "end_time": 30.62
+        },
+        {
+          "text": "Namun,",
+          "start_time": 30.62,
+          "end_time": 30.98
+        },
+        {
+          "text": " ",
+          "start_time": 30.98,
+          "end_time": 31.34
+        },
+        {
+          "text": "pada",
+          "start_time": 31.34,
+          "end_time": 31.48
+        },
+        {
+          "text": " ",
+          "start_time": 31.48,
+          "end_time": 31.54
+        },
+        {
+          "text": "tahun",
+          "start_time": 31.54,
+          "end_time": 31.76
+        },
+        {
+          "text": " ",
+          "start_time": 31.76,
+          "end_time": 31.92
+        },
+        {
+          "text": "2015,",
+          "start_time": 31.92,
+          "end_time": 32.759
+        },
+        {
+          "text": " ",
+          "start_time": 32.759,
+          "end_time": 33.16
+        },
+        {
+          "text": "Gojek",
+          "start_time": 33.16,
+          "end_time": 33.52
+        },
+        {
+          "text": " ",
+          "start_time": 33.52,
+          "end_time": 33.56
+        },
+        {
+          "text": "mulai",
+          "start_time": 33.56,
+          "end_time": 33.76
+        },
+        {
+          "text": " ",
+          "start_time": 33.76,
+          "end_time": 33.78
+        },
+        {
+          "text": "berkembang",
+          "start_time": 33.78,
+          "end_time": 34.2
+        },
+        {
+          "text": " ",
+          "start_time": 34.2,
+          "end_time": 34.26
+        },
+        {
+          "text": "pesat",
+          "start_time": 34.26,
+          "end_time": 34.7
+        },
+        {
+          "text": " ",
+          "start_time": 34.7,
+          "end_time": 34.76
+        },
+        {
+          "text": "setelah",
+          "start_time": 34.76,
+          "end_time": 35.08
+        },
+        {
+          "text": " ",
+          "start_time": 35.08,
+          "end_time": 35.12
+        },
+        {
+          "text": "meluncurkan",
+          "start_time": 35.12,
+          "end_time": 35.72
+        },
+        {
+          "text": " ",
+          "start_time": 35.72,
+          "end_time": 35.78
+        },
+        {
+          "text": "aplikasi",
+          "start_time": 35.8,
+          "end_time": 36.3
+        },
+        {
+          "text": " ",
+          "start_time": 36.3,
+          "end_time": 36.36
+        },
+        {
+          "text": "digitalnya.",
+          "start_time": 36.36,
+          "end_time": 36.98
+        },
+        {
+          "text": " ",
+          "start_time": 36.98,
+          "end_time": 37.48
+        },
+        {
+          "text": "Perusahaan",
+          "start_time": 37.48,
+          "end_time": 38.0
+        },
+        {
+          "text": " ",
+          "start_time": 38.0,
+          "end_time": 38.08
+        },
+        {
+          "text": "itu",
+          "start_time": 38.08,
+          "end_time": 38.38
+        },
+        {
+          "text": " ",
+          "start_time": 38.38,
+          "end_time": 38.52
+        },
+        {
+          "text": "terus",
+          "start_time": 38.52,
+          "end_time": 38.86
+        },
+        {
+          "text": " ",
+          "start_time": 38.86,
+          "end_time": 38.92
+        },
+        {
+          "text": "tumbuh.",
+          "start_time": 38.92,
+          "end_time": 39.32
+        },
+        {
+          "text": " ",
+          "start_time": 39.32,
+          "end_time": 39.9
+        },
+        {
+          "text": "Dari",
+          "start_time": 39.9,
+          "end_time": 40.06
+        },
+        {
+          "text": " ",
+          "start_time": 40.06,
+          "end_time": 40.14
+        },
+        {
+          "text": "layanan",
+          "start_time": 40.14,
+          "end_time": 40.48
+        },
+        {
+          "text": " ",
+          "start_time": 40.48,
+          "end_time": 40.54
+        },
+        {
+          "text": "ojek",
+          "start_time": 40.54,
+          "end_time": 40.78
+        },
+        {
+          "text": " ",
+          "start_time": 40.78,
+          "end_time": 40.84
+        },
+        {
+          "text": "online,",
+          "start_time": 40.84,
+          "end_time": 41.24
+        },
+        {
+          "text": " ",
+          "start_time": 41.24,
+          "end_time": 41.72
+        },
+        {
+          "text": "Gojek",
+          "start_time": 41.72,
+          "end_time": 42.04
+        },
+        {
+          "text": " ",
+          "start_time": 42.04,
+          "end_time": 42.08
+        },
+        {
+          "text": "berkembang",
+          "start_time": 42.08,
+          "end_time": 42.58
+        },
+        {
+          "text": " ",
+          "start_time": 42.58,
+          "end_time": 42.6
+        },
+        {
+          "text": "menjadi",
+          "start_time": 42.6,
+          "end_time": 42.92
+        },
+        {
+          "text": " ",
+          "start_time": 42.92,
+          "end_time": 42.96
+        },
+        {
+          "text": "layanan",
+          "start_time": 42.96,
+          "end_time": 43.32
+        },
+        {
+          "text": " ",
+          "start_time": 43.32,
+          "end_time": 43.38
+        },
+        {
+          "text": "pesan",
+          "start_time": 43.38,
+          "end_time": 43.66
+        },
+        {
+          "text": " ",
+          "start_time": 43.66,
+          "end_time": 43.72
+        },
+        {
+          "text": "antar",
+          "start_time": 43.72,
+          "end_time": 43.92
+        },
+        {
+          "text": " ",
+          "start_time": 43.92,
+          "end_time": 43.98
+        },
+        {
+          "text": "makanan,",
+          "start_time": 43.98,
+          "end_time": 44.48
+        },
+        {
+          "text": " ",
+          "start_time": 44.48,
+          "end_time": 44.86
+        },
+        {
+          "text": "pengiriman",
+          "start_time": 44.86,
+          "end_time": 45.3
+        },
+        {
+          "text": " ",
+          "start_time": 45.3,
+          "end_time": 45.36
+        },
+        {
+          "text": "barang,",
+          "start_time": 45.36,
+          "end_time": 45.76
+        },
+        {
+          "text": " ",
+          "start_time": 45.76,
+          "end_time": 46.16
+        },
+        {
+          "text": "hingga",
+          "start_time": 46.16,
+          "end_time": 46.4
+        },
+        {
+          "text": " ",
+          "start_time": 46.4,
+          "end_time": 46.46
+        },
+        {
+          "text": "berbagai",
+          "start_time": 46.46,
+          "end_time": 46.94
+        },
+        {
+          "text": " ",
+          "start_time": 46.94,
+          "end_time": 46.98
+        },
+        {
+          "text": "kebutuhan",
+          "start_time": 46.98,
+          "end_time": 47.5
+        },
+        {
+          "text": " ",
+          "start_time": 47.5,
+          "end_time": 47.54
+        },
+        {
+          "text": "sehari-hari.",
+          "start_time": 47.54,
+          "end_time": 48.14
+        },
+        {
+          "text": " ",
+          "start_time": 48.14,
+          "end_time": 48.64
+        },
+        {
+          "text": "Kesuksesannya",
+          "start_time": 48.64,
+          "end_time": 49.4
+        },
+        {
+          "text": " ",
+          "start_time": 49.4,
+          "end_time": 49.44
+        },
+        {
+          "text": "membawa",
+          "start_time": 49.44,
+          "end_time": 49.76
+        },
+        {
+          "text": " ",
+          "start_time": 49.76,
+          "end_time": 49.84
+        },
+        {
+          "text": "Nadim",
+          "start_time": 49.84,
+          "end_time": 50.22
+        },
+        {
+          "text": " ",
+          "start_time": 50.22,
+          "end_time": 50.28
+        },
+        {
+          "text": "masuk",
+          "start_time": 50.28,
+          "end_time": 50.66
+        },
+        {
+          "text": " ",
+          "start_time": 50.66,
+          "end_time": 50.68
+        },
+        {
+          "text": "ke",
+          "start_time": 50.68,
+          "end_time": 50.76
+        },
+        {
+          "text": " ",
+          "start_time": 50.76,
+          "end_time": 50.8
+        },
+        {
+          "text": "pemerintahan.",
+          "start_time": 50.8,
+          "end_time": 51.52
+        },
+        {
+          "text": " ",
+          "start_time": 51.52,
+          "end_time": 52.04
+        },
+        {
+          "text": "Pada",
+          "start_time": 52.04,
+          "end_time": 52.2
+        },
+        {
+          "text": " ",
+          "start_time": 52.2,
+          "end_time": 52.26
+        },
+        {
+          "text": "Oktober",
+          "start_time": 52.26,
+          "end_time": 52.64
+        },
+        {
+          "text": " ",
+          "start_time": 52.64,
+          "end_time": 52.7
+        },
+        {
+          "text": "2019,",
+          "start_time": 52.8,
+          "end_time": 53.74
+        },
+        {
+          "text": " ",
+          "start_time": 53.74,
+          "end_time": 54.1
+        },
+        {
+          "text": "Presiden",
+          "start_time": 54.1,
+          "end_time": 54.5
+        },
+        {
+          "text": " ",
+          "start_time": 54.5,
+          "end_time": 54.56
+        },
+        {
+          "text": "Joko",
+          "start_time": 54.56,
+          "end_time": 54.78
+        },
+        {
+          "text": " ",
+          "start_time": 54.78,
+          "end_time": 54.82
+        },
+        {
+          "text": "Widodo",
+          "start_time": 54.82,
+          "end_time": 55.26
+        },
+        {
+          "text": " ",
+          "start_time": 55.26,
+          "end_time": 55.32
+        },
+        {
+          "text": "menunjuknya",
+          "start_time": 55.32,
+          "end_time": 55.94
+        },
+        {
+          "text": " ",
+          "start_time": 55.94,
+          "end_time": 56.0
+        },
+        {
+          "text": "sebagai",
+          "start_time": 56.02,
+          "end_time": 56.32
+        },
+        {
+          "text": " ",
+          "start_time": 56.32,
+          "end_time": 56.36
+        },
+        {
+          "text": "Menteri",
+          "start_time": 56.36,
+          "end_time": 56.6
+        },
+        {
+          "text": " ",
+          "start_time": 56.6,
+          "end_time": 56.66
+        },
+        {
+          "text": "Pendidikan,",
+          "start_time": 56.66,
+          "end_time": 57.3
+        },
+        {
+          "text": " ",
+          "start_time": 57.3,
+          "end_time": 57.6
+        },
+        {
+          "text": "Kebudayaan,",
+          "start_time": 57.6,
+          "end_time": 58.38
+        },
+        {
+          "text": " ",
+          "start_time": 58.38,
+          "end_time": 58.76
+        },
+        {
+          "text": "Riset,",
+          "start_time": 58.76,
+          "end_time": 59.18
+        },
+        {
+          "text": " ",
+          "start_time": 59.18,
+          "end_time": 59.42
+        },
+        {
+          "text": "dan",
+          "start_time": 59.42,
+          "end_time": 59.56
+        },
+        {
+          "text": " ",
+          "start_time": 59.56,
+          "end_time": 59.62
+        },
+        {
+          "text": "Teknologi.",
+          "start_time": 59.62,
+          "end_time": 60.2
+        },
+        {
+          "text": " ",
+          "start_time": 60.2,
+          "end_time": 60.76
+        },
+        {
+          "text": "Seorang",
+          "start_time": 60.76,
+          "end_time": 61.1
+        },
+        {
+          "text": " ",
+          "start_time": 61.1,
+          "end_time": 61.14
+        },
+        {
+          "text": "pengusaha",
+          "start_time": 61.14,
+          "end_time": 61.56
+        },
+        {
+          "text": " ",
+          "start_time": 61.56,
+          "end_time": 61.62
+        },
+        {
+          "text": "teknologi",
+          "start_time": 61.62,
+          "end_time": 62.26
+        },
+        {
+          "text": " ",
+          "start_time": 62.26,
+          "end_time": 62.5
+        },
+        {
+          "text": "kini",
+          "start_time": 62.5,
+          "end_time": 62.72
+        },
+        {
+          "text": " ",
+          "start_time": 62.72,
+          "end_time": 62.76
+        },
+        {
+          "text": "dipercaya",
+          "start_time": 62.76,
+          "end_time": 63.32
+        },
+        {
+          "text": " ",
+          "start_time": 63.32,
+          "end_time": 63.38
+        },
+        {
+          "text": "mengurus",
+          "start_time": 63.38,
+          "end_time": 63.8
+        },
+        {
+          "text": " ",
+          "start_time": 63.8,
+          "end_time": 63.86
+        },
+        {
+          "text": "pendidikan",
+          "start_time": 63.86,
+          "end_time": 64.379
+        },
+        {
+          "text": " ",
+          "start_time": 64.379,
+          "end_time": 64.44
+        },
+        {
+          "text": "jutaan",
+          "start_time": 64.44,
+          "end_time": 65.019
+        },
+        {
+          "text": " ",
+          "start_time": 65.019,
+          "end_time": 65.08
+        },
+        {
+          "text": "anak",
+          "start_time": 65.08,
+          "end_time": 65.28
+        },
+        {
+          "text": " ",
+          "start_time": 65.28,
+          "end_time": 65.3
+        },
+        {
+          "text": "Indonesia.",
+          "start_time": 65.3,
+          "end_time": 65.88
+        },
+        {
+          "text": " ",
+          "start_time": 65.88,
+          "end_time": 66.44
+        },
+        {
+          "text": "Salah",
+          "start_time": 66.44,
+          "end_time": 66.62
+        },
+        {
+          "text": " ",
+          "start_time": 66.62,
+          "end_time": 66.64
+        },
+        {
+          "text": "satu",
+          "start_time": 66.64,
+          "end_time": 66.82
+        },
+        {
+          "text": " ",
+          "start_time": 66.82,
+          "end_time": 66.9
+        },
+        {
+          "text": "program",
+          "start_time": 66.9,
+          "end_time": 67.28
+        },
+        {
+          "text": " ",
+          "start_time": 67.28,
+          "end_time": 67.32
+        },
+        {
+          "text": "yang",
+          "start_time": 67.32,
+          "end_time": 67.38
+        },
+        {
+          "text": " ",
+          "start_time": 67.38,
+          "end_time": 67.42
+        },
+        {
+          "text": "menjadi",
+          "start_time": 67.42,
+          "end_time": 67.7
+        },
+        {
+          "text": " ",
+          "start_time": 67.7,
+          "end_time": 67.74
+        },
+        {
+          "text": "sorotan",
+          "start_time": 67.74,
+          "end_time": 68.28
+        },
+        {
+          "text": " ",
+          "start_time": 68.28,
+          "end_time": 68.42
+        },
+        {
+          "text": "adalah",
+          "start_time": 68.42,
+          "end_time": 68.7
+        },
+        {
+          "text": " ",
+          "start_time": 68.7,
+          "end_time": 68.76
+        },
+        {
+          "text": "digitalisasi",
+          "start_time": 68.76,
+          "end_time": 69.48
+        },
+        {
+          "text": " ",
+          "start_time": 69.48,
+          "end_time": 69.54
+        },
+        {
+          "text": "pendidikan",
+          "start_time": 69.54,
+          "end_time": 70.18
+        },
+        {
+          "text": " ",
+          "start_time": 70.18,
+          "end_time": 70.52
+        },
+        {
+          "text": "melalui",
+          "start_time": 70.52,
+          "end_time": 70.9
+        },
+        {
+          "text": " ",
+          "start_time": 70.9,
+          "end_time": 70.96
+        },
+        {
+          "text": "pengadaan",
+          "start_time": 70.96,
+          "end_time": 71.4
+        },
+        {
+          "text": " ",
+          "start_time": 71.4,
+          "end_time": 71.44
+        },
+        {
+          "text": "laptop",
+          "start_time": 71.46,
+          "end_time": 71.8
+        },
+        {
+          "text": " ",
+          "start_time": 71.8,
+          "end_time": 71.86
+        },
+        {
+          "text": "Chromebook",
+          "start_time": 71.86,
+          "end_time": 72.34
+        },
+        {
+          "text": " ",
+          "start_time": 72.34,
+          "end_time": 72.42
+        },
+        {
+          "text": "untuk",
+          "start_time": 72.42,
+          "end_time": 72.6
+        },
+        {
+          "text": " ",
+          "start_time": 72.6,
+          "end_time": 72.64
+        },
+        {
+          "text": "sekolah-sekolah.",
+          "start_time": 72.64,
+          "end_time": 73.34
+        },
+        {
+          "text": " ",
+          "start_time": 73.34,
+          "end_time": 73.92
+        },
+        {
+          "text": "Namun,",
+          "start_time": 73.92,
+          "end_time": 74.3
+        },
+        {
+          "text": " ",
+          "start_time": 74.3,
+          "end_time": 74.72
+        },
+        {
+          "text": "beberapa",
+          "start_time": 74.72,
+          "end_time": 75.08
+        },
+        {
+          "text": " ",
+          "start_time": 75.08,
+          "end_time": 75.12
+        },
+        {
+          "text": "tahun",
+          "start_time": 75.12,
+          "end_time": 75.34
+        },
+        {
+          "text": " ",
+          "start_time": 75.34,
+          "end_time": 75.38
+        },
+        {
+          "text": "kemudian,",
+          "start_time": 75.38,
+          "end_time": 75.94
+        },
+        {
+          "text": " ",
+          "start_time": 75.94,
+          "end_time": 76.5
+        },
+        {
+          "text": "justru",
+          "start_time": 76.5,
+          "end_time": 76.78
+        },
+        {
+          "text": " ",
+          "start_time": 76.78,
+          "end_time": 76.86
+        },
+        {
+          "text": "program",
+          "start_time": 76.86,
+          "end_time": 77.18
+        },
+        {
+          "text": " ",
+          "start_time": 77.18,
+          "end_time": 77.26
+        },
+        {
+          "text": "inilah",
+          "start_time": 77.26,
+          "end_time": 77.7
+        },
+        {
+          "text": " ",
+          "start_time": 77.7,
+          "end_time": 77.76
+        },
+        {
+          "text": "yang",
+          "start_time": 77.76,
+          "end_time": 77.88
+        },
+        {
+          "text": " ",
+          "start_time": 77.88,
+          "end_time": 77.9
+        },
+        {
+          "text": "menyeret",
+          "start_time": 77.9,
+          "end_time": 78.28
+        },
+        {
+          "text": " ",
+          "start_time": 78.28,
+          "end_time": 78.32
+        },
+        {
+          "text": "namanya",
+          "start_time": 78.32,
+          "end_time": 78.76
+        },
+        {
+          "text": " ",
+          "start_time": 78.76,
+          "end_time": 78.82
+        },
+        {
+          "text": "ke",
+          "start_time": 78.82,
+          "end_time": 78.9
+        },
+        {
+          "text": " ",
+          "start_time": 78.9,
+          "end_time": 78.92
+        },
+        {
+          "text": "dalam",
+          "start_time": 78.92,
+          "end_time": 79.14
+        },
+        {
+          "text": " ",
+          "start_time": 79.14,
+          "end_time": 79.18
+        },
+        {
+          "text": "kasus",
+          "start_time": 79.18,
+          "end_time": 79.48
+        },
+        {
+          "text": " ",
+          "start_time": 79.48,
+          "end_time": 79.52
+        },
+        {
+          "text": "hukum.",
+          "start_time": 79.52,
+          "end_time": 79.86
+        },
+        {
+          "text": " ",
+          "start_time": 79.86,
+          "end_time": 80.36
+        },
+        {
+          "text": "Pada",
+          "start_time": 80.36,
+          "end_time": 80.52
+        },
+        {
+          "text": " ",
+          "start_time": 80.52,
+          "end_time": 80.58
+        },
+        {
+          "text": "September",
+          "start_time": 80.58,
+          "end_time": 81.04
+        },
+        {
+          "text": " ",
+          "start_time": 81.04,
+          "end_time": 81.12
+        },
+        {
+          "text": "2025,",
+          "start_time": 81.24,
+          "end_time": 82.2
+        },
+        {
+          "text": " ",
+          "start_time": 82.2,
+          "end_time": 82.5
+        },
+        {
+          "text": "Kejaksaan",
+          "start_time": 82.5,
+          "end_time": 83.02
+        },
+        {
+          "text": " ",
+          "start_time": 83.02,
+          "end_time": 83.12
+        },
+        {
+          "text": "Agung",
+          "start_time": 83.12,
+          "end_time": 83.42
+        },
+        {
+          "text": " ",
+          "start_time": 83.42,
+          "end_time": 83.46
+        },
+        {
+          "text": "menetapkan",
+          "start_time": 83.46,
+          "end_time": 83.98
+        },
+        {
+          "text": " ",
+          "start_time": 83.98,
+          "end_time": 84.02
+        },
+        {
+          "text": "Nadim",
+          "start_time": 84.02,
+          "end_time": 84.42
+        },
+        {
+          "text": " ",
+          "start_time": 84.42,
+          "end_time": 84.48
+        },
+        {
+          "text": "sebagai",
+          "start_time": 84.48,
+          "end_time": 84.78
+        },
+        {
+          "text": " ",
+          "start_time": 84.78,
+          "end_time": 84.86
+        },
+        {
+          "text": "tersangka",
+          "start_time": 84.86,
+          "end_time": 85.52
+        },
+        {
+          "text": " ",
+          "start_time": 85.52,
+          "end_time": 85.84
+        },
+        {
+          "text": "dalam",
+          "start_time": 85.84,
+          "end_time": 86.06
+        },
+        {
+          "text": " ",
+          "start_time": 86.06,
+          "end_time": 86.14
+        },
+        {
+          "text": "kasus",
+          "start_time": 86.14,
+          "end_time": 86.48
+        },
+        {
+          "text": " ",
+          "start_time": 86.48,
+          "end_time": 86.54
+        },
+        {
+          "text": "dugaan",
+          "start_time": 86.54,
+          "end_time": 86.88
+        },
+        {
+          "text": " ",
+          "start_time": 86.88,
+          "end_time": 86.94
+        },
+        {
+          "text": "korupsi",
+          "start_time": 86.94,
+          "end_time": 87.4
+        },
+        {
+          "text": " ",
+          "start_time": 87.4,
+          "end_time": 87.46
+        },
+        {
+          "text": "pengadaan",
+          "start_time": 87.46,
+          "end_time": 87.9
+        },
+        {
+          "text": " ",
+          "start_time": 87.9,
+          "end_time": 87.94
+        },
+        {
+          "text": "laptop",
+          "start_time": 87.94,
+          "end_time": 88.28
+        },
+        {
+          "text": " ",
+          "start_time": 88.28,
+          "end_time": 88.34
+        },
+        {
+          "text": "Chromebook",
+          "start_time": 88.34,
+          "end_time": 88.82
+        },
+        {
+          "text": " ",
+          "start_time": 88.82,
+          "end_time": 89.1
+        },
+        {
+          "text": "dan",
+          "start_time": 89.1,
+          "end_time": 89.26
+        },
+        {
+          "text": " ",
+          "start_time": 89.26,
+          "end_time": 89.34
+        },
+        {
+          "text": "Chrome",
+          "start_time": 89.34,
+          "end_time": 89.58
+        },
+        {
+          "text": " ",
+          "start_time": 89.58,
+          "end_time": 89.62
+        },
+        {
+          "text": "Device",
+          "start_time": 89.62,
+          "end_time": 89.94
+        },
+        {
+          "text": " ",
+          "start_time": 89.94,
+          "end_time": 90.0
+        },
+        {
+          "text": "Management",
+          "start_time": 90.02,
+          "end_time": 90.52
+        },
+        {
+          "text": " ",
+          "start_time": 90.52,
+          "end_time": 90.82
+        },
+        {
+          "text": "periode",
+          "start_time": 90.82,
+          "end_time": 91.24
+        },
+        {
+          "text": " ",
+          "start_time": 91.24,
+          "end_time": 91.32
+        },
+        {
+          "text": "2019",
+          "start_time": 91.32,
+          "end_time": 92.38
+        },
+        {
+          "text": " ",
+          "start_time": 92.38,
+          "end_time": 92.44
+        },
+        {
+          "text": "sampai",
+          "start_time": 92.44,
+          "end_time": 92.74
+        },
+        {
+          "text": " ",
+          "start_time": 92.74,
+          "end_time": 93.0
+        },
+        {
+          "text": "2022.",
+          "start_time": 93.02,
+          "end_time": 94.0
+        },
+        {
+          "text": " ",
+          "start_time": 94.0,
+          "end_time": 94.6
+        },
+        {
+          "text": "Jaksa",
+          "start_time": 94.6,
+          "end_time": 94.88
+        },
+        {
+          "text": " ",
+          "start_time": 94.88,
+          "end_time": 94.94
+        },
+        {
+          "text": "menduga",
+          "start_time": 94.94,
+          "end_time": 95.4
+        },
+        {
+          "text": " ",
+          "start_time": 95.4,
+          "end_time": 95.48
+        },
+        {
+          "text": "terdapat",
+          "start_time": 95.48,
+          "end_time": 95.9
+        },
+        {
+          "text": " ",
+          "start_time": 95.9,
+          "end_time": 95.96
+        },
+        {
+          "text": "penyalahgunaan",
+          "start_time": 95.96,
+          "end_time": 96.72
+        },
+        {
+          "text": " ",
+          "start_time": 96.72,
+          "end_time": 96.76
+        },
+        {
+          "text": "wewenang",
+          "start_time": 96.76,
+          "end_time": 97.26
+        },
+        {
+          "text": " ",
+          "start_time": 97.26,
+          "end_time": 97.3
+        },
+        {
+          "text": "dalam",
+          "start_time": 97.3,
+          "end_time": 97.5
+        },
+        {
+          "text": " ",
+          "start_time": 97.5,
+          "end_time": 97.56
+        },
+        {
+          "text": "proses",
+          "start_time": 97.56,
+          "end_time": 97.88
+        },
+        {
+          "text": " ",
+          "start_time": 97.88,
+          "end_time": 97.94
+        },
+        {
+          "text": "pengadaan",
+          "start_time": 97.94,
+          "end_time": 98.54
+        },
+        {
+          "text": " ",
+          "start_time": 98.54,
+          "end_time": 98.86
+        },
+        {
+          "text": "yang",
+          "start_time": 98.86,
+          "end_time": 98.96
+        },
+        {
+          "text": " ",
+          "start_time": 98.96,
+          "end_time": 98.98
+        },
+        {
+          "text": "menyebabkan",
+          "start_time": 98.98,
+          "end_time": 99.6
+        },
+        {
+          "text": " ",
+          "start_time": 99.6,
+          "end_time": 99.66
+        },
+        {
+          "text": "kerugian",
+          "start_time": 99.66,
+          "end_time": 100.16
+        },
+        {
+          "text": " ",
+          "start_time": 100.16,
+          "end_time": 100.18
+        },
+        {
+          "text": "negara.",
+          "start_time": 100.18,
+          "end_time": 100.6
+        },
+        {
+          "text": " ",
+          "start_time": 100.6,
+          "end_time": 101.12
+        },
+        {
+          "text": "Nadim",
+          "start_time": 101.12,
+          "end_time": 101.44
+        },
+        {
+          "text": " ",
+          "start_time": 101.44,
+          "end_time": 101.48
+        },
+        {
+          "text": "membantah",
+          "start_time": 101.48,
+          "end_time": 102.04
+        },
+        {
+          "text": " ",
+          "start_time": 102.04,
+          "end_time": 102.1
+        },
+        {
+          "text": "tuduhan",
+          "start_time": 102.1,
+          "end_time": 102.4
+        },
+        {
+          "text": " ",
+          "start_time": 102.4,
+          "end_time": 102.44
+        },
+        {
+          "text": "tersebut",
+          "start_time": 102.44,
+          "end_time": 102.92
+        },
+        {
+          "text": " ",
+          "start_time": 102.92,
+          "end_time": 103.22
+        },
+        {
+          "text": "dan",
+          "start_time": 103.22,
+          "end_time": 103.32
+        },
+        {
+          "text": " ",
+          "start_time": 103.32,
+          "end_time": 103.36
+        },
+        {
+          "text": "menyatakan",
+          "start_time": 103.36,
+          "end_time": 103.86
+        },
+        {
+          "text": " ",
+          "start_time": 103.86,
+          "end_time": 103.9
+        },
+        {
+          "text": "dirinya",
+          "start_time": 103.9,
+          "end_time": 104.26
+        },
+        {
+          "text": " ",
+          "start_time": 104.26,
+          "end_time": 104.4
+        },
+        {
+          "text": "tidak",
+          "start_time": 104.4,
+          "end_time": 104.74
+        },
+        {
+          "text": " ",
+          "start_time": 104.74,
+          "end_time": 104.78
+        },
+        {
+          "text": "menerima",
+          "start_time": 104.78,
+          "end_time": 105.18
+        },
+        {
+          "text": " ",
+          "start_time": 105.18,
+          "end_time": 105.24
+        },
+        {
+          "text": "aliran",
+          "start_time": 105.24,
+          "end_time": 105.56
+        },
+        {
+          "text": " ",
+          "start_time": 105.56,
+          "end_time": 105.62
+        },
+        {
+          "text": "dana",
+          "start_time": 105.62,
+          "end_time": 105.94
+        },
+        {
+          "text": " ",
+          "start_time": 105.94,
+          "end_time": 106.04
+        },
+        {
+          "text": "sebagaimana",
+          "start_time": 106.04,
+          "end_time": 106.7
+        },
+        {
+          "text": " ",
+          "start_time": 106.7,
+          "end_time": 106.74
+        },
+        {
+          "text": "yang",
+          "start_time": 106.74,
+          "end_time": 106.86
+        },
+        {
+          "text": " ",
+          "start_time": 106.86,
+          "end_time": 106.88
+        },
+        {
+          "text": "dituduhkan.",
+          "start_time": 106.88,
+          "end_time": 107.5
+        },
+        {
+          "text": " ",
+          "start_time": 107.5,
+          "end_time": 107.96
+        },
+        {
+          "text": "Kasus",
+          "start_time": 107.96,
+          "end_time": 108.24
+        },
+        {
+          "text": " ",
+          "start_time": 108.24,
+          "end_time": 108.3
+        },
+        {
+          "text": "ini",
+          "start_time": 108.3,
+          "end_time": 108.44
+        },
+        {
+          "text": " ",
+          "start_time": 108.44,
+          "end_time": 108.54
+        },
+        {
+          "text": "pun",
+          "start_time": 108.54,
+          "end_time": 108.72
+        },
+        {
+          "text": " ",
+          "start_time": 108.72,
+          "end_time": 108.74
+        },
+        {
+          "text": "menjadi",
+          "start_time": 108.76,
+          "end_time": 109.2
+        },
+        {
+          "text": " ",
+          "start_time": 109.2,
+          "end_time": 109.26
+        },
+        {
+          "text": "perhatian",
+          "start_time": 109.26,
+          "end_time": 109.68
+        },
+        {
+          "text": " ",
+          "start_time": 109.68,
+          "end_time": 109.74
+        },
+        {
+          "text": "publik.",
+          "start_time": 109.74,
+          "end_time": 110.14
+        },
+        {
+          "text": " ",
+          "start_time": 110.14,
+          "end_time": 110.62
+        },
+        {
+          "text": "Bagaimana",
+          "start_time": 110.62,
+          "end_time": 111.08
+        },
+        {
+          "text": " ",
+          "start_time": 111.08,
+          "end_time": 111.12
+        },
+        {
+          "text": "mungkin",
+          "start_time": 111.12,
+          "end_time": 111.62
+        },
+        {
+          "text": " ",
+          "start_time": 111.62,
+          "end_time": 111.74
+        },
+        {
+          "text": "seorang",
+          "start_time": 111.74,
+          "end_time": 112.1
+        },
+        {
+          "text": " ",
+          "start_time": 112.1,
+          "end_time": 112.14
+        },
+        {
+          "text": "mantan",
+          "start_time": 112.14,
+          "end_time": 112.56
+        },
+        {
+          "text": " ",
+          "start_time": 112.56,
+          "end_time": 112.64
+        },
+        {
+          "text": "bos",
+          "start_time": 112.64,
+          "end_time": 112.84
+        },
+        {
+          "text": " ",
+          "start_time": 112.84,
+          "end_time": 112.9
+        },
+        {
+          "text": "perusahaan",
+          "start_time": 112.9,
+          "end_time": 113.38
+        },
+        {
+          "text": " ",
+          "start_time": 113.38,
+          "end_time": 113.42
+        },
+        {
+          "text": "teknologi",
+          "start_time": 113.42,
+          "end_time": 114.04
+        },
+        {
+          "text": " ",
+          "start_time": 114.04,
+          "end_time": 114.4
+        },
+        {
+          "text": "yang",
+          "start_time": 114.4,
+          "end_time": 114.52
+        },
+        {
+          "text": " ",
+          "start_time": 114.52,
+          "end_time": 114.6
+        },
+        {
+          "text": "pernah",
+          "start_time": 114.6,
+          "end_time": 114.92
+        },
+        {
+          "text": " ",
+          "start_time": 114.92,
+          "end_time": 114.96
+        },
+        {
+          "text": "dipercaya",
+          "start_time": 114.96,
+          "end_time": 115.54
+        },
+        {
+          "text": " ",
+          "start_time": 115.54,
+          "end_time": 115.58
+        },
+        {
+          "text": "mengurus",
+          "start_time": 115.6,
+          "end_time": 116.02
+        },
+        {
+          "text": " ",
+          "start_time": 116.02,
+          "end_time": 116.08
+        },
+        {
+          "text": "pendidikan",
+          "start_time": 116.08,
+          "end_time": 116.52
+        },
+        {
+          "text": " ",
+          "start_time": 116.52,
+          "end_time": 116.54
+        },
+        {
+          "text": "nasional,",
+          "start_time": 116.54,
+          "end_time": 117.06
+        },
+        {
+          "text": " ",
+          "start_time": 117.06,
+          "end_time": 117.58
+        },
+        {
+          "text": "kini",
+          "start_time": 117.58,
+          "end_time": 117.8
+        },
+        {
+          "text": " ",
+          "start_time": 117.8,
+          "end_time": 117.84
+        },
+        {
+          "text": "harus",
+          "start_time": 117.84,
+          "end_time": 118.06
+        },
+        {
+          "text": " ",
+          "start_time": 118.06,
+          "end_time": 118.18
+        },
+        {
+          "text": "duduk",
+          "start_time": 118.18,
+          "end_time": 118.52
+        },
+        {
+          "text": " ",
+          "start_time": 118.52,
+          "end_time": 118.56
+        },
+        {
+          "text": "sebagai",
+          "start_time": 118.56,
+          "end_time": 118.84
+        },
+        {
+          "text": " ",
+          "start_time": 118.84,
+          "end_time": 118.9
+        },
+        {
+          "text": "terdakwa",
+          "start_time": 118.9,
+          "end_time": 119.46
+        },
+        {
+          "text": " ",
+          "start_time": 119.46,
+          "end_time": 119.48
+        },
+        {
+          "text": "di",
+          "start_time": 119.5,
+          "end_time": 119.54
+        },
+        {
+          "text": " ",
+          "start_time": 119.54,
+          "end_time": 119.6
+        },
+        {
+          "text": "pengadilan?",
+          "start_time": 119.6,
+          "end_time": 120.14
+        },
+        {
+          "text": " ",
+          "start_time": 120.14,
+          "end_time": 120.68
+        },
+        {
+          "text": "Pada",
+          "start_time": 120.68,
+          "end_time": 120.86
+        },
+        {
+          "text": " ",
+          "start_time": 120.86,
+          "end_time": 120.92
+        },
+        {
+          "text": "30",
+          "start_time": 120.92,
+          "end_time": 121.4
+        },
+        {
+          "text": " ",
+          "start_time": 121.4,
+          "end_time": 121.46
+        },
+        {
+          "text": "Juni",
+          "start_time": 121.46,
+          "end_time": 121.72
+        },
+        {
+          "text": " ",
+          "start_time": 121.72,
+          "end_time": 121.92
+        },
+        {
+          "text": "2026,",
+          "start_time": 121.92,
+          "end_time": 122.88
+        },
+        {
+          "text": " ",
+          "start_time": 122.88,
+          "end_time": 123.22
+        },
+        {
+          "text": "Pengadilan",
+          "start_time": 123.22,
+          "end_time": 123.66
+        },
+        {
+          "text": " ",
+          "start_time": 123.66,
+          "end_time": 123.7
+        },
+        {
+          "text": "Tipikor",
+          "start_time": 123.7,
+          "end_time": 124.18
+        },
+        {
+          "text": " ",
+          "start_time": 124.18,
+          "end_time": 124.22
+        },
+        {
+          "text": "menjatuhkan",
+          "start_time": 124.22,
+          "end_time": 124.76
+        },
+        {
+          "text": " ",
+          "start_time": 124.76,
+          "end_time": 124.78
+        },
+        {
+          "text": "hukuman",
+          "start_time": 124.8,
+          "end_time": 125.2
+        },
+        {
+          "text": " ",
+          "start_time": 125.2,
+          "end_time": 125.24
+        },
+        {
+          "text": "10",
+          "start_time": 125.24,
+          "end_time": 125.72
+        },
+        {
+          "text": " ",
+          "start_time": 125.72,
+          "end_time": 125.8
+        },
+        {
+          "text": "tahun",
+          "start_time": 125.8,
+          "end_time": 126.02
+        },
+        {
+          "text": " ",
+          "start_time": 126.02,
+          "end_time": 126.08
+        },
+        {
+          "text": "penjara",
+          "start_time": 126.08,
+          "end_time": 126.56
+        },
+        {
+          "text": " ",
+          "start_time": 126.56,
+          "end_time": 126.64
+        },
+        {
+          "text": "kepada",
+          "start_time": 126.64,
+          "end_time": 126.92
+        },
+        {
+          "text": " ",
+          "start_time": 126.92,
+          "end_time": 126.96
+        },
+        {
+          "text": "Nadim.",
+          "start_time": 126.96,
+          "end_time": 127.36
+        },
+        {
+          "text": " ",
+          "start_time": 127.36,
+          "end_time": 127.88
+        },
+        {
+          "text": "Namun,",
+          "start_time": 127.88,
+          "end_time": 128.24
+        },
+        {
+          "text": " ",
+          "start_time": 128.24,
+          "end_time": 128.6
+        },
+        {
+          "text": "perjuangan",
+          "start_time": 128.6,
+          "end_time": 129.08
+        },
+        {
+          "text": " ",
+          "start_time": 129.08,
+          "end_time": 129.12
+        },
+        {
+          "text": "hukumnya",
+          "start_time": 129.12,
+          "end_time": 129.62
+        },
+        {
+          "text": " ",
+          "start_time": 129.62,
+          "end_time": 129.759
+        },
+        {
+          "text": "belum",
+          "start_time": 129.759,
+          "end_time": 130.06
+        },
+        {
+          "text": " ",
+          "start_time": 130.06,
+          "end_time": 130.139
+        },
+        {
+          "text": "selesai.",
+          "start_time": 130.139,
+          "end_time": 130.62
+        },
+        {
+          "text": " ",
+          "start_time": 130.62,
+          "end_time": 131.08
+        },
+        {
+          "text": "Pada",
+          "start_time": 131.08,
+          "end_time": 131.24
+        },
+        {
+          "text": " ",
+          "start_time": 131.24,
+          "end_time": 131.3
+        },
+        {
+          "text": "September",
+          "start_time": 131.3,
+          "end_time": 131.78
+        },
+        {
+          "text": " ",
+          "start_time": 131.78,
+          "end_time": 131.84
+        },
+        {
+          "text": "2026,",
+          "start_time": 131.96,
+          "end_time": 132.9
+        },
+        {
+          "text": " ",
+          "start_time": 132.9,
+          "end_time": 133.2
+        },
+        {
+          "text": "Pengadilan",
+          "start_time": 133.2,
+          "end_time": 133.66
+        },
+        {
+          "text": " ",
+          "start_time": 133.66,
+          "end_time": 133.74
+        },
+        {
+          "text": "Tinggi",
+          "start_time": 133.74,
+          "end_time": 134.04
+        },
+        {
+          "text": " ",
+          "start_time": 134.04,
+          "end_time": 134.12
+        },
+        {
+          "text": "memangkas",
+          "start_time": 134.12,
+          "end_time": 134.64
+        },
+        {
+          "text": " ",
+          "start_time": 134.64,
+          "end_time": 134.68
+        },
+        {
+          "text": "hukumannya",
+          "start_time": 134.68,
+          "end_time": 135.26
+        },
+        {
+          "text": " ",
+          "start_time": 135.26,
+          "end_time": 135.3
+        },
+        {
+          "text": "menjadi",
+          "start_time": 135.3,
+          "end_time": 135.66
+        },
+        {
+          "text": " ",
+          "start_time": 135.66,
+          "end_time": 135.7
+        },
+        {
+          "text": "9",
+          "start_time": 135.7,
+          "end_time": 136.24
+        },
+        {
+          "text": " ",
+          "start_time": 136.24,
+          "end_time": 136.28
+        },
+        {
+          "text": "tahun",
+          "start_time": 136.3,
+          "end_time": 136.5
+        },
+        {
+          "text": " ",
+          "start_time": 136.5,
+          "end_time": 136.56
+        },
+        {
+          "text": "penjara.",
+          "start_time": 136.56,
+          "end_time": 137.02
+        },
+        {
+          "text": " ",
+          "start_time": 137.02,
+          "end_time": 137.58
+        },
+        {
+          "text": "Nadim",
+          "start_time": 137.58,
+          "end_time": 137.92
+        },
+        {
+          "text": " ",
+          "start_time": 137.92,
+          "end_time": 137.96
+        },
+        {
+          "text": "tetap",
+          "start_time": 137.96,
+          "end_time": 138.2
+        },
+        {
+          "text": " ",
+          "start_time": 138.2,
+          "end_time": 138.22
+        },
+        {
+          "text": "menyatakan",
+          "start_time": 138.22,
+          "end_time": 138.72
+        },
+        {
+          "text": " ",
+          "start_time": 138.72,
+          "end_time": 138.8
+        },
+        {
+          "text": "tidak",
+          "start_time": 138.8,
+          "end_time": 139.06
+        },
+        {
+          "text": " ",
+          "start_time": 139.06,
+          "end_time": 139.1
+        },
+        {
+          "text": "bersalah",
+          "start_time": 139.1,
+          "end_time": 139.58
+        },
+        {
+          "text": " ",
+          "start_time": 139.58,
+          "end_time": 139.92
+        },
+        {
+          "text": "dan",
+          "start_time": 139.92,
+          "end_time": 140.02
+        },
+        {
+          "text": " ",
+          "start_time": 140.02,
+          "end_time": 140.06
+        },
+        {
+          "text": "mengajukan",
+          "start_time": 140.06,
+          "end_time": 140.56
+        },
+        {
+          "text": " ",
+          "start_time": 140.56,
+          "end_time": 140.62
+        },
+        {
+          "text": "kasasi",
+          "start_time": 140.62,
+          "end_time": 141.14
+        },
+        {
+          "text": " ",
+          "start_time": 141.14,
+          "end_time": 141.2
+        },
+        {
+          "text": "ke",
+          "start_time": 141.2,
+          "end_time": 141.28
+        },
+        {
+          "text": " ",
+          "start_time": 141.28,
+          "end_time": 141.3
+        },
+        {
+          "text": "Mahkamah",
+          "start_time": 141.3,
+          "end_time": 141.7
+        },
+        {
+          "text": " ",
+          "start_time": 141.7,
+          "end_time": 141.78
+        },
+        {
+          "text": "Agung.",
+          "start_time": 141.78,
+          "end_time": 142.1
+        },
+        {
+          "text": " ",
+          "start_time": 142.1,
+          "end_time": 142.52
+        },
+        {
+          "text": "Dari",
+          "start_time": 142.52,
+          "end_time": 142.78
+        },
+        {
+          "text": " ",
+          "start_time": 142.78,
+          "end_time": 142.86
+        },
+        {
+          "text": "seorang",
+          "start_time": 142.86,
+          "end_time": 143.16
+        },
+        {
+          "text": " ",
+          "start_time": 143.16,
+          "end_time": 143.2
+        },
+        {
+          "text": "pendiri",
+          "start_time": 143.2,
+          "end_time": 143.48
+        },
+        {
+          "text": " ",
+          "start_time": 143.48,
+          "end_time": 143.56
+        },
+        {
+          "text": "Gojek",
+          "start_time": 143.56,
+          "end_time": 143.92
+        },
+        {
+          "text": " ",
+          "start_time": 143.92,
+          "end_time": 143.96
+        },
+        {
+          "text": "yang",
+          "start_time": 143.98,
+          "end_time": 144.1
+        },
+        {
+          "text": " ",
+          "start_time": 144.1,
+          "end_time": 144.18
+        },
+        {
+          "text": "sukses",
+          "start_time": 144.18,
+          "end_time": 144.68
+        },
+        {
+          "text": " ",
+          "start_time": 144.68,
+          "end_time": 144.74
+        },
+        {
+          "text": "membangun",
+          "start_time": 144.74,
+          "end_time": 145.12
+        },
+        {
+          "text": " ",
+          "start_time": 145.12,
+          "end_time": 145.16
+        },
+        {
+          "text": "kerajaan",
+          "start_time": 145.16,
+          "end_time": 145.58
+        },
+        {
+          "text": " ",
+          "start_time": 145.58,
+          "end_time": 145.62
+        },
+        {
+          "text": "bisnis,",
+          "start_time": 145.62,
+          "end_time": 146.12
+        },
+        {
+          "text": " ",
+          "start_time": 146.12,
+          "end_time": 146.58
+        },
+        {
+          "text": "menjadi",
+          "start_time": 146.58,
+          "end_time": 146.86
+        },
+        {
+          "text": " ",
+          "start_time": 146.86,
+          "end_time": 146.9
+        },
+        {
+          "text": "menteri",
+          "start_time": 146.9,
+          "end_time": 147.22
+        },
+        {
+          "text": " ",
+          "start_time": 147.22,
+          "end_time": 147.26
+        },
+        {
+          "text": "yang",
+          "start_time": 147.26,
+          "end_time": 147.34
+        },
+        {
+          "text": " ",
+          "start_time": 147.34,
+          "end_time": 147.38
+        },
+        {
+          "text": "mengurus",
+          "start_time": 147.38,
+          "end_time": 147.66
+        },
+        {
+          "text": " ",
+          "start_time": 147.66,
+          "end_time": 147.72
+        },
+        {
+          "text": "pendidikan,",
+          "start_time": 147.72,
+          "end_time": 148.32
+        },
+        {
+          "text": " ",
+          "start_time": 148.32,
+          "end_time": 148.74
+        },
+        {
+          "text": "hingga",
+          "start_time": 148.74,
+          "end_time": 148.94
+        },
+        {
+          "text": " ",
+          "start_time": 148.94,
+          "end_time": 149.0
+        },
+        {
+          "text": "akhirnya",
+          "start_time": 149.0,
+          "end_time": 149.36
+        },
+        {
+          "text": " ",
+          "start_time": 149.36,
+          "end_time": 149.4
+        },
+        {
+          "text": "terseret",
+          "start_time": 149.4,
+          "end_time": 150.02
+        },
+        {
+          "text": " ",
+          "start_time": 150.02,
+          "end_time": 150.06
+        },
+        {
+          "text": "dalam",
+          "start_time": 150.06,
+          "end_time": 150.24
+        },
+        {
+          "text": " ",
+          "start_time": 150.24,
+          "end_time": 150.28
+        },
+        {
+          "text": "perkara",
+          "start_time": 150.28,
+          "end_time": 150.56
+        },
+        {
+          "text": " ",
+          "start_time": 150.56,
+          "end_time": 150.6
+        },
+        {
+          "text": "korupsi.",
+          "start_time": 150.6,
+          "end_time": 151.1
+        },
+        {
+          "text": " ",
+          "start_time": 151.1,
+          "end_time": 151.74
+        },
+        {
+          "text": "Perjalanan",
+          "start_time": 151.74,
+          "end_time": 152.28
+        },
+        {
+          "text": " ",
+          "start_time": 152.28,
+          "end_time": 152.32
+        },
+        {
+          "text": "Nadim",
+          "start_time": 152.32,
+          "end_time": 152.56
+        },
+        {
+          "text": " ",
+          "start_time": 152.56,
+          "end_time": 152.62
+        },
+        {
+          "text": "Makarim",
+          "start_time": 152.62,
+          "end_time": 153.12
+        },
+        {
+          "text": " ",
+          "start_time": 153.12,
+          "end_time": 153.16
+        },
+        {
+          "text": "menjadi",
+          "start_time": 153.16,
+          "end_time": 153.46
+        },
+        {
+          "text": " ",
+          "start_time": 153.46,
+          "end_time": 153.54
+        },
+        {
+          "text": "pengingat",
+          "start_time": 153.54,
+          "end_time": 154.14
+        },
+        {
+          "text": " ",
+          "start_time": 154.14,
+          "end_time": 154.44
+        },
+        {
+          "text": "bahwa",
+          "start_time": 154.44,
+          "end_time": 154.72
+        },
+        {
+          "text": " ",
+          "start_time": 154.72,
+          "end_time": 154.8
+        },
+        {
+          "text": "jabatan",
+          "start_time": 154.8,
+          "end_time": 155.34
+        },
+        {
+          "text": " ",
+          "start_time": 155.34,
+          "end_time": 155.38
+        },
+        {
+          "text": "dan",
+          "start_time": 155.38,
+          "end_time": 155.5
+        },
+        {
+          "text": " ",
+          "start_time": 155.5,
+          "end_time": 155.54
+        },
+        {
+          "text": "kesuksesan",
+          "start_time": 155.54,
+          "end_time": 156.12
+        },
+        {
+          "text": " ",
+          "start_time": 156.12,
+          "end_time": 156.14
+        },
+        {
+          "text": "besar",
+          "start_time": 156.16,
+          "end_time": 156.58
+        },
+        {
+          "text": " ",
+          "start_time": 156.58,
+          "end_time": 156.82
+        },
+        {
+          "text": "selalu",
+          "start_time": 156.82,
+          "end_time": 157.26
+        },
+        {
+          "text": " ",
+          "start_time": 157.26,
+          "end_time": 157.3
+        },
+        {
+          "text": "datang",
+          "start_time": 157.32,
+          "end_time": 157.74
+        },
+        {
+          "text": " ",
+          "start_time": 157.74,
+          "end_time": 157.76
+        },
+        {
+          "text": "bersama",
+          "start_time": 157.76,
+          "end_time": 158.1
+        },
+        {
+          "text": " ",
+          "start_time": 158.1,
+          "end_time": 158.2
+        },
+        {
+          "text": "tanggung",
+          "start_time": 158.2,
+          "end_time": 158.52
+        },
+        {
+          "text": " ",
+          "start_time": 158.52,
+          "end_time": 158.58
+        },
+        {
+          "text": "jawab",
+          "start_time": 158.58,
+          "end_time": 158.92
+        },
+        {
+          "text": " ",
+          "start_time": 158.92,
+          "end_time": 158.96
+        },
+        {
+          "text": "yang",
+          "start_time": 158.96,
+          "end_time": 159.1
+        },
+        {
+          "text": " ",
+          "start_time": 159.1,
+          "end_time": 159.14
+        },
+        {
+          "text": "besar",
+          "start_time": 159.14,
+          "end_time": 159.54
+        },
+        {
+          "text": " ",
+          "start_time": 159.54,
+          "end_time": 159.62
+        },
+        {
+          "text": "pula.",
+          "start_time": 159.62,
+          "end_time": 159.92
+        }
+      ]
+    }
+  ]
+}
