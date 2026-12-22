@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Anton;src:url(fonts/anton.woff2)}body{margin:0;background:#1a2b47}</style><canvas id=c width=2000 height=1700></canvas>
+<script src=words.js></script><script src=engine.js></script><script src=fig.js></script><script>
+const g=document.getElementById('c').getContext('2d');g.fillStyle='#16233a';g.fillRect(0,0,2000,1700);
+g.drawImage(munirArt('w',PAL.warm),0,0);g.drawImage(munirArt('r',PAL.red),800,0,400,500);
+personSide(g,1330,680,.8,walk(1),{pack:1});personSide(g,1600,680,.8,{hip:[0,-240],lean:.5,neck:.5,armN:[.6,2.2],armF:[.5,2],legN:[1.45,.1],legF:[1.5,.05]},{rim:'cold'});personFront(g,1850,680,.8,{},{coat:1});
+airliner(g,650,1330,.7);suitcase(g,1300,1500,.9);personFront(g,1500,1600,.8,{armL:[2.6,3],armR:[.3,2.6]},{});personFront(g,1800,1600,.8,{armL:[.25,2.3],armR:[.25,2.3]},{veil:1,skirt:1,rim:'warm'});
+document.fonts.ready.then(()=>window.ready=1)</script>
