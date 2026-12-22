@@ -1,0 +1,11 @@
+{"lead": 0.15, "tail": 1.6, "length": 0.92, "lines": [
+ {"id": "hook",   "text": "Bang Jaka|Jaka, bikin roller_coaster|rolerkoster, loop-nya|lupnya bulat sempurna.", "gap": 0.12},
+ {"id": "proud",  "text": "Kelihatannya keren, padahal bahaya banget!", "gap": 0.2},
+ {"id": "test",   "text": "Malam sebelum dibuka, dia kirim boneka uji.", "gap": 1.5},
+ {"id": "flat",   "text": "Pulangnya, gepeng|gépéng kayak kerupuk!", "gap": 0.45},
+ {"id": "why",    "text": "Soalnya, masuk lingkaran itu beloknya|béloknya mendadak. Badan ditekan sampai dua_belas|duabelas kali lipat!", "gap": 0.25},
+ {"id": "fix",    "text": "Jaka panik. Puncaknya dia tarik ke atas, sisinya dia jepit, sampai mirip tetesan air.", "gap": 0.2},
+ {"id": "smooth", "text": "Sekarang beloknya|béloknya pelan-pelan, tekanannya turun jauh.", "gap": 0.35},
+ {"id": "open",   "text": "Paginya, satu kota antre|antré.", "gap": 0.2},
+ {"id": "end",    "text": "Terus bonekanya? Malah ketagihan!", "gap": 0}
+]}

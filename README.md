@@ -29,6 +29,10 @@ See them moving: **[novitckii.com/resources/animation-skills](https://novitckii.
 
 See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.com/resources/animation-styles/)**
 
+### Voice over to 3D cartoon
+
+`/kartun-3d` turns a voice over (Indonesian or English) and its script into a finished vertical cartoon: white round-headed characters in a bright 3D world, captions on every word, music and effects. Timing is taken from the recording; a script as text or JSON both work. It has its own setup (`skills/kartun-3d/tools/setup.sh`) and two example stories in `skills/kartun-3d/example/`.
+
 ## Install
 
 You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
