@@ -7,7 +7,7 @@ T.ShaderChunk.premultiplied_alpha_fragment='{vec3 c=max(gl_FragColor.rgb,0.);gl_
 T.ShaderMaterial.prototype.onBeforeCompile=function(s){if(!this.userData.raw&&!s.fragmentShader.includes('premultiplied_alpha_fragment'))s.fragmentShader=s.fragmentShader.replace(/void\s+main\s*\(/,'void main0(')+`\nvoid main(){main0();vec3 c=max(gl_FragColor.rgb,0.);gl_FragColor.rgb=${PACK};}`};
 // once per set: additive glow in this form keeps the brighter of the two instead of adding up; the wide ground is drawn late
 const tame=g=>{if(!g.userData.tame){g.userData.tame=1;g.traverse(o=>{const p=o.geometry&&o.geometry.parameters;if(p&&o.geometry.type==='PlaneGeometry'&&p.width*p.height>5000&&!o.renderOrder)o.renderOrder=5e3;for(const m of[].concat(o.material||[]))if(m.blending===T.AdditiveBlending){m.blending=T.CustomBlending;m.blendEquation=T.MaxEquation;m.premultipliedAlpha=true}})}};
-import {Stage} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj} from './overlay.js';import {DUR} from './timing.js';import {clamp} from './util.js';
+import {Stage} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj,setCuts} from './overlay.js';import {DUR} from './timing.js';import {clamp} from './util.js';
 const {SHOTS,SET}=ST,Q=new URLSearchParams(location.hash.slice(1)),num=(k,d)=>Q.has(k)?+Q.get(k):d;
 const W=1080,H=1920,OW=Math.round(num('w',1440)/18)*18,OH=OW*16/9,K=OW/W,SC=num('s',1),FPS=num('fps',60),SHUT=num('blur',.5)/FPS,w=Math.round(OW*SC),h=Math.round(OH*SC);
 await document.fonts.load('80px ArchivoBlack');
@@ -19,7 +19,9 @@ const glc=document.createElement('canvas'),R=new T.WebGLRenderer({canvas:glc,ant
 // near things first, then the ground, the sky last: what is hidden is not worked out at all (a third less work per frame)
 R.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||a.z-b.z||a.id-b.id);
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,W/H,.1,900),world=new Stage(scene);world.sky.renderOrder=1e4;world.register(SETS);if(ST.extra){world.extra=ST.extra(world);world.g.add(world.extra.group)}
-const frame=frameOf(SHOTS);window.INFO={w:OW,h:OH,dur:DUR,shots:SHOTS.map((s,i)=>({i:i+1,a:s.a,b:s.b,name:s.name||''})),sets:Object.keys(SETS)};
+const frame=frameOf(SHOTS);setCuts(SHOTS.slice(1).filter(s=>!s.cut).map(s=>s.a));
+// key and src tell the render driver which shots changed since the last render
+window.INFO={w:OW,h:OH,dur:DUR,shots:SHOTS.map((s,i)=>({i:i+1,a:s.a,b:s.b,name:s.name||'',src:String(s.f),key:JSON.stringify([s,!!(SHOTS[i+1]||{}).cut],(k,v)=>typeof v==='function'?String(v):v)})),sets:Object.keys(SETS)};
 // ---- characters: a canvas each, just large enough that one canvas pixel is never bigger than a screen pixel -----
 const SIZES=[384,512,768,1024,1280,1536,1920,2304,2688,3072,3584],pools=new Map(),crowd=new Map();let live=[];
 const geo=new T.PlaneGeometry(CW/PXM,CH/PXM);geo.translate(0,CH/PXM/2-96/PXM,0);
@@ -37,19 +39,20 @@ const draw=(g,n,P)=>{const s=n/CW;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,n,
 let tmp;function paint(k,Ps){if(Ps.length===1)draw(k.g,k.n,Ps[0]);else{                               // a fast arm: the average of the poses it passes through
     if(!tmp||tmp[0].width!==k.n)tmp=canvas(k.n,k.n,{willReadFrequently:true});const g=k.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,k.n,k.n);g.globalCompositeOperation='lighter';g.globalAlpha=1/Ps.length;for(const P of Ps){draw(tmp[1],k.n,P);g.drawImage(tmp[0],0,0)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}k.tx.needsUpdate=true}
 const v3=new T.Vector3(),where=c=>{if(c.on){const a=c.at||[0,0,0],o=world.anchor(c.on);o.updateWorldMatrix(true,false);return v3.set(a[0],a[1],a[2]||0).applyMatrix4(o.matrixWorld)}return v3.set(...c.pos)};
-function cards(f,sub){for(const k of live)k.me.visible=false;live=[];const used={};const px=h/2/Math.tan(cam.fov*Math.PI/360);
+function cards(f,t,sub){for(const k of live)k.me.visible=false;live=[];const used={},twins={};const px=h/2/Math.tan(cam.fov*Math.PI/360);
   for(const c of f.cards){const p=where(c),s=c.s||1,need=px/Math.max(.5,p.distanceTo(cam.position))*s*Math.max(c.sx||1,c.sy||1)*CW/PXM*1.06,n=SIZES.find(z=>z>=need)||SIZES[SIZES.length-1];let k;
-    if(c.cache){const id=f.shot+'|'+c.cache;k=crowd.get(id);if(!k||k.n<n){if(k)drop(k);k=mkCard(n,true);crowd.set(id,k);paint(k,[{...(still(f.shot,c.cache)||c.P),blink:0}])}}
+    if(c.cache){const q=f.shot+'|'+c.cache,id=q+'#'+(twins[q]=(twins[q]||0)+1);k=crowd.get(id);if(!k||k.n<n){if(k)drop(k);k=mkCard(n,true);crowd.set(id,k);paint(k,[{...(still(f.shot,c.cache)||c.P),blink:0}])}}
     else{let l=pools.get(n);if(!l)pools.set(n,l=[]);const j=used[n]=(used[n]||0)+1;k=l[j-1]||(l[j-1]=mkCard(n));paint(k,sub&&sub.get(c.key)||[c.P])}
     const me=k.me;me.visible=true;live.push(k);me.scale.set(s*(c.sx||1)*(c.flip?-1:1),s*(c.sy||1),1);me.position.copy(p);
     if(c.on)world.anchor(c.on).getWorldQuaternion(me.quaternion);else me.rotation.set(0,Math.atan2(cam.position.x-c.pos[0],cam.position.z-c.pos[2])*(c.face??1),c.roll||0,'YXZ');
+    if(c.cache&&!c.on&&!c.still){const q=c.pos[0]*3.1+c.pos[2]*1.7;me.scale.y*=1+.007*Math.sin(t*2.1+q);me.rotation.z+=.006*Math.sin(t*1.3+q*1.7)}      // a crowd breathes a little
     k.tint.set(...(c.tint||[1,1,1]));k.rim.renderOrder=c.order||0}}
 // a cached crowd figure is painted once per shot, always from the first frame it appears in, so every render worker paints the same picture
 const firsts=new Map();function still(i,key){const id=i+'|'+key;if(!firsts.has(id)){const S=SHOTS[i];let P=null;for(let t=S.a+1e-4;t<S.b&&!P;t+=.1){const f=S.f(t,t-S.a),l=typeof f.cards==='function'?[]:f.cards||[];P=l.find(c=>c.cache===key)?.P||null}firsts.set(id,P)}return firsts.get(id)}
 let shotNow=-1;const tidy=i=>{if(i===shotNow)return;shotNow=i;for(const[id,k]of crowd)if(!id.startsWith(i+'|')){drop(k);crowd.delete(id)}};
 // ---- one pose of everything -----
 function pose(f,t,sub){world.update({time:t,...f.world},f.set||f.world.set||SET);tame(world.cur.group);const c=f.cam;cam.fov=c.fov;cam.position.set(...c.pos);cam.up.set(0,1,0);cam.lookAt(...c.look);if(c.roll)cam.rotateZ(c.roll);
-  if(f.swing)cam.rotateY(-Math.atan(2*f.swing*Math.tan(cam.fov*Math.PI/360)*W/H));cam.updateProjectionMatrix();cam.updateMatrixWorld();world.sky.position.copy(cam.position);if(typeof f.cards==='function')f.cards=f.cards();cards(f,sub)}
+  if(f.swing)cam.rotateY(-Math.atan(2*f.swing*Math.tan(cam.fov*Math.PI/360)*W/H));cam.updateProjectionMatrix();cam.updateMatrixWorld();world.sky.position.copy(cam.position);if(typeof f.cards==='function')f.cards=f.cards();cards(f,t,sub)}
 // ---- passes -----
 const RT=(a,b,o={})=>new T.WebGLRenderTarget(Math.round(a),Math.round(b),{type:T.HalfFloatType,depthBuffer:false,...o}),LD={type:T.UnsignedByteType};
 const main=RT(w,h,{samples:4,depthBuffer:true,depthTexture:new T.DepthTexture(w,h)}),b1=RT(270,480),b2=RT(270,480),b3=RT(90,160),b4=RT(90,160),a1=RT(w/2,h/2,LD),a2=RT(w/2,h/2,LD);let acc,l1,l2;
@@ -78,9 +81,11 @@ const cA=new T.PerspectiveCamera(),cB=new T.PerspectiveCamera(),pA=new T.Vector3
 const aim=(c,f)=>{const k=f.cam;c.fov=k.fov;c.aspect=W/H;c.near=.1;c.far=900;c.position.set(...k.pos);c.up.set(0,1,0);c.lookAt(...k.look);if(k.roll)c.rotateZ(k.roll);c.updateProjectionMatrix();c.updateMatrixWorld()};
 const apart=(a,b)=>{pA.set(...a).project(cA);pB.set(...b).project(cB);if(pA.z>1||pB.z>1||Math.abs(pA.x)>1.3||Math.abs(pA.y)>1.2)return 0;return Math.hypot((pA.x-pB.x)*w,(pA.y-pB.y)*h)/2};
 const boxes=()=>{const m=new Map();world.cur.group.traverseVisible(o=>{if(o.isMesh&&!o.isInstancedMesh){o.updateWorldMatrix(true,false);const s=o.geometry.boundingSphere||(o.geometry.computeBoundingSphere(),o.geometry.boundingSphere);m.set(o,[0,1,2].map(i=>pA.copy(s.center).setComponent(i,s.center.getComponent(i)+s.radius).applyMatrix4(o.matrixWorld).toArray()))}});return m};
+// a kick() shakes the camera hard; only a third of that is smeared, so the moment of impact stays readable
+const calm=(q,f)=>{const a=q.cam,x=((f.cam.kx||0)-(a.kx||0))*.65,y=((f.cam.ky||0)-(a.ky||0))*.65;return x||y?{...q,cam:{...a,look:[a.look[0]+x,a.look[1]+y,a.look[2]]}}:q};
 function travel(A,B,tA,tB){aim(cA,A);aim(cB,B);let m=0;const d=Math.hypot(...A.cam.pos.map((x,i)=>x-A.cam.look[i]));
   for(const[x,y]of[[0,0],[-.8,-.7],[.8,.7],[-.8,.7],[.8,-.7]])for(const z of[d,d*3]){const p=pB.set(x,y,.5).unproject(cA).sub(cA.position).normalize().multiplyScalar(z).add(cA.position).toArray();m=Math.max(m,apart(p,p))}
-  if(Array.isArray(A.cards)&&Array.isArray(B.cards)){const by=new Map(B.cards.map(c=>[c.key,c]));for(const a of A.cards){const b=by.get(a.key);if(a.key&&b&&a.pos&&b.pos)for(const y of[0,1.8])m=Math.max(m,apart([a.pos[0]-Math.sin(a.roll||0)*y,a.pos[1]+y*(a.s||1)*(a.sy||1),a.pos[2]],[b.pos[0]-Math.sin(b.roll||0)*y,b.pos[1]+y*(b.s||1)*(b.sy||1),b.pos[2]]))}}
+  if(Array.isArray(A.cards)&&Array.isArray(B.cards)){const by=new Map(B.cards.map(c=>[c.key,c]));for(const a of A.cards){const b=by.get(a.key);if(a.key&&b&&a.pos&&b.pos&&Math.hypot(...a.pos.map((x,i)=>x-b.pos[i]))<.6)for(const y of[0,1.8])m=Math.max(m,apart([a.pos[0]-Math.sin(a.roll||0)*y,a.pos[1]+y*(a.s||1)*(a.sy||1),a.pos[2]],[b.pos[0]-Math.sin(b.roll||0)*y,b.pos[1]+y*(b.s||1)*(b.sy||1),b.pos[2]]))}}
   if(JSON.stringify(A.world)!==JSON.stringify(B.world)){const st=A.set||A.world.set||SET;world.update({time:tA,...A.world},st);const p=boxes();world.update({time:tB,...B.world},st);for(const[o,b]of boxes()){const a=p.get(o);if(a)for(let i=0;i<3;i++)if(a[i][0]!==b[i][0]||a[i][1]!==b[i][1]||a[i][2]!==b[i][2])m=Math.max(m,apart(a[i],b[i]))}}
   return m}
 // poses a character passes through while the shutter is open, when its hands or head move fast enough to see
@@ -90,8 +95,8 @@ function limbs(f,i,t){if(!Array.isArray(f.cards))return null;const F=[-.4,-.2,0,
   return r.size?r:null}
 let ov,ovT;window.STAT={n:0,sub:0};
 window.renderAt=t=>{const f=frame(t),i=f.shot,whip=f.speed>0;tidy(i);let src=main,N=1,sub=null;
-  if(SHUT>0&&!whip){const A=frame(t-SHUT/2,i),B=frame(t+SHUT/2,i),m=travel(A,B,t-SHUT/2,t+SHUT/2);N=m<5?1:Math.min(12,Math.ceil(m/4.5));if(N===1)sub=limbs(f,i,t)}
-  if(N===1){pose(f,t,sub);scenePass()}else{acc=acc||RT(w,h);src=acc;const mid=N>>1;for(let j=0;j<N;j++){const k=j===N-1?mid:j>=mid?j+1:j,s=t+((k+.5)/N-.5)*SHUT;pose(frame(s,i),s);scenePass();pass(mAdd,acc,{t:main.texture,k:1/N},j===0)}}
+  if(SHUT>0&&!whip){const A=calm(frame(t-SHUT/2,i),f),B=calm(frame(t+SHUT/2,i),f),m=travel(A,B,t-SHUT/2,t+SHUT/2);N=m<5?1:Math.min(12,Math.ceil(m/4.5));if(N===1)sub=limbs(f,i,t)}
+  if(N===1){pose(f,t,sub);scenePass()}else{acc=acc||RT(w,h);src=acc;const mid=N>>1;for(let j=0;j<N;j++){const k=j===N-1?mid:j>=mid?j+1:j,s=t+((k+.5)/N-.5)*SHUT;pose(calm(frame(s,i),f),s);scenePass();pass(mAdd,acc,{t:main.texture,k:1/N},j===0)}}
   window.STAT.n++;window.STAT.sub+=N;
   const c=[cam.near,cam.far],ty=Math.tan(cam.fov*Math.PI/360);pass(mA,a1,{z:main.depthTexture,k:[ty*W/H,ty],px:[1/w,1/h],c});pass(mAB,a2,{t:a1.texture,z:main.depthTexture,d:[2/w,0],c});pass(mAB,a1,{t:a2.texture,z:main.depthTexture,d:[0,2/h],c});
   pass(mB,b1,{t:src.texture,p:[1/270,1/480]});blur(b1,b2,1.1);pass(mG,b3,{t:b1.texture,d:[1/b1.width,0]});blur(b3,b4,1.3,2);

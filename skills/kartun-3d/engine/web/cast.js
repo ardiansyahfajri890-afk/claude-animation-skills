@@ -7,10 +7,11 @@ const st=(g,w,c=INK)=>{g.lineWidth=w;g.strokeStyle=c;g.lineCap=g.lineJoin='round
 const squash=(g,y,sx,sy,f)=>{g.save();g.translate(0,y);g.scale(sx,sy);g.translate(0,-y);SX=sx;SY=sy;f();SX=SY=1;g.restore()};
 const ell=(g,x,y,a,b,r=0)=>{g.beginPath();g.ellipse(x,y,a,b,r,0,TAU)};
 const poly=(g,p,close)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));close&&g.closePath()};
-function limb(g,x0,y0,x1,y1,len,bend,w=25,c=LIMB){
-  let dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1;const h=Math.sqrt(Math.max(0,len*len/4-d*d/4))*bend;
-  const mx=(x0+x1)/2-dy/d*h*1.35,my=(y0+y1)/2+dx/d*h*1.35;
-  g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx,my,x1,y1);st(g,w,c)}
+// the elbow or knee of a limb of the given length between two points: the control point of its curve
+const joint=(x0,y0,x1,y1,len,bend)=>{const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,h=Math.sqrt(Math.max(0,len*len/4-d*d/4))*bend*1.35;return[(x0+x1)/2-dy/d*h,(y0+y1)/2+dx/d*h]};
+function limb(g,x0,y0,x1,y1,len,bend,w=25,c=LIMB,m){const[a,b]=m||joint(x0,y0,x1,y1,len,bend);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(a,b,x1,y1);st(g,w,c)}
+// where the elbow of arm 'L' or 'R' is in a pose; shot.js lets it glide from pose to pose together with the hand (P.eL, P.eR)
+export const elbow=(k,P)=>{const s=k==='L'?-1:1,[x,y]=P[k]||[s*190,-40];return joint(s*(P.fit.kind==='c'?280:300)*.33,-320,x,y,P.al||330,k==='L'?P.bl??1:P.br??-1)};
 const torsoPath=(g,w,h)=>{g.beginPath();g.moveTo(-w*.30,-h);g.bezierCurveTo(-w*.46,-h*.94,-w*.50,-h*.5,-w*.52,-h*.3);g.bezierCurveTo(-w*.55,h*.02,-w*.3,h*.03,0,h*.03);g.bezierCurveTo(w*.3,h*.03,w*.55,h*.02,w*.52,-h*.3);g.bezierCurveTo(w*.50,-h*.5,w*.46,-h*.94,w*.30,-h);g.closePath()};
 const headPath=(g,r,seed)=>{g.beginPath();for(let i=0;i<=60;i++){const a=i/60*TAU,k=r*(1+.022*Math.sin(2*a+seed)+.012*Math.sin(3*a+seed*2.3));const x=Math.cos(a)*k*1.03,y=Math.sin(a)*k*.98;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
 const shade=(g,x0,y0,x1,y1,c='rgba(40,20,70,.28)')=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'rgba(255,255,255,.12)');q.addColorStop(.45,'rgba(0,0,0,0)');q.addColorStop(1,c);g.fillStyle=q;g.fillRect(-500,-900,1000,1200)};
@@ -46,7 +47,7 @@ const FACES={ // eye, mouth, brow [inner dy, outer dy]
 const face=(g,P,brow=true)=>{const o=P.fit,r=238,F=q=>FACES[q.face]||FACES.smile;const f=F(P),k={lx:P.lx||0,ly:P.ly||0,blink:P.blink||0,spin:P.spin||0},fx=(P.turn||0)*46;g.save();g.translate(fx,0);
   // P.swap {u 0..1, other}: on the way from one expression to the next. The eyes blink, the mouth closes and opens, the brows glide
   const sw=P.swap&&P.swap.other,u=sw?P.swap.u:1,f2=sw?F(P.swap.other):f,q=sw?smooth(Math.abs(2*u-1)):1,mix=sw?(u<.5?smooth(u):1-smooth(u)):0;                      // mix: how much of the other face shows in the brows
-  const G=e=>e==='wide'||e==='star'||e==='spiral'?66:62,gap=lerp(G(f[0]),G(f2[0]),mix),eyes=f[0]!==f2[0],m=P.mouth||f[1],m2=sw?P.swap.other.mouth||f2[1]:m,my=brow?112:92;
+  const G=e=>e==='wide'||e==='star'||e==='spiral'?66:62,gap=lerp(G(f[0]),G(f2[0]),mix),eyes=f[0]!==f2[0]&&P.swap.lid!==false,m=P.mouth||f[1],m2=sw?P.swap.other.mouth||f2[1]:m,my=brow?112:92;
   for(const s of[-1,1])if(eyes&&q<.24&&f[0]!=='shut'){g.beginPath();g.moveTo(s*gap-31,8);g.quadraticCurveTo(s*gap,14,s*gap+31,8);st(g,14)}else if(eyes&&f[0]!=='shut')squash(g,6,1+.12*(1-q),Math.max(.12,q),()=>eye(g,s*gap,6,f[0],k));else eye(g,s*gap,6,f[0],k);
   if(brow&&(f[2]||(sw&&f2[2]))){const a=f[2]||f2[2],b=(sw&&f2[2])||a,w=lerp(f[2]?1:0,f2[2]?1:0,mix),i=lerp(a[0],b[0],mix),j=lerp(a[1],b[1],mix),by=lerp(f[0]==='wide'?-72:-56,f2[0]==='wide'?-72:-56,mix)+(sw?(1-q)*7:0);if(w>.02){g.globalAlpha=w;for(const s of[-1,1]){g.beginPath();g.moveTo(s*(gap-30),by+i);g.quadraticCurveTo(s*gap,by-20+(i+j)/2,s*(gap+38),by+j);st(g,17)}g.globalAlpha=1}}
   const say=()=>m!==m2?squash(g,my+18,.72+.28*q,.22+.78*q,()=>mouth(g,m,my,P.t||0)):mouth(g,m,my,P.t||0);say();
@@ -122,7 +123,7 @@ Object.assign(FIT,{
 // crowd: c0..c13
 {const r=rng(5),S=['#2f6fd0','#e2584a','#37a372','#f0a92c','#8a5bc7','#e87fa9','#36a9b8','#f3ead8'],H=['#e86f8e','#4a8fd6','#f2c14e','#59b38a','#a06bd1'];
  for(let i=0;i<14;i++){const h=['hair','peci','hijab','cap','hair','hijab','hair'][i%7];FIT['c'+i]={kind:'c',shirt:S[(i*3+1)%8],shirt2:S[(i*3+4)%8],pat:['','batik','stripe'][i%3],pants:['#39435e','#5b4636','#2d2d38'][i%3],hat:h,hatc:h==='hijab'?H[i%5]:h==='cap'?S[(i*5)%8]:['#2a201d','#3b2a22'][i%2],skin:['#fffdf9','#efe3e4','#cdb9cf']}}}
-export function person(g,P){const o=P.fit,W=o.kind==='c'?280:300,H=400,hip=-330+(P.crouch||0),lean=P.lean||0;
+export function person(g,P){const o=P.fit,b=P.breath||0,W=(o.kind==='c'?280:300)*(1+b*.007),H=400*(1+b*.011),hip=-330+(P.crouch||0),lean=P.lean||0;
   g.save();
   const lL=P.legL||[-62,0],lR=P.legR||[62,0];
   if(!P.noLegs)for(const[s,q]of[[-1,lL],[1,lR]]){limb(g,s*52,hip+8,q[0],q[1]-10,335,s*(P.crouch?-1:-.35),29);g.beginPath();g.moveTo(q[0],q[1]-9);g.lineTo(q[0]+s*30,q[1]-9);st(g,24,LIMB)}
@@ -130,7 +131,7 @@ export function person(g,P){const o=P.fit,W=o.kind==='c'?280:300,H=400,hip=-330+
   const sh=-H*.80,L=P.L||[-190,-40],R=P.R||[190,-40],bl=P.bl??1,br=P.br??-1,r=238;
   if(o.hat==='hijab'||o.hat==='panjang'){g.save();g.translate(P.hx||0,-H-r*.72);g.rotate(P.head||0);hijabBack(g,{...o,hatc:o.hatc||'#2a201d'},r);g.restore()}
   const back=P.back||'';
-  const arm=k=>{const A=k==='L'?L:R,s=k==='L'?-1:1;limb(g,s*W*.33,sh,A[0],A[1],P.al||330,k==='L'?bl:br,27);const h=P.held&&P.held[k];if(h){const z=P.grab?pop(.25+.75*(P.grab[k]??1),1.6):1;g.save();g.translate(A[0],A[1]);g.rotate(h[1]||0);if(z!==1)g.scale(z,z);PROPS[h[0]](g,h[2]);g.restore()}ell(g,A[0],A[1],27,27);g.fillStyle=LIMB;g.fill()};
+  const arm=k=>{const A=k==='L'?L:R,s=k==='L'?-1:1;limb(g,s*W*.33,sh,A[0],A[1],P.al||330,k==='L'?bl:br,27,LIMB,P['e'+k]);const h=P.held&&P.held[k];if(h){const z=P.grab?pop(.25+.75*(P.grab[k]??1),1.6):1;g.save();g.translate(A[0],A[1]);g.rotate(h[1]||0);if(z!==1)g.scale(z,z);PROPS[h[0]](g,h[2]);g.restore()}ell(g,A[0],A[1],27,27);g.fillStyle=LIMB;g.fill()};
   if(back.includes('L'))arm('L');if(back.includes('R'))arm('R');
   torso(g,P,W,H);
   if(P.sheet)P.sheet(g);
