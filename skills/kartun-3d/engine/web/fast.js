@@ -30,7 +30,7 @@ C.lights_fragment_begin='#if defined( LAMBERT ) || defined( PHONG )\n#define SUN
 export function depthMap(R,n){const gl=R.getContext(),tx=gl.createTexture(),fb=gl.createFramebuffer();R.state.activeTexture(gl.TEXTURE0);R.state.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT32F,n,n);
   for(const[k,v]of[['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE'],['COMPARE_MODE','COMPARE_REF_TO_TEXTURE'],['COMPARE_FUNC','LEQUAL']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[v]);R.state.bindTexture(gl.TEXTURE_2D,null);
   R.state.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tx,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('this browser refuses a depth-only shadow map');R.state.bindFramebuffer(gl.FRAMEBUFFER,null);
-  const d=new T.DepthTexture(n,n,T.FloatType);R.properties.get(d).__webglTexture=tx;const rt=new T.WebGLRenderTarget(n,n);rt.textures[0]=d;R.setRenderTargetFramebuffer(rt,fb);return rt}
+  const d=new T.DepthTexture(n,n,T.FloatType);R.properties.get(d).__webglTexture=tx;const rt=new T.WebGLRenderTarget(n,n);rt.textures[0]=d;R.setRenderTargetFramebuffer(rt,fb);rt.fb=fb;return rt}
 // ---- order: nearest first, so what is hidden is never shaded; big things (ground, walls) after what stands on them -----
 const far=o=>o._far||0;
 export const nearFirst=(a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(a.z+far(a.object))-(b.z+far(b.object))||a.id-b.id;
@@ -50,11 +50,35 @@ class Field{
     s.castShadow=m.castShadow;if(m.castShadow&&this.sun!==key){this.nS=this.fill(s,this.pick(sun,m.count,false));this.sun=key}}
 }
 const fields=new WeakMap(),_pv=new T.Matrix4(),_lp=new T.Matrix4();
-// before every drawing of the scene, when everything stands in its place
+// before every drawing of the scene, when everything stands in its place (shapes that change, like a flag, get a new bounding ball: it decides what is in view and which part of the shadow map they touch)
 export function prepare(scene,cam,sun){scene.updateMatrixWorld();cam.updateMatrixWorld();_pv.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const h=sun.shadow;h.updateMatrices(sun);_lp.multiplyMatrices(h.camera.projectionMatrix,h.camera.matrixWorldInverse);const key=_lp.elements.join();
-  const F=[];scene.traverseVisible(o=>{if(!o.isMesh||o._field)return;if(o.isInstancedMesh){if(o.instanceMatrix.count>MANY){let f=fields.get(o);if(!f)fields.set(o,f=new Field(o));F.push(f)}return}
-    const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();o._far=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()});
+  const F=[];scene.traverseVisible(o=>{if(!o.isMesh||o._field)return;if(o.isInstancedMesh){if(o.instanceMatrix.count>MANY){let f=fields.get(o);if(!f)fields.set(o,f=new Field(o));F.push(f)}else{const v=o.instanceMatrix.version+'/'+o.count;if(o._v!==v){o._v=v;o.computeBoundingSphere()}}return}
+    const g=o.geometry,v=g.attributes.position.version;if(g._v!==v){g._v=v;g.computeBoundingSphere()}o._far=g.boundingSphere.radius*o.matrixWorld.getMaxScaleOnAxis()});
   for(const f of F){f.update(_pv,_lp,key);f.view.updateMatrixWorld(true);f.shade.updateMatrixWorld(true)}}
+// ---- the sun's shadow map is kept between frames -----
+// What stands still under the same light lies ready in a second map (base). A frame puts back the patches its moving things (characters, flags, props) covered last time and draws only
+// those things. A depth map keeps the nearest surface whatever the order of drawing, so the result is the same to the last bit as drawing everything. An object counts as moving
+// once its matrix, shape or material has changed; set object.live=true for one whose own shader moves it (nothing here does: the wind does not move the shadows).
+const _s=new T.Vector3();
+const trace=o=>{const g=o.geometry,m=o.material;return[g.id,g.attributes.position.version,g.index?g.index.version:0,g.drawRange.start,g.drawRange.count,m.id,m.version,m.side,m.alphaTest,m.map?m.map.id:0,m.map?m.map.version:0,o.instanceMatrix?o.instanceMatrix.version:0,o.count||0]};
+export class SunShadow{
+  constructor(R){this.R=R;this.S=new WeakMap();this.L=new Map();const SM=R.shadowMap,all=SM.render;
+    SM.render=(lights,root,cam)=>{if(!SM.autoUpdate&&!SM.needsUpdate)return;const rest=lights.filter(l=>!l.isDirectionalLight),rt=R.getRenderTarget(),a=R.getActiveCubeFace(),b=R.getActiveMipmapLevel();if(rest.length)all.call(SM,rest,root,cam);for(const l of lights)if(l.isDirectionalLight)this.draw(l,root,cam,()=>all.call(SM,[l],root,cam));R.setRenderTarget(rt,a,b)}}
+  casters(root,cam,fr){const out=[],go=o=>{if(!o.visible)return;if(o.castShadow&&o.isMesh&&o.layers.test(cam.layers)&&(!o.frustumCulled||fr.intersectsObject(o)))out.push(o);for(const c of o.children)go(c)};go(root);return out}
+  seen(o,key){const e=o.matrixWorld.elements,g=trace(o);let s=this.S.get(o);if(!s){this.S.set(o,s={m:e.slice(),g,n:0,key,live:!!(o.live||o.customDepthMaterial)});return s}
+    if(s.m.some((x,i)=>x!==e[i])||s.g.some((x,i)=>x!==g[i])){if(s.key===key)s.live=true;s.m=e.slice();s.g=g;s.n++}s.key=key;return s}
+  draw(l,root,cam,render){const R=this.R,gl=R.getContext(),h=l.shadow,N=h.mapSize.x;let M=this.L.get(l);if(!M||M.N!==N)this.L.set(l,M={N,base:depthMap(R,N),work:h.map&&h.map.fb?h.map:depthMap(R,N),key:'',last:'',list:new Map(),box:[]});
+    h.updateMatrices(l);const key=h.matrix.elements.join(),fr=h.getFrustum(),still=[],live=[];for(const o of this.casters(root,cam,fr)){const s=this.seen(o,key);(s.live?live:still).push([o,s])}
+    // a light that travels with the camera or a car: no use keeping anything, draw it all
+    if(M.key!==key&&M.last!==key){M.last=key;M.key='';h.map=M.work;render();return}M.last=key;
+    let ok=M.key===key&&M.list.size===still.length;if(ok)for(const[o,s]of still)if(M.list.get(o)!==s.n){ok=false;break}
+    const hide=a=>a.forEach(q=>q[0].castShadow=false),back=a=>a.forEach(q=>q[0].castShadow=true);
+    if(!ok){hide(live);h.map=M.base;render();back(live);M.key=key;M.list=new Map(still.map(([o,s])=>[o,s.n]));M.box=[[0,0,N,N]]}
+    R.state.setScissorTest(false);R.state.bindFramebuffer(gl.READ_FRAMEBUFFER,M.base.fb);R.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER,M.work.fb);for(const[a,b,c,d]of M.box)gl.blitFramebuffer(a,b,c,d,a,b,c,d,gl.DEPTH_BUFFER_BIT,gl.NEAREST);R.state.bindFramebuffer(gl.FRAMEBUFFER,null);R.state.bindFramebuffer(gl.READ_FRAMEBUFFER,null);
+    const W=2*h.camera.right/N,B=[];let sum=0,u=[N,N,0,0];for(const[o]of live){const b=o.boundingSphere||o.geometry.boundingSphere;if(!b||o.isInstancedMesh){B.length=0;B.push([0,0,N,N]);break}
+      _s.copy(b.center).applyMatrix4(o.matrixWorld).applyMatrix4(h.matrix);const r=b.radius*o.matrixWorld.getMaxScaleOnAxis()/W+3,q=[Math.max(0,Math.floor(_s.x*N-r)),Math.max(0,Math.floor(_s.y*N-r)),Math.min(N,Math.ceil(_s.x*N+r)),Math.min(N,Math.ceil(_s.y*N+r))];if(q[2]<=q[0]||q[3]<=q[1])continue;B.push(q);sum+=(q[2]-q[0])*(q[3]-q[1]);u=[Math.min(u[0],q[0]),Math.min(u[1],q[1]),Math.max(u[2],q[2]),Math.max(u[3],q[3])]}
+    M.box=B.length>1&&sum>(u[2]-u[0])*(u[3]-u[1])?[u]:B;h.map=M.work;if(live.length){hide(still);const c=R.clear;R.clear=()=>{};try{render()}finally{R.clear=c;back(still)}}}
+}
 // ---- a painted character is a large plane that is mostly empty. It is cut into 64 x 64 cells: empty ones are not drawn, and only cells with an edge in them go through the soft-edge pass -----
 const N=64,cell=document.createElement('canvas');cell.width=cell.height=N;const cg=cell.getContext('2d',{willReadFrequently:true});
 export const cellGeo=plane=>{const g=new T.BufferGeometry();g.setAttribute('position',plane.attributes.position);g.setAttribute('uv',plane.attributes.uv);g.setIndex(new T.BufferAttribute(new Uint16Array(N*N*6),1));g.boundingSphere=plane.boundingSphere;return g};
