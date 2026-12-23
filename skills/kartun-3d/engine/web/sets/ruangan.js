@@ -1,10 +1,10 @@
 // Room (ruangan), 11 x 7 m, open towards the camera. World options: room 'rumah' | 'kelas' | 'warung'; wall '#hex'; papan 'text on the blackboard' (kelas); lampOn (default true); meja:false hides the pupils' desks in front
 // Landmarks: warung keeper stands behind the counter at [x,.3,-1.9] | back wall z=-3.5 | window x=2.6 | door x=-3.9 | free floor x -4..4, z -1..3 | camera usually z 7..9, y 1.8..2.4
 import {T,V,L,PH,canvasTex,plankTex,stripeTex,signTex} from '../stage.js';import {rng,lerp,TAU} from '../util.js';
-export default S=>{const g=new T.Group(),{box,beam}=S.tools(g),wallM=L('#f3d9a6'),W=11,D=7,H=9;
+export default S=>{const g=new T.Group(),{box,beam,wall}=S.tools(g),wallM=L('#f3d9a6'),W=11,D=7,H=9;
   const fl=box(W,.2,D+3,L('#fff',{map:plankTex('#c98f56','#6d4222',[4,1.6],6)}),0,-.1,.5);fl.castShadow=false;const w=(a,b,c,x,y,z)=>{const m=box(a,b,c,wallM,x,y,z);m.castShadow=false;return m};
   // back wall with a window hole
-  w(7.1,H,.2,-1.95,H/2,-3.5);w(1.9,H,.2,4.55,H/2,-3.5);w(2,1.45,.2,2.6,.72,-3.5);w(2,H-3.35,.2,2.6,3.35+(H-3.35)/2,-3.5);w(.2,H,D,-W/2,H/2,0);w(.2,H,D,W/2,H/2,0);box(W,.35,.08,S.woodD,0,.17,-3.37);
+  wall(W,H,.2,wallM,0,H/2,-3.5,[[2.6,1.445,2,1.905]]).castShadow=false;w(.2,H,D,-W/2,H/2,0);w(.2,H,D,W/2,H/2,0);box(W,.35,.08,S.woodD,0,.17,-3.37);
   const wh=S.white;for(const[a,b,x,y]of[[2.2,.12,2.6,3.38],[2.3,.16,2.6,1.42],[.12,2,1.6,2.4],[.12,2,3.6,2.4],[.07,1.9,2.6,2.4],[1.9,.07,2.6,2.4]])box(a,b,.18,wh,x,y,-3.42);for(const s of[-1,1]){const c=box(.5,2.2,.06,L('#e2584a'),2.6+s*1.15,2.4,-3.28);c.rotation.y=s*.25}
   box(1.3,2.7,.12,L('#8a5a33'),-3.9,1.35,-3.36);box(1.5,.12,.16,wh,-3.9,2.76,-3.36);for(const s of[-1,1])box(.12,2.76,.16,wh,-3.9+s*.72,1.38,-3.36);const kn=new T.Mesh(new T.SphereGeometry(.07,8,6),S.yellow);kn.position.set(-3.45,1.3,-3.24);g.add(kn);
   for(let x=-4.4;x<=4.5;x+=2.2){const b=box(.22,.28,D,S.woodD,x,5.5,0);b.castShadow=false}{const b=box(W,.3,.3,S.woodD,0,5.2,-3.3);b.castShadow=false}
