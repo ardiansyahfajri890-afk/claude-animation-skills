@@ -77,7 +77,7 @@ def reference(lines,lang):
     from piper_tts import PiperVoice,SynthesisConfig
     from scipy.signal import resample_poly
     m=HOME/f"voice-{lang}.onnx"
-    if not m.exists():sys.exit(f"missing {m}: run setup.sh first")
+    if not m.exists():sys.exit(f"missing {m}: run tools/setup.sh{' en' if lang=='en' else ''} first")
     v=PiperVoice.load(str(m));sr=v.config.sample_rate
     def make(ls):
         cfg=SynthesisConfig(length_scale=ls,noise_scale=.3,noise_w_scale=.3);out=[np.zeros(int(.2*sr))];t=.2;W=[]

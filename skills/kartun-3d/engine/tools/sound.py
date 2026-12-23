@@ -2,12 +2,13 @@
 import json,re,pathlib,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
 R=pathlib.Path(__file__).resolve().parent.parent;SR=48000;src=(R/"web/timing.js").read_text()
-DUR=float(re.search(r"DUR=([\d.]+)",src)[1]);WORDS=json.loads(re.search(r"WORDS=(.*);",src)[1])
+DUR=float(re.search(r"DUR\s*=\s*([\d.]+)",src)[1]);WORDS=json.loads(re.search(r"WORDS\s*=\s*(.*);",src)[1])
 def W(l,i=0):
     """second at which word i (number, or part of the word) of line l starts"""
-    ws=[w for w in WORDS if w[3]==l]
+    ws=[w for w in WORDS if w[3]==l];ask=i
+    if not ws:raise SystemExit(f"W('{l}'): there is no line {l}; there are: {' '.join(dict.fromkeys(w[3]for w in WORDS))}")
     if isinstance(i,str):ws=[w for w in ws if i.lower()in w[2].lower()];i=0
-    if not ws:raise SystemExit(f"no such word in line {l}: {i}")
+    if not ws or i>=len(ws):raise SystemExit(f"W('{l}',{ask!r}): no such word in line {l}. Its words, from 0: {' '.join(w[2]for w in WORDS if w[3]==l)}")
     return ws[i][0]
 N=int(DUR*SR);rg=np.random.default_rng(3);mus=np.zeros((N,2));fx=np.zeros((N,2))
 T=lambda d:np.arange(int(d*SR))/SR
@@ -42,6 +43,7 @@ def music(sec,bpm=126,key=0):
     MEL=[[72,None,76,79,None,76,74,72],[69,None,72,76,None,74,72,69],[77,None,76,74,None,72,69,72],[74,None,71,74,79,None,77,74]]
     MM=[[69,None,None,72,None,71,69,None],[65,None,None,69,None,72,71,None],[74,None,None,72,None,69,65,None],[68,None,71,None,76,None,74,71]]
     for a,b,k in sec:
+        if k not in('day','soft','night','tense','work','run'):print(f"note: there is no mood called '{k}', so {a:.1f}-{b:.1f} s has a melody without rhythm. There are: day soft night tense work run")
         n=int((b-a)/(B/2))+1
         for i in range(n):
             t=a+i*B/2
@@ -127,4 +129,5 @@ def finish(voice_eq=False,music_gain=.88,fx_gain=.72):
     fade=np.minimum(1,(DUR-np.arange(N)/SR)/.18)[:,None];mix=(v[:,None]+m+f)*fade;raw=R/"audio/raw.wav";sf.write(raw,mix/np.abs(mix).max()*.9,SR,subtype="FLOAT")
     o=subprocess.run(["ffmpeg","-hide_banner","-i",str(raw),"-af","ebur128","-f","null","-"],capture_output=True,text=True).stderr;g=-14-float(re.findall(r"I:\s+(-?[\d.]+) LUFS",o)[-1])
     subprocess.run(["ffmpeg","-v","error","-y","-i",str(raw),"-af",f"volume={g:.2f}dB,alimiter=limit=0.8:attack=2:release=60:level=0","-ar","48000",str(R/"audio/mix.wav")],check=True);raw.unlink()
+    (R/"audio/timing_used.js").write_text(src)   # build.sh compares: after a new timing the sound has to be made again
     r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print("voice %.1f  music %.1f  effects %.1f dB, gain %.1f dB -> audio/mix.wav"%(r(v),r(m),r(f),g))

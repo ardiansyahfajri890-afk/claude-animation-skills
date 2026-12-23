@@ -1,7 +1,9 @@
 // The shared world: sky, clouds, light, fog, materials, landscape and a small prop kit. Locations live in sets/*.js.
 import * as THREE from './lib/three.module.min.js';
-import {rng,lerp,TAU,clamp,smooth} from './util.js';
-// three.js as the sets see it: round things are really round. More segments the bigger the radius; 6 sides or fewer is taken as meant (a bolt, a hipped roof)
+import {rng,lerp,TAU,clamp,smooth,sharp} from './util.js';
+// very large surfaces are cut into pieces of at most this many metres: one triangle of 500 m is filled in only to about a pixel, and the ground trembles when the camera moves
+const PIECE=33,cuts=x=>Math.max(1,Math.ceil(x/PIECE-1e-6));
+// three.js as the sets see it: round things are really round. More segments the bigger the radius; 6 sides or fewer is taken as meant (a bolt, a hipped roof), for a flat disc or a cone 8 or fewer (a stop sign, a tower roof)
 const seg=(n,r,lo=14,hi=44)=>n<7?n:Math.max(n,Math.round(clamp(lo-3+r*34,lo,hi)));
 // a tapered shape with 3 to 6 sides is a roof: each side gets one flat normal, and its texture is laid out straight instead of being squeezed towards the top
 function flatSides(g,rt,rb,n,h){const q=g.toNonIndexed(),P=q.attributes.position,N=q.attributes.normal,U=q.attributes.uv,W=2*Math.max(rt,rb)*Math.sin(Math.PI/n),sl=(rb-rt)*Math.cos(Math.PI/n),l=Math.hypot(h,sl);
@@ -9,15 +11,20 @@ function flatSides(g,rt,rb,n,h){const q=g.toNonIndexed(),P=q.attributes.position
     for(let j=i;j<i+3;j++){U.setX(j,(f+.5+(P.getX(j)*ca-P.getZ(j)*sa)/W)/n);N.setXYZ(j,sa*h/l,sl/l,ca*h/l)}}
   g.setIndex(null);for(const k of['position','normal','uv'])g.setAttribute(k,q.attributes[k])}
 const T={...THREE,
-  SphereGeometry:class extends THREE.SphereGeometry{constructor(r=1,a=32,b=16,...k){super(r,seg(a,r,12,40),seg(b,r,8,24),...k)}},
-  CylinderGeometry:class extends THREE.CylinderGeometry{constructor(a=1,b=1,h=1,n=32,...k){super(a,b,h,seg(n,Math.max(a,b)),...k);if(n<7&&a!==b&&(k[0]??1)===1&&k.length<2)flatSides(this,a,b,n,h)}},
-  ConeGeometry:class extends THREE.ConeGeometry{constructor(r=1,h=1,n=32,...k){super(r,h,seg(n,r),...k)}},
+  PlaneGeometry:class extends THREE.PlaneGeometry{constructor(w=1,h=1,a=1,b=1){super(w,h,Math.max(a,cuts(w)),Math.max(b,cuts(h)))}},
+  BoxGeometry:class extends THREE.BoxGeometry{constructor(w=1,h=1,d=1,a=1,b=1,c=1){super(w,h,d,Math.max(a,cuts(w)),Math.max(b,cuts(h)),Math.max(c,cuts(d)))}},
+  SphereGeometry:class extends THREE.SphereGeometry{constructor(r=1,a=32,b=16,...k){super(r,...(r<.15?[seg(a,r,14,40),seg(b,r,9,24)]:[seg(a,r,32,44),seg(b,r,20,24)]),...k)}},
+  CylinderGeometry:class extends THREE.CylinderGeometry{constructor(a=1,b=1,h=1,n=32,...k){super(a,b,h,n<9&&h<Math.max(a,b)*.2?n:seg(n,Math.max(a,b)),...k);if(n<7&&a!==b&&(k[0]??1)===1&&k.length<2)flatSides(this,a,b,n,h)}},
+  ConeGeometry:class extends THREE.ConeGeometry{constructor(r=1,h=1,n=32,...k){super(r,h,n>4&&r<.2?Math.max(n,16):n<9?n:seg(n,r),...k)}},
   TorusGeometry:class extends THREE.TorusGeometry{constructor(R=1,r=.4,a=12,b=48,...k){super(R,r,Math.max(a,r>.05?14:10),b<7?b:Math.max(b,Math.round(clamp(R*40,28,96))),...k)}},
-  CircleGeometry:class extends THREE.CircleGeometry{constructor(r=1,n=32,...k){super(r,n<7?n:Math.max(n,40),...k)}}};
+  CircleGeometry:class extends THREE.CircleGeometry{constructor(r=1,n=32,...k){super(r,n<9?n:Math.max(n,Math.round(clamp(r*48,40,128))),...k)}},
+  RingGeometry:class extends THREE.RingGeometry{constructor(a=.5,b=1,n=32,...k){super(a,b,n<9?n:Math.max(n,Math.round(clamp(b*48,40,128))),...k)}}};
 export {T};
 // a texture painted with canvas calls. w and h are the units you draw in; the picture itself is TEX times larger, so lines and tiles stay crisp close up (k=1 for exact pixels)
 export const TEX=2;
-export const canvasTex=(w,h,draw,rep,k=TEX)=>{k=Math.max(1,Math.min(k,4096/Math.max(w,h)));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');if(k!==1)g.scale(c.width/w,c.height/h);draw(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}return t};
+export const canvasTex=(w,h,draw,rep,k=TEX)=>{k=Math.max(1,Math.min(k,4096/Math.max(w,h)));const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');if(k!==1){const x=c.width/w,y=c.height/h,st=g.setTransform.bind(g),b=document.createElement('canvas'),q=b.getContext('2d',{willReadFrequently:true});g.scale(x,y);g.setTransform=(...a)=>{st(x,0,0,y,0,0);if(a.length===6)g.transform(...a);else if(a[0])g.transform(a[0].a,a[0].b,a[0].c,a[0].d,a[0].e,a[0].f)};g.resetTransform=()=>st(x,0,0,y,0,0);
+  g.putImageData=(d,u,v)=>{b.width=d.width;b.height=d.height;q.putImageData(d,0,0);g.save();g.resetTransform();g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(u,v,d.width,d.height);g.drawImage(b,u,v);g.restore()};g.getImageData=(u,v,a,e)=>{b.width=a;b.height=e;q.drawImage(c,u*x,v*y,a*x,e*y,0,0,a,e);return q.getImageData(0,0,a,e)};
+  sharp(g,x);Object.defineProperties(c,{width:{configurable:true,get:()=>w},height:{configurable:true,get:()=>h}});draw(g,w,h);delete c.width;delete c.height}else draw(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}return t};
 export const V=(x,y,z)=>new T.Vector3(x,y,z);
 export const L=(c,o={})=>new T.MeshLambertMaterial({color:c,...o}); export const PH=(c,sh=60,sp='#777')=>new T.MeshPhongMaterial({color:c,shininess:sh,specular:sp});
 export const plankTex=(base,dark,rep,n=5)=>canvasTex(512,512,(g,w,h)=>{const r=rng(n*7+1),ph=h/n;for(let i=0;i<n;i++){g.fillStyle=base;g.fillRect(0,i*ph,w,ph);g.fillStyle=`rgba(${r()>.5?'255,230,190':'60,20,10'},${.05+r()*.14})`;g.fillRect(0,i*ph,w,ph);
@@ -48,21 +55,26 @@ export const windy=(m,clock,amp=.05,flutter=.02,leaf=false)=>{m.onBeforeCompile=
 export function scatter(geo,mat,list){const m=new T.InstancedMesh(geo,mat,list.length),M=new T.Matrix4(),q=new T.Quaternion();list.forEach((p,i)=>{q.setFromAxisAngle(V(0,1,0),p[4]||0);M.compose(V(p[0],p[1],p[2]),q,V(p[3],p[3]*(p[5]||1),p[3]));m.setMatrixAt(i,M)});m.castShadow=m.receiveShadow=true;m.frustumCulled=false;return m}
 
 // a box with a small bevel: its edges catch the light instead of ending in a hard corner. Faces keep the texture layout of BoxGeometry
-export function bevelBox(w,h,d,b=Math.min(.022,Math.min(w,h,d)*.16),open=[]){const P=[],N=[],U=[],I=[],H=[w/2,h/2,d/2],gone=(a,s)=>open.includes(a+','+s);
+export function bevelBox(w,h,d,b=Math.min(.022,Math.min(w,h,d)*.16),open=[]){const P=[],N=[],U=[],I=[],H=[w/2,h/2,d/2],n=[w,h,d].map(cuts),at=(k,i)=>(2*i/n[k]-1)*(H[k]-b),gone=(a,s)=>open.includes(a+','+s);
   const quad=(p,n,u)=>{const o=P.length/3;for(let i=0;i<4;i++){P.push(...p[i]);N.push(...(n[i]||n));U.push(...(u?u[i]:[.5,.5]))}I.push(o,o+1,o+2,o,o+2,o+3)};
   // six faces: axis a points out, u and v run along the face as in BoxGeometry
   const F=[[0,1,2,1,-1,1],[0,-1,2,1,1,1],[1,1,0,2,1,-1],[1,-1,0,2,1,1],[2,1,0,1,1,1],[2,-1,0,1,-1,1]],face=[];
-  for(const[a,s,u,v,su,sv]of F){const n=[0,0,0];n[a]=s;const c=[[-1,1],[-1,-1],[1,-1],[1,1]].map(([x,y])=>{const p=[0,0,0];p[a]=s*H[a];p[u]=x*su*(H[u]-b);p[v]=y*sv*(H[v]-b);return p}),t=[[-1,1],[-1,-1],[1,-1],[1,1]].map(([x,y])=>[.5+x*.5*(1-b/H[u]),.5+y*.5*(1-b/H[v])]);if(!gone(a,s))quad(c,[n,n,n,n],t);face.push({a,s,c,t,n})}
+  for(const[a,s,u,v,su,sv]of F){const m=[0,0,0];m[a]=s;const f={a,s,n:m,uv:p=>[[u,su],[v,sv]].map(([k,q])=>.5+p[k]*q/(H[k]-b)*.5*(1-b/H[k]))},pt=(i,j)=>{const p=[0,0,0];p[a]=s*H[a];p[u]=at(u,su>0?i:n[u]-i);p[v]=at(v,sv>0?j:n[v]-j);return p};face.push(f);
+    if(!gone(a,s))for(let i=0;i<n[u];i++)for(let j=0;j<n[v];j++){const c=[pt(i,j+1),pt(i,j),pt(i+1,j),pt(i+1,j+1)];quad(c,[m,m,m,m],c.map(f.uv))}}
   // twelve edges and eight corners, normals turn smoothly from one face to the next
-  const uv=(f,p)=>{const i=f.c.findIndex(q=>q.every((x,k)=>Math.abs(x-p[k])<1e-6));return f.t[i]};
-  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const A=face[i],B=face[j];if(A.a===B.a||gone(A.a,A.s)||gone(B.a,B.s))continue;const e=3-A.a-B.a,pt=(X,Y,z)=>{const p=[0,0,0];p[X.a]=X.s*H[X.a];p[Y.a]=Y.s*(H[Y.a]-b);p[e]=z*(H[e]-b);return p};const q=[pt(A,B,-1),pt(A,B,1),pt(B,A,1),pt(B,A,-1)],nn=[A.n,A.n,B.n,B.n],tt=[uv(A,q[0]),uv(A,q[1]),uv(B,q[2]),uv(B,q[3])];const x1=q[1].map((v,k)=>v-q[0][k]),x2=q[2].map((v,k)=>v-q[0][k]),cr=[x1[1]*x2[2]-x1[2]*x2[1],x1[2]*x2[0]-x1[0]*x2[2],x1[0]*x2[1]-x1[1]*x2[0]],m=cr[0]*(A.n[0]+B.n[0])+cr[1]*(A.n[1]+B.n[1])+cr[2]*(A.n[2]+B.n[2]);m>0?quad(q,nn,tt):quad([q[3],q[2],q[1],q[0]],[nn[3],nn[2],nn[1],nn[0]],[tt[3],tt[2],tt[1],tt[0]])}
+  const uv=(f,p)=>f.uv(p);
+  for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const A=face[i],B=face[j];if(A.a===B.a||gone(A.a,A.s)||gone(B.a,B.s))continue;const e=3-A.a-B.a,pt=(X,Y,z)=>{const p=[0,0,0];p[X.a]=X.s*H[X.a];p[Y.a]=Y.s*(H[Y.a]-b);p[e]=at(e,z);return p};
+    for(let c=0;c<n[e];c++){const q=[pt(A,B,c),pt(A,B,c+1),pt(B,A,c+1),pt(B,A,c)],nn=[A.n,A.n,B.n,B.n],tt=[uv(A,q[0]),uv(A,q[1]),uv(B,q[2]),uv(B,q[3])];const x1=q[1].map((v,k)=>v-q[0][k]),x2=q[2].map((v,k)=>v-q[0][k]),cr=[x1[1]*x2[2]-x1[2]*x2[1],x1[2]*x2[0]-x1[0]*x2[2],x1[0]*x2[1]-x1[1]*x2[0]],m=cr[0]*(A.n[0]+B.n[0])+cr[1]*(A.n[1]+B.n[1])+cr[2]*(A.n[2]+B.n[2]);m>0?quad(q,nn,tt):quad([q[3],q[2],q[1],q[0]],[nn[3],nn[2],nn[1],nn[0]],[tt[3],tt[2],tt[1],tt[0]])}}
   for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1]){if(gone(0,x)||gone(1,y)||gone(2,z))continue;const S=[x,y,z],p=[0,1,2].map(a=>[0,1,2].map(k=>S[k]*(H[k]-(k===a?0:b)))),n=[0,1,2].map(a=>[0,1,2].map(k=>k===a?S[k]:0)),o=P.length/3;for(let i=0;i<3;i++){P.push(...p[i]);N.push(...n[i]);U.push(...uv(face.find(f=>f.a===i&&f.s===S[i]),p[i]))}x*y*z>0?I.push(o,o+1,o+2):I.push(o,o+2,o+1)}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.userData.box=[w,h,d,b];return g}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);g.userData.box=[w,h,d,b];g.parameters={width:w,height:h,depth:d};return g}
 // a wall built from several boxes must look like one wall: where a box ends flush inside a neighbour of the same material it reaches a little into it, so no groove shows at the joint
-export function flush(root){root.updateMatrixWorld(true);const B=[],near=.004;root.traverse(o=>{const q=o.geometry&&o.geometry.userData.box;if(!q)return;const e=o.matrixWorld.elements;if([1,2,4,6,8,9].some(i=>Math.abs(e[i])>1e-5)||[0,5,10].some(i=>Math.abs(e[i]-1)>1e-5))return;const c=[e[12],e[13],e[14]];B.push({o,q,a:c.map((v,i)=>v-q[i]/2),b:c.map((v,i)=>v+q[i]/2),lo:[0,0,0],hi:[0,0,0]})});
-  for(const Q of B)for(const P of B){if(P===Q||P.o.material!==Q.o.material)continue;for(let k=0;k<3;k++){const M=[0,1,2].filter(m=>m!==k);if(!M.every(m=>P.a[m]-.02<=Q.a[m]&&Q.b[m]<=P.b[m]+.02)||!M.some(m=>Math.abs(P.a[m]-Q.a[m])<near||Math.abs(P.b[m]-Q.b[m])<near))continue;
+const alike=(a,b)=>a===b||!!a.color&&!!b.color&&['type','map','side','opacity','emissiveIntensity','shininess','vertexColors'].every(k=>a[k]===b[k])&&['color','emissive','specular'].every(k=>!a[k]||a[k].equals(b[k]));
+export function flush(root){root.updateMatrixWorld(true);const B=[],near=.004;root.traverse(o=>{const q=o.geometry&&o.geometry.userData.box;if(!q||o.geometry.attributes.position.version)return;const e=o.matrixWorld.elements;if([1,2,4,6,8,9].some(i=>Math.abs(e[i])>1e-5)||[0,5,10].some(i=>Math.abs(e[i]-1)>1e-5))return;const c=[e[12],e[13],e[14]];B.push({o,q,a:c.map((v,i)=>v-q[i]/2),b:c.map((v,i)=>v+q[i]/2),lo:[0,0,0],hi:[0,0,0]})});
+  for(const Q of B)for(const P of B){if(P===Q||!alike(P.o.material,Q.o.material))continue;for(let k=0;k<3;k++){const M=[0,1,2].filter(m=>m!==k);if(!M.every(m=>P.a[m]-.02<=Q.a[m]&&Q.b[m]<=P.b[m]+.02)||!M.some(m=>Math.abs(P.a[m]-Q.a[m])<near||Math.abs(P.b[m]-Q.b[m])<near))continue;
     const x=2*Math.max(P.q[3],Q.q[3])+near;if(Q.b[k]>=P.a[k]-near&&Q.b[k]+x<P.b[k])Q.hi[k]=Math.max(Q.hi[k],Math.min(x,P.a[k]+x-Q.b[k]));if(Q.a[k]<=P.b[k]+near&&Q.a[k]-x>P.a[k])Q.lo[k]=Math.max(Q.lo[k],Math.min(x,Q.a[k]-P.b[k]+x))}}
-  for(const{o,q,lo,hi}of B)if([...lo,...hi].some(v=>v>0)){const g=bevelBox(q[0]+lo[0]+hi[0],q[1]+lo[1]+hi[1],q[2]+lo[2]+hi[2],q[3],[0,1,2].flatMap(k=>[...(lo[k]?[k+',-1']:[]),...(hi[k]?[k+',1']:[])]));g.translate((hi[0]-lo[0])/2,(hi[1]-lo[1])/2,(hi[2]-lo[2])/2);o.geometry.dispose();o.geometry=g}}
+  // what stands on the ground or on a larger box sinks in by its bevel: at its foot that edge would show as a line in the colour of the light from below
+  for(const Q of B)if(!Q.lo[1]&&(Math.abs(Q.a[1])<.006||B.some(P=>P!==Q&&P.q[1]>.03&&Math.abs(Q.a[1]-P.b[1])<near&&P.q[0]*P.q[2]>Q.q[0]*Q.q[2]*1.3&&[0,2].every(m=>P.a[m]-.02<=Q.a[m]&&Q.b[m]<=P.b[m]+.02))))Q.lo[1]=Q.q[3]+.002;
+  for(const{o,q,lo,hi}of B)if([...lo,...hi].some(v=>v>0)){const g=bevelBox(q[0]+lo[0]+hi[0],q[1]+lo[1]+hi[1],q[2]+lo[2]+hi[2],q[3]);g.translate((hi[0]-lo[0])/2,(hi[1]-lo[1])/2,(hi[2]-lo[2])/2);o.geometry.dispose();o.geometry=g}}
 
 const _d=new T.Vector3(),_y=new T.Vector3(0,1,0),_q=new T.Quaternion(),_m=new T.Vector3(),_s=new T.Vector3();
 export function strutM(M,a,b,r){_d.subVectors(b,a);const l=_d.length();_d.divideScalar(l||1);_q.setFromUnitVectors(_y,_d);_m.addVectors(a,b).multiplyScalar(.5);M.compose(_m,_q,_s.set(r,l,r));return M}
@@ -86,10 +98,14 @@ export class Stage{
     this.sun=new T.DirectionalLight('#fff',3);this.sun.castShadow=true;this.sun.shadow.mapSize.set(4096,4096);this.sun.shadow.bias=-.0006;this.sun.shadow.normalBias=.02;scene.add(this.sun,this.sun.target);this.hemi=new T.HemisphereLight('#fff','#fff',1);scene.add(this.hemi);this.pts=[0,1].map(()=>{const p=new T.PointLight('#ffb060',0,0,1.7);scene.add(p);return p});scene.fog=this.fog=new T.Fog('#9cc',40,220);
   }
   // tools bound to a group: box(w,h,d, material, x,y,z [,parent]) centred at x,y,z; beam([a],[b],radius,material [,parent])
-  tools(g){const box=(w,h,d,m,x=0,y=0,z=0,par=g)=>{const me=new T.Mesh(Math.min(w,h,d)>.03?bevelBox(w,h,d):new T.BoxGeometry(w,h,d),m);me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;par.add(me);return me};
+  tools(g){const box=(w,h,d,m,x=0,y=0,z=0,par=g)=>{const me=new T.Mesh(Math.min(w,h,d)>.03&&!Array.isArray(m)?bevelBox(w,h,d):new T.BoxGeometry(w,h,d),m);me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;par.add(me);return me};
     const beam=(a,b,w,m,par=g)=>{const me=new T.Mesh(this._cyl||(this._cyl=new T.CylinderGeometry(1,1,1,14)),m);me.castShadow=me.receiveShadow=true;strut(me,V(...a),V(...b),w);par.add(me);return me};
-    // a wall in one piece, w wide, h high, d thick, its middle at x,y,z. holes for windows and doors: [[x of the middle, y of the lower edge, width, height],...] in the same coordinates
-    const wall=(w,h,d,m,x,y,z,holes=[],par=g)=>{const s=new T.Shape([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>new T.Vector2(a*w/2,b*h/2)));for(const[a,b,c,e]of holes)s.holes.push(new T.Path([[-1,0],[-1,1],[1,1],[1,0]].map(([i,j])=>new T.Vector2(a-x+i*c/2,Math.max(b-y+j*e,-h/2)))));const me=new T.Mesh(new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}).translate(0,0,-d/2),m);me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;par.add(me);return me};return{box,beam,wall}}
+    // a wall in one piece, w wide, h high, d thick, its middle at x,y,z. holes for windows and doors: [[x of the middle, y of the lower edge, width, height],...] in the same coordinates; they may touch the ground, the top or each other
+    const wall=(w,h,d,m,x,y,z,holes=[],par=g)=>{const O=holes.map(([a,b,c,e])=>[a-x-c/2,b-y,a-x+c/2,b-y+e]),lines=(k,l)=>[-l/2,l/2,...Array.from({length:cuts(l)-1},(_,i)=>l*((i+1)/cuts(l)-.5)),...O.flatMap(q=>[q[k],q[k+2]]).filter(v=>Math.abs(v)<l/2-.001)].sort((a,b)=>a-b).filter((v,i,A)=>!i||v-A[i-1]>.001),X=lines(0,w),Y=lines(1,h),e=d/2,P=[],N=[],U=[];
+      const full=(i,j)=>{if(i<0||j<0||i>X.length-2||j>Y.length-2)return false;const a=(X[i]+X[i+1])/2,b=(Y[j]+Y[j+1])/2;return!O.some(q=>a>q[0]&&a<q[2]&&b>q[1]&&b<q[3])},quad=(n,u,...p)=>{for(const k of[0,1,2,0,2,3]){P.push(...p[k]);N.push(...n);U.push(...u(...p[k]))}},front=(a,b)=>[a,b],side=(a,b,c)=>[b,1-c-e],flat=(a,b,c)=>[a,1-c-e];
+      for(let i=0;i<X.length-1;i++)for(let j=0;j<Y.length-1;j++){if(!full(i,j))continue;const[a,b,c,f]=[X[i],Y[j],X[i+1],Y[j+1]];quad([0,0,1],front,[a,b,e],[c,b,e],[c,f,e],[a,f,e]);quad([0,0,-1],front,[c,b,-e],[a,b,-e],[a,f,-e],[c,f,-e]);
+        if(!full(i-1,j))quad([-1,0,0],side,[a,b,-e],[a,b,e],[a,f,e],[a,f,-e]);if(!full(i+1,j))quad([1,0,0],side,[c,b,e],[c,b,-e],[c,f,-e],[c,f,e]);if(!full(i,j-1))quad([0,-1,0],flat,[a,b,-e],[c,b,-e],[c,b,e],[a,b,e]);if(!full(i,j+1))quad([0,1,0],flat,[a,f,e],[c,f,e],[c,f,-e],[a,f,-e])}
+      const o=new T.BufferGeometry();for(const[k,v,l]of[['position',P,3],['normal',N,3],['uv',U,2]])o.setAttribute(k,new T.Float32BufferAttribute(v,l));const me=new T.Mesh(o,m);me.position.set(x,y,z);me.castShadow=me.receiveShadow=true;par.add(me);return me};return{box,beam,wall}}
   hill(x,z){const d=clamp((-z-24)/45);return d*d*(3-2*d)*(9+5*Math.sin(x*.045+1.3)+3*Math.sin(x*.11+z*.05))+ (z<-24?Math.sin(x*.2)*.4*d:0)}
   // grass plain with dirt paths. paths: [[[x,z],...]] or {w,pts}; spots: [[x,z,rx,rz]]; grass: [[count,x0,x1,z0,z1,scaleMin,scaleMax]]; clear: boxes [x0,x1,z0,z1] without tufts. Covers x,z = -60..60
   ground({paths=[],spots=[],grass=[[5200,-14,14,4,22,.7,1.35],[2600,-40,40,-22,3,.9,1.5]],clear=[]}={}){const g=new T.Group();
@@ -136,7 +152,7 @@ export class Stage{
       for(let k=0;k<bp.count;k++){n.fromBufferAttribute(bp,k);const px=c[0]+n.x*R*1.12,py=Math.max(c[1]+n.y*R,.06+.10*n.y),pz=c[2]+n.z*R;q.set(px*.30,(py-.35)*.85,pz*.8).normalize();n.lerp(q,.90).normalize();P.push(px,py,pz);N.push(n.x,n.y,n.z)}for(const k of base.index.array)I.push(k+v0)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setIndex(I);const m=new T.Mesh(g,cm);m.scale.setScalar(s);m.position.set(x,y,z);this.clouds.add(m)}}
   // lamp globes read as spheres by day: a soft vertical gradient times the colour that update() sets
-  _glow(m,night,day){(this.glow||(this.glow=[])).push([m,night,day]);if(!m.map)m.map=this._globe||(this._globe=canvasTex(4,64,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#ffffff');q.addColorStop(.45,'#f6f7fa');q.addColorStop(1,'#a9b4c8');g.fillStyle=q;g.fillRect(0,0,w,h)},null,1));return m}
+  _glow(m,night,day){(this.glow||(this.glow=[])).push([m,night,day]);m.userData.globe=()=>this._globe||(this._globe=canvasTex(4,64,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#ffffff');q.addColorStop(.45,'#f6f7fa');q.addColorStop(1,'#a9b4c8');g.fillStyle=q;g.fillRect(0,0,w,h)},null,1));return m}
   lamp(h=3.6){const g=new T.Group(),{beam,box}=this.tools(g);beam([0,0,0],[0,h,0],.07,this.dark);box(.4,.12,.4,this.dark,0,.06,0);const b=new T.Mesh(new T.SphereGeometry(.24,14,10),this._glow(new T.MeshBasicMaterial(),[6,4.4,2.4],[1,.95,.82]));b.position.y=h+.2;g.add(b);return g}
   bulbs(a,b,{n=14,sag=.6,cols=null}={}){const m=new T.InstancedMesh(new T.SphereGeometry(.085,8,6),this._glow(new T.MeshBasicMaterial(),[5.5,3.9,2.1],[1,.93,.75]),n),M=new T.Matrix4(),C=new T.Color();for(let i=0;i<n;i++){const u=(i+.5)/n;M.makeTranslation(lerp(a[0],b[0],u),lerp(a[1],b[1],u)-Math.sin(u*Math.PI)*sag,lerp(a[2],b[2],u));m.setMatrixAt(i,M);if(cols)m.setColorAt(i,C.set(cols[i%cols.length]))}m.frustumCulled=false;const g=new T.Group();g.add(m);return g}
   bunting(a,b,{n=13,sag=1,cols=['#e2352e','#ffb91c','#e87fa9','#37a372','#fff']}={}){const g=new T.Group();for(let i=0;i<n;i++){const u=(i+.5)/n,s=new T.Shape();s.moveTo(-.22,0);s.lineTo(.22,0);s.lineTo(0,-.5);const m=new T.Mesh(new T.ShapeGeometry(s),new T.MeshBasicMaterial({color:cols[i%cols.length],side:2}));m.position.set(lerp(a[0],b[0],u),lerp(a[1],b[1],u)-Math.sin(u*Math.PI)*sag,lerp(a[2],b[2],u));m.castShadow=true;g.add(m)}return g}
@@ -146,7 +162,7 @@ export class Stage{
   register(sets){this.mods=sets}
   use(name){for(const k in this.sets)this.sets[k].group.visible=k===name;if(!this.sets[name]){const m=this.mods[name];if(!m)throw new Error('no set called '+name+'; have '+Object.keys(this.mods));const s=this.sets[name]=m(this);this.g.add(s.group);flush(s.group);s.group.visible=true}return this.sets[name]}
   update(o,name){const s=this.use(name);o={...s.defaults,...o};const n=o.night||0,t=o.time;this.cur=s;
-    this.sky.material.uniforms.n.value=n;this.sky.material.uniforms.time.value=t;if(o.moon)this.sky.material.uniforms.moon.value.set(...o.moon).normalize();this.clouds.visible=n<.5;this.clouds.position.x=t*.25;this.wind.value=t;
+    this.sky.material.uniforms.n.value=n;this.sky.material.uniforms.time.value=t;this.sky.material.uniforms.moon.value.set(...(o.moon||[-.06,.25,-1])).normalize();this.clouds.visible=n<.5;this.clouds.position.x=t*.25;this.wind.value=t;
     for(const[m,a,b]of this.glow||[])m.color.setRGB(...(n>.5?a:b));if(this.windowM)this.windowM.color.setRGB(...(n>.5?[3.2,2.2,.95]:[.30,.62,.80]));if(this.tm)this.tm.value=t;
     if(s.update)s.update(o);if(this.extra&&this.extra.update)this.extra.update(o,s);
     // light
