@@ -3,7 +3,7 @@
 #   <name>.mp4         1440x2560, 60 frames per second: the best copy, for keeping, Instagram and big screens
 #   <name>_1080.mp4    1080x1920, 60 frames per second, scaled down from the same picture: plays on every phone, for TikTok, Shorts, WhatsApp
 # Stopped halfway? Run it again, it goes on. Changed a shot? Run it again, only that shot is drawn again (the pieces are in work/).
-#   DRAFT=1 540x960 at 30, to judge the movement -> <name>_draft.mp4 ;  W=1080 smaller and faster, one file ;  WORKERS=3
+#   DRAFT=1 540x960 at 30, to judge the movement -> <name>_draft.mp4 ;  W=1080 smaller and faster, one file ;  FPS=30 ;  WORKERS=3
 #   CRF=22 smaller files, CRF=17 larger ones (19 is the standard; the drawn pieces are used again) ;  PRESET=medium packs faster, a little larger
 set -euo pipefail; cd "$(dirname "$0")"; E="${KARTUN_HOME:-$HOME/.cache/kartun-3d}/env.sh"; [ -f "$E" ] || { echo "run tools/setup.sh of the skill first"; exit 1; }; source "$E"
 [ -f audio/mix.wav ] || { echo "make the sound first: \$PY audio.py"; exit 1; }
