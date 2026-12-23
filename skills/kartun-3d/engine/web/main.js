@@ -9,7 +9,7 @@ for(const k of['SpriteMaterial','ShadowMaterial','MeshNormalMaterial'])T[k].prot
 // sets and extra, every frame (they may add things later): light that adds up (AdditiveBlending: a light trail, a beam, a halo) goes to a layer of its own, see glowPass; the wide ground is drawn late, and after it what leaves no depth behind (an own sky, marks on the ground)
 const adds=new WeakSet();
 const tame=g=>g.traverse(o=>{if(o.isLight)o.layers.enable(1);if(!o.material)return;const p=o.geometry&&o.geometry.parameters,M=[].concat(o.material);if(p&&o.geometry.type==='SphereGeometry')for(const m of M)if(m.userData.globe&&!m.map)m.map=m.userData.globe();const solid=!M.some(m=>m.transparent);if(p&&o.geometry.type==='PlaneGeometry'&&p.width*p.height>5000&&!o.renderOrder&&solid)o.renderOrder=5e3;if(solid&&!o.renderOrder&&M.some(m=>!m.depthWrite||!m.depthTest))o.renderOrder=LAST;for(const m of M){const k=m.blending===T.AdditiveBlending?'ADDED':m.blending===T.MultiplyBlending?'MULTIPLIED':'';if(k&&!(m.defines&&m.defines[k])){m.defines={...m.defines,[k]:1};m.needsUpdate=true}if(k==='ADDED'&&!adds.has(o)){adds.add(o);o.layers.set(1)}}});
-import {prepare,nearFirst,LAST,depthMap,SunShadow,cellGeo,cut,CELLS} from './fast.js';import {Stage} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj,setCuts} from './overlay.js';import {DUR} from './timing.js';import {clamp,sharp as sharpen} from './util.js';
+import {prepare,nearFirst,LAST,depthMap,SunShadow,cellGeo,cut,CELLS} from './fast.js';import {Stage,settle} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj,setCuts} from './overlay.js';import {DUR} from './timing.js';import {clamp,sharp as sharpen} from './util.js';
 const {SHOTS,SET}=ST,Q=new URLSearchParams(location.hash.slice(1)),num=(k,d)=>Q.has(k)?+Q.get(k):d;
 const W=1080,H=1920,OW=Math.round(num('w',1440)/18)*18,OH=OW*16/9,K=OW/W,SC=num('s',1),FPS=num('fps',60),SHUT=num('blur',.5)/FPS,w=Math.round(OW*SC),h=Math.round(OH*SC);
 await document.fonts.load('80px ArchivoBlack');
@@ -57,7 +57,7 @@ const sizes=new Map();function largest(i){let m=sizes.get(i);if(!m){sizes.set(i,
 const firsts=new Map();function still(i,key){const id=i+'|'+key;if(!firsts.has(id)){const S=SHOTS[i];let P=null;for(let t=S.a+1e-4;t<S.b&&!P;t+=.1){const f=S.f(t,t-S.a);let l=f.cards||[];if(typeof l==='function')try{l=l()||[]}catch{l=[]}P=l.find(c=>c&&c.cache===key)?.P||null}firsts.set(id,P)}return firsts.get(id)}
 let shotNow=-1;const tidy=i=>{if(i===shotNow)return;shotNow=i;for(const[id,k]of crowd)if(!id.startsWith(i+'|')){drop(k);crowd.delete(id)}};
 // ---- one pose of everything -----
-function pose(f,t,sub){world.update({time:t,...f.world},f.set||f.world.set||SET);tame(world.cur.group);if(world.extra)tame(world.extra.group);const c=f.cam;cam.fov=c.fov;cam.position.set(...c.pos);cam.up.set(0,1,0);cam.lookAt(...c.look);if(c.roll)cam.rotateZ(c.roll);
+function pose(f,t,sub){world.update({time:t,...f.world},f.set||f.world.set||SET);tame(world.cur.group);settle(world.cur.group);if(world.extra)tame(world.extra.group);const c=f.cam;cam.fov=c.fov;cam.position.set(...c.pos);cam.up.set(0,1,0);cam.lookAt(...c.look);if(c.roll)cam.rotateZ(c.roll);
   if(f.swing)cam.rotateY(-Math.atan(2*f.swing*Math.tan(cam.fov*Math.PI/360)*W/H));cam.updateProjectionMatrix();cam.updateMatrixWorld();world.sky.position.copy(cam.position);f.cards=((typeof f.cards==='function'?f.cards():f.cards)||[]).filter(Boolean);cards(f,t,sub)}
 // ---- passes -----
 const RT=(a,b,o={})=>new T.WebGLRenderTarget(Math.round(a),Math.round(b),{type:T.HalfFloatType,depthBuffer:false,...o}),LD={type:T.UnsignedByteType};
@@ -90,11 +90,15 @@ const pass=(m,rt,u={},clear=true)=>{for(const k in u){const x=m.uniforms[k];if(x
 const blur=(a,b,m,n=1)=>{for(let i=0;i<n;i++){pass(m,b,{t:a.texture,d:[1/a.width,0]});pass(m,a,{t:b.texture,d:[0,1/a.height]})}};
 // The picture is stored in packed colours, where light cannot be added up. So everything on layer 1 is drawn once more, alone, into a picture in plain linear light. It uses the depth of the
 // main picture, all four samples of it, so whatever stands in front hides it with the same smooth edge; the soft edges of the characters (ink 0: they only cover) are drawn into it too
-let glow=null,accG=null,lit=0;function glowPass(){lit=0;scene.traverseVisible(o=>{if(o.layers.mask===2)lit=1});if(!lit)return;
+let glow=null,accG=null,lit=0;
+// see-through things (glass, smoke) in front of such light must not block it by their depth, but dim it by their alpha as in the main picture
+const veils=new Set(),light=()=>{lit=0;veils.clear();scene.traverseVisible(o=>{if(o.layers.mask===2)lit=1;else if(o.material&&o.layers.mask&1)for(const m of[].concat(o.material))if(m.transparent&&m.blending===T.NormalBlending){veils.add(m);o.layers.enable(1)}})};
+function glowPass(){if(!lit)return;
   if(!glow){glow=RT(w,h,{samples:4,depthBuffer:true,resolveDepthBuffer:false});R.initRenderTarget(glow);const gl=R.getContext(),p=R.properties.get(glow);R.state.bindFramebuffer(gl.FRAMEBUFFER,p.__webglMultisampledFramebuffer);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,R.properties.get(main).__webglDepthRenderbuffer);
     if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('this browser refuses the light layer');R.state.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteRenderbuffer(p.__webglDepthRenderbuffer);p.__webglDepthRenderbuffer=null}
-  R.shadowMap.autoUpdate=false;R.autoClearDepth=false;cam.layers.set(1);ink.value=0;R.setRenderTarget(glow);R.render(scene,cam);ink.value=1;cam.layers.set(0);R.autoClearDepth=true;R.shadowMap.autoUpdate=true}
-const scenePass=()=>{prepare(scene,cam,world.sun);R.setRenderTarget(main);R.render(scene,cam);glowPass()},bright=(k,first)=>pass(mB,b1,{t:main.texture,g:lit?glow.texture:null,lit,p:[1/270,1/480],k},first);
+  R.shadowMap.autoUpdate=false;R.autoClearDepth=false;cam.layers.set(1);ink.value=0;for(const m of veils){m.blending=T.CustomBlending;m.blendSrc=T.ZeroFactor;m.blendDst=T.OneMinusSrcAlphaFactor}
+  R.setRenderTarget(glow);R.render(scene,cam);for(const m of veils)m.blending=T.NormalBlending;ink.value=1;cam.layers.set(0);R.autoClearDepth=true;R.shadowMap.autoUpdate=true}
+const scenePass=()=>{prepare(scene,cam,world.sun);light();const deep=lit?[...veils].filter(m=>m.depthWrite):[];for(const m of deep)m.depthWrite=false;R.setRenderTarget(main);R.render(scene,cam);glowPass();for(const m of deep)m.depthWrite=true},bright=(k,first)=>pass(mB,b1,{t:main.texture,g:lit?glow.texture:null,lit,p:[1/270,1/480],k},first);
 // ---- open shutter: how far do things travel on screen while it is open? -----
 const cA=new T.PerspectiveCamera(),cB=new T.PerspectiveCamera(),pA=new T.Vector3(),pB=new T.Vector3();
 const aim=(c,f)=>{const k=f.cam;c.fov=k.fov;c.aspect=W/H;c.near=.1;c.far=900;c.position.set(...k.pos);c.up.set(0,1,0);c.lookAt(...k.look);if(k.roll)c.rotateZ(k.roll);c.updateProjectionMatrix();c.updateMatrixWorld()};

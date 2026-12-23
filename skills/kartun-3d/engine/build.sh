@@ -22,8 +22,10 @@ want=$(LC_ALL=C awk -v t="$T" -v f="$FPS" 'BEGIN{printf "%d",t*f+.5}'); SEC=$(LC
 # level, reference frames and peak rate stay within what phones and the upload sites accept for that size
 OUT(){ local L="4.2 -refs 4 -maxrate 16M -bufsize 32M"; [ "$1" -le 1080 ] || L="5.1 -refs 8 -maxrate 24M -bufsize 48M"; [ "$1" -le 1440 ] || L="5.2 -refs 5 -maxrate 60M -bufsize 120M"
   echo "-map 1:a -af apad,atrim=end=$SEC -r $FPS -c:v libx264 -preset ${PRESET:-slow} -tune animation -crf ${CRF:-19} -profile:v high -level $L -bf 4 -aq-mode 3 -g $((FPS*2)) -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -chroma_sample_location left -c:a aac -b:a 256k -movflags +faststart"; }
-if [ "$W" -gt 1080 ]; then echo "packing two files"; ffmpeg -v error -y "${IN[@]}" -filter_complex "[0:v]$Q,split[a][b];[b]scale=1080:1920:in_h_$C:in_v_$V:out_h_$C:out_v_$V:flags=lanczos+accurate_rnd,format=yuv420p[c]" -map '[a]' $(OUT "$W") "$D/a.mp4" -map '[c]' $(OUT 1080) "$D/b.mp4"; F=("$N.mp4" "${N}_1080.mp4")
-else ffmpeg -v error -y "${IN[@]}" -filter_complex "[0:v]$Q[a]" -map '[a]' $(OUT "$W") "$D/a.mp4"; F=("$N.mp4"); fi
+# in the background, so that a stop reaches it at once
+run(){ rm -f "$D"/[ab].mp4; "$@" & local p=$!; trap "kill -KILL $p 2>/dev/null; rm -f \"$D\"/[ab].mp4; echo 'stopped; the drawn pieces are kept, run the same command again'; exit 143" TERM INT HUP; wait $p; trap - TERM INT HUP; }
+if [ "$W" -gt 1080 ]; then echo "packing two files"; run ffmpeg -nostdin -v error -y "${IN[@]}" -filter_complex "[0:v]$Q,split[a][b];[b]scale=1080:1920:in_h_$C:in_v_$V:out_h_$C:out_v_$V:flags=lanczos+accurate_rnd,format=yuv420p[c]" -map '[a]' $(OUT "$W") "$D/a.mp4" -map '[c]' $(OUT 1080) "$D/b.mp4"; F=("$N.mp4" "${N}_1080.mp4")
+else run ffmpeg -nostdin -v error -y "${IN[@]}" -filter_complex "[0:v]$Q[a]" -map '[a]' $(OUT "$W") "$D/a.mp4"; F=("$N.mp4"); fi
 i=0
 for p in a b; do [ $i -lt ${#F[@]} ] || break; n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$D/$p.mp4"); [ "$n" = "$want" ] || { echo "PROBLEM: $n frames, expected $want; nothing was replaced"; exit 1; }; mv "$D/$p.mp4" "${F[$i]}"; i=$((i+1)); done
 for f in "${F[@]}"; do echo "$PWD/$f  $(du -m "$f" | cut -f1) MB  $(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate,nb_frames,duration -of csv=p=0 "$f")"; done
