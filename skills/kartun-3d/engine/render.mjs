@@ -1,13 +1,43 @@
-// node render.mjs <outdir> <t0-t1 | t,t,t (seconds) | 1x, 2x.. (stills per shot)>   env: SCALE (3D resolution), W=i/n (worker), FPS=30, RESUME=1
-import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';
+// The render driver. build.sh and stills.sh call it:
+//   node render.mjs film <out.mkv>                     the whole film as a near-lossless master, drawn by several browsers at once
+//   node render.mjs stills <dir> <1x | 2x | t,t,t>      single frames as JPEG (1x = one per shot)
+// env: W picture width (1440) | FPS (60) | WORKERS (cores) | SHOT=7,12 draw these shots again and keep the rest | BLUR open shutter 0..1 (.5)
+import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';import os from 'os';import crypto from 'crypto';import {spawn} from 'child_process';import {fileURLToPath} from 'url';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT||'playwright');
-const [,,out,spec]=process.argv,FPS=+(process.env.FPS||30),[wi,wn]=(process.env.W||'0/1').split('/').map(Number);fs.mkdirSync(out,{recursive:true});
+const [,,mode,out,spec]=process.argv,E=process.env,W=Math.round((+E.W||1440)/18)*18,H=W*16/9,FPS=+E.FPS||60,WORKERS=Math.max(1,+E.WORKERS||os.cpus().length),root=path.dirname(fileURLToPath(import.meta.url));
+const die=m=>{console.error(m);process.exit(1)};
+// ---- a small server: the project files, and the door through which finished frames come back -----
+const MT={'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg'},sinks=new Map();
+const srv=http.createServer((q,s)=>{if(q.method==='POST'){const f=sinks.get(q.url);if(!f){s.writeHead(410);return s.end()}q.on('end',()=>{s.writeHead(204);s.end()});q.on('error',()=>{});q.pipe(f,{end:false});return}
+  const p=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!fs.existsSync(p)||fs.statSync(p).isDirectory()){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':MT[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(s)}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));const base=`http://127.0.0.1:${srv.address().port}`;
+const open=async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),pg=await b.newPage({viewport:{width:540,height:960}});let bad=null;
+  pg.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver|404/.test(t))console.log('PAGE',t)});pg.on('pageerror',e=>{bad=e.message+'\n'+(e.stack||'')});
+  await pg.goto(`${base}/web/index.html#w=${W}&fps=${FPS}&blur=${E.BLUR||.5}`);for(let i=0;i<900&&!bad&&!(await pg.evaluate(()=>window.ready));i++)await new Promise(r=>setTimeout(r,100));if(bad)die('ERROR in the story or a set:\n'+bad);return{b,pg,info:await pg.evaluate(()=>window.INFO)}};
+const names=I=>I.shots.map(S=>`shot ${S.i} ${S.a.toFixed(2)}-${S.b.toFixed(2)} ${S.name}`).join('\n');
 
-const root=path.dirname(new URL(import.meta.url).pathname),MT={'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2'};
-const srv=http.createServer((q,s)=>{const p=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!fs.existsSync(p)||fs.statSync(p).isDirectory()){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':MT[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(s)}).listen(0);await new Promise(r=>srv.on('listening',r));
-const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),pg=await b.newPage({viewport:{width:540,height:960}});let bad=0;
-pg.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver|404/.test(t))console.log('PAGE',t)});pg.on('pageerror',e=>{console.log('ERR',e.message,e.stack);bad=1});
-await pg.goto(`http://localhost:${srv.address().port}/web/index.html#s=${process.env.SCALE||1}`);for(let i=0;i<600&&!bad&&!(await pg.evaluate(()=>window.ready));i++)await new Promise(r=>setTimeout(r,100));if(bad)process.exit(1);
-let F=[];const INFO=await pg.evaluate(()=>window.INFO);if(/^\dx$/.test(spec)){const k=+spec[0];for(const S of INFO.shots)for(let j=0;j<k;j++)F.push(Math.round((S.a+(S.b-S.a)*(k===1?.6:(j+.5)/k))*FPS));if(!wi)console.log(INFO.shots.map(S=>`shot ${S.i} ${S.a.toFixed(2)}-${S.b.toFixed(2)} ${S.name}`).join('\n'))}else for(const p of spec.split(','))if(p.includes('-')){const[a,b]=p.split('-').map(Number);for(let f=Math.round(a*FPS);f<Math.round(b*FPS);f++)F.push(f)}else F.push(Math.round(+p*FPS));F=F.filter((_,i)=>i%wn===wi);
-const t0=Date.now();let n=0;for(const f of F){const fn=path.join(out,`f${String(f).padStart(4,'0')}.jpg`);if(process.env.RESUME&&fs.existsSync(fn))continue;const d=await pg.evaluate(t=>{window.renderAt(t);return window.grab(.95)},f/FPS);fs.writeFileSync(fn,Buffer.from(d.split(',')[1],'base64'));n++}
-console.log(`${n} frames, ${((Date.now()-t0)/1000/Math.max(1,n)).toFixed(2)} s/frame`);await b.close();srv.close();
+if(mode==='stills'){fs.mkdirSync(out,{recursive:true});const one=await open(),I=one.info;let F=[];
+  if(/^\dx$/.test(spec)){const k=+spec[0];for(const S of I.shots)for(let j=0;j<k;j++)F.push(S.a+(S.b-S.a)*(k===1?.6:(j+.5)/k));console.log(names(I))}else F=spec.split(',').map(Number);
+  const todo=F.map((t,i)=>[i,t]),work=async w=>{for(let q;q=todo.shift();){const d=await w.pg.evaluate(t=>{window.renderAt(t);return window.grab(.95)},q[1]);fs.writeFileSync(path.join(out,`f${String(q[0]).padStart(3,'0')}_${q[1].toFixed(2)}.jpg`),Buffer.from(d.split(',')[1],'base64'))}await w.b.close()};
+  const n=Math.min(WORKERS,Math.ceil(F.length/2));await Promise.all([work(one),...Array.from({length:n-1},async()=>work(await open()))]);srv.close();process.exit(0)}
+
+// ---- the film: pieces of at most a second, each inside one shot; finished pieces are kept in work/ -----
+if(mode!=='film')die('usage: see the top of render.mjs');
+const wd=path.join(root,'work');fs.mkdirSync(wd,{recursive:true});
+const files=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(d,e.name)):[path.join(d,e.name)]).sort();
+const sig=crypto.createHash('sha1').update([W,FPS,E.BLUR||.5].join()).update(Buffer.concat(files(path.join(root,'web')).map(f=>fs.readFileSync(f)))).digest('hex'),sf=path.join(wd,'state');
+const redo=(E.SHOT||'').split(',').filter(Boolean).map(Number),before=fs.existsSync(sf)?fs.readFileSync(sf,'utf8').split(' '):[];
+if(before.length&&before[0]!==sig&&!(redo.length&&before[1]===`${W}x${FPS}`)){console.log('the story or the settings changed since the last render: starting over (SHOT=7,12 draws only those shots again)');for(const f of fs.readdirSync(wd))if(f.endsWith('.mkv'))fs.unlinkSync(path.join(wd,f))}
+fs.writeFileSync(sf,`${sig} ${W}x${FPS}`);
+const first=await open(),I=first.info,total=Math.round(I.dur*FPS),pieces=[];console.log(names(I));
+for(const S of I.shots){const a=Math.ceil(S.a*FPS-1e-6),b=Math.min(total,S.i===I.shots.length?total:Math.ceil(S.b*FPS-1e-6)),n=Math.ceil((b-a)/FPS);for(let j=0;j<n;j++){const x=a+Math.round((b-a)*j/n),y=a+Math.round((b-a)*(j+1)/n)-1;pieces.push({x,y,shot:S.i,f:path.join(wd,`s${String(S.i).padStart(2,'0')}_${String(x).padStart(6,'0')}-${y}.mkv`),tries:0})}}
+for(const p of pieces)if(redo.includes(p.shot)&&fs.existsSync(p.f))fs.unlinkSync(p.f);
+const keep=new Set(pieces.map(p=>p.f));for(const f of files(wd))if(f.endsWith('.mkv')&&!keep.has(f))fs.unlinkSync(f);
+const todo=pieces.filter(p=>!fs.existsSync(p.f)),need=todo.reduce((s,p)=>s+p.y-p.x+1,0),t0=Date.now();let done=0,said=0;console.log(`${total} frames, ${W}x${H} at ${FPS} per second; to draw: ${need}`);
+const encode=(p,id)=>{const tmp=p.f.replace(/\.mkv$/,'.part'),ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-framerate',String(FPS),'-i','-','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv444p','-c:v','libx264','-preset','ultrafast','-qp','6','-g',String(FPS),'-threads','2','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-f','matroska',tmp],{stdio:['pipe','inherit','inherit']});
+  const end=new Promise((ok,no)=>{ff.on('close',c=>c?no(new Error('ffmpeg stopped with code '+c)):ok());ff.on('error',no)});end.catch(()=>{});ff.stdin.on('error',()=>{});sinks.set('/in/'+id,ff.stdin);return{ff,async finish(){sinks.delete('/in/'+id);ff.stdin.end();await end;fs.renameSync(tmp,p.f)},stop(){sinks.delete('/in/'+id);ff.kill('SIGKILL')}}};
+async function worker(id,w){for(let p;p=todo.shift();){const e=encode(p,id);try{if(!w)w=await open();await w.pg.evaluate(([a,b,u])=>window.film(a,b,u),[p.x,p.y,'/in/'+id]);await e.finish();done+=p.y-p.x+1;const s=(Date.now()-t0)/1000,pc=Math.floor(done/need*20);if(pc>said){said=pc;console.log(`${Math.round(done/need*100)}%  ${(done/s).toFixed(1)} frames/s, about ${Math.ceil((need-done)/(done/s)/60)} min left`)}}
+    catch(err){e.stop();console.log(`piece ${path.basename(p.f)} failed: ${String(err.message).split('\n')[0]}`);if(++p.tries>2)die('gave up after three tries; the finished pieces are kept, run the same command again');todo.unshift(p);try{await w.b.close()}catch{}w=null}}
+  if(w)await w.b.close()}
+if(need)await Promise.all(Array.from({length:Math.min(WORKERS,todo.length)},(_,i)=>worker(i,i?null:first)));else await first.b.close();
+srv.close();fs.writeFileSync(path.join(wd,'list.txt'),pieces.map(p=>`file '${path.basename(p.f)}'`).join('\n')+'\n');
+const c=spawn('ffmpeg',['-v','error','-y','-f','concat','-safe','0','-i',path.join(wd,'list.txt'),'-c','copy',out],{stdio:'inherit'});c.on('close',x=>process.exit(x));

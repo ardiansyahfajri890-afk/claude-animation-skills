@@ -1,8 +1,10 @@
 // 2D cut-out people, painted with canvas and stood up in the 3D world. Units: px, origin = feet, y up is negative.
-import {clamp,lerp,TAU,rng} from './util.js';
+import {clamp,lerp,TAU,rng,smooth,back as pop} from './util.js';
 export const CW=1536,CH=1536,PXM=590;               // card canvas and px per metre
 const INK='#1c1413',LIMB='#2b1f1d';
-const st=(g,w,c=INK)=>{g.lineWidth=w;g.strokeStyle=c;g.lineCap=g.lineJoin='round';g.stroke()};
+let SX=1,SY=1;                                      // while a face part is squashed (blink, change of mouth) its lines keep their width
+const st=(g,w,c=INK)=>{g.lineWidth=w;g.strokeStyle=c;g.lineCap=g.lineJoin='round';if(SX===1&&SY===1)g.stroke();else{g.save();g.scale(1/SX,1/SY);g.stroke();g.restore()}};
+const squash=(g,y,sx,sy,f)=>{g.save();g.translate(0,y);g.scale(sx,sy);g.translate(0,-y);SX=sx;SY=sy;f();SX=SY=1;g.restore()};
 const ell=(g,x,y,a,b,r=0)=>{g.beginPath();g.ellipse(x,y,a,b,r,0,TAU)};
 const poly=(g,p,close)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));close&&g.closePath()};
 function limb(g,x0,y0,x1,y1,len,bend,w=25,c=LIMB){
@@ -41,11 +43,14 @@ const mouth=(g,m,y,t=0)=>{
 const FACES={ // eye, mouth, brow [inner dy, outer dy]
   happy:['dot','grin',[-6,6]],smile:['dot','smile',[-4,4]],proud:['happy','grin',[-14,2]],smug:['half','smile',[14,-10]],worry:['dot','wavy',[-24,14]],shock:['wide','o',[-34,-16]],
   scream:['wide','scream',[-34,-10]],strain:['squint','teeth',[20,-8]],flat:['shut','flat',[0,0]],think:['half','flat',[10,-14]],relief:['happy','smile',[-16,8]],dazed:['spiral','wavy',null],joy:['star','grin',null],calm:['dot','smile',null],dead:['dot','flat',null],sleep:['sleep','o',[0,8]],angry:['dot','teeth',[22,-14]],sad:['dot','frown',[-26,10]]};
-const face=(g,P,brow=true)=>{const o=P.fit,r=238;const f=FACES[P.face]||FACES.smile,k={lx:P.lx||0,ly:P.ly||0,blink:P.blink||0,spin:P.spin||0},fx=(P.turn||0)*46;g.save();g.translate(fx,0);
-  const gap=f[0]==='wide'||f[0]==='star'||f[0]==='spiral'?66:62;eye(g,-gap,6,f[0],k);eye(g,gap,6,f[0],k);
-  if(brow&&f[2]){for(const s of[-1,1]){g.beginPath();const by=f[0]==='wide'?-72:-56;g.moveTo(s*(gap-30),by+f[2][0]);g.quadraticCurveTo(s*gap,by-20+(f[2][0]+f[2][1])/2,s*(gap+38),by+f[2][1]);st(g,17)}}
-  mouth(g,P.mouth||f[1],brow?112:92,P.t||0);
-  if(o.beard){g.save();g.beginPath();g.moveTo(-r*.98,r*.1);g.bezierCurveTo(-r*.8,r*1.0,-r*.4,r*1.3,0,r*1.34);g.bezierCurveTo(r*.4,r*1.3,r*.8,r*1.0,r*.98,r*.1);g.bezierCurveTo(r*.6,r*.42,r*.45,r*.26,0,r*.27);g.bezierCurveTo(-r*.45,r*.26,-r*.6,r*.42,-r*.98,r*.1);g.closePath();g.fillStyle=o.beard;g.fill();st(g,16);g.restore();mouth(g,P.mouth||f[1],112,P.t||0)}
+const face=(g,P,brow=true)=>{const o=P.fit,r=238,F=q=>FACES[q.face]||FACES.smile;const f=F(P),k={lx:P.lx||0,ly:P.ly||0,blink:P.blink||0,spin:P.spin||0},fx=(P.turn||0)*46;g.save();g.translate(fx,0);
+  // P.swap {u 0..1, other}: on the way from one expression to the next. The eyes blink, the mouth closes and opens, the brows glide
+  const sw=P.swap&&P.swap.other,u=sw?P.swap.u:1,f2=sw?F(P.swap.other):f,q=sw?smooth(Math.abs(2*u-1)):1,mix=sw?(u<.5?smooth(u):1-smooth(u)):0;                      // mix: how much of the other face shows in the brows
+  const G=e=>e==='wide'||e==='star'||e==='spiral'?66:62,gap=lerp(G(f[0]),G(f2[0]),mix),eyes=f[0]!==f2[0],m=P.mouth||f[1],m2=sw?P.swap.other.mouth||f2[1]:m,my=brow?112:92;
+  for(const s of[-1,1])if(eyes&&q<.24&&f[0]!=='shut'){g.beginPath();g.moveTo(s*gap-31,8);g.quadraticCurveTo(s*gap,14,s*gap+31,8);st(g,14)}else if(eyes&&f[0]!=='shut')squash(g,6,1+.12*(1-q),Math.max(.12,q),()=>eye(g,s*gap,6,f[0],k));else eye(g,s*gap,6,f[0],k);
+  if(brow&&(f[2]||(sw&&f2[2]))){const a=f[2]||f2[2],b=(sw&&f2[2])||a,w=lerp(f[2]?1:0,f2[2]?1:0,mix),i=lerp(a[0],b[0],mix),j=lerp(a[1],b[1],mix),by=lerp(f[0]==='wide'?-72:-56,f2[0]==='wide'?-72:-56,mix)+(sw?(1-q)*7:0);if(w>.02){g.globalAlpha=w;for(const s of[-1,1]){g.beginPath();g.moveTo(s*(gap-30),by+i);g.quadraticCurveTo(s*gap,by-20+(i+j)/2,s*(gap+38),by+j);st(g,17)}g.globalAlpha=1}}
+  const say=()=>m!==m2?squash(g,my+18,.72+.28*q,.22+.78*q,()=>mouth(g,m,my,P.t||0)):mouth(g,m,my,P.t||0);say();
+  if(o.beard){g.save();g.beginPath();g.moveTo(-r*.98,r*.1);g.bezierCurveTo(-r*.8,r*1.0,-r*.4,r*1.3,0,r*1.34);g.bezierCurveTo(r*.4,r*1.3,r*.8,r*1.0,r*.98,r*.1);g.bezierCurveTo(r*.6,r*.42,r*.45,r*.26,0,r*.27);g.bezierCurveTo(-r*.45,r*.26,-r*.6,r*.42,-r*.98,r*.1);g.closePath();g.fillStyle=o.beard;g.fill();st(g,16);g.restore();say()}
   if(o.glasses)for(const s of[-1,1]){ell(g,s*66,6,54,50);g.fillStyle='rgba(190,230,255,.28)';g.fill();st(g,12);g.beginPath();g.moveTo(s*120,0);g.lineTo(s*200,-18);s<0&&(g.moveTo(-14,0),g.lineTo(14,0));st(g,11)}
   if(P.stache){const y=88;g.fillStyle=INK;g.beginPath();g.moveTo(0,y-14);g.bezierCurveTo(26,y-36,64,y-22,96,y-22);g.bezierCurveTo(80,y+16,26,y+14,0,y-2);g.bezierCurveTo(-26,y+14,-80,y+16,-96,y-22);g.bezierCurveTo(-64,y-22,-26,y-36,0,y-14);g.fill()}
   if(P.sweat){const q=P.sweat;g.save();g.translate(178,-40+q*46);g.beginPath();g.moveTo(0,-44);g.bezierCurveTo(34,4,28,34,0,34);g.bezierCurveTo(-28,34,-34,4,0,-44);g.fillStyle='#7fd0ff';g.fill();st(g,9);g.fillStyle='#fff';ell(g,-8,10,6,10,.4);g.fill();g.restore()}
@@ -125,7 +130,7 @@ export function person(g,P){const o=P.fit,W=o.kind==='c'?280:300,H=400,hip=-330+
   const sh=-H*.80,L=P.L||[-190,-40],R=P.R||[190,-40],bl=P.bl??1,br=P.br??-1,r=238;
   if(o.hat==='hijab'||o.hat==='panjang'){g.save();g.translate(P.hx||0,-H-r*.72);g.rotate(P.head||0);hijabBack(g,{...o,hatc:o.hatc||'#2a201d'},r);g.restore()}
   const back=P.back||'';
-  const arm=k=>{const A=k==='L'?L:R,s=k==='L'?-1:1;limb(g,s*W*.33,sh,A[0],A[1],P.al||330,k==='L'?bl:br,27);const h=P.held&&P.held[k];if(h){g.save();g.translate(A[0],A[1]);g.rotate(h[1]||0);PROPS[h[0]](g,h[2]);g.restore()}ell(g,A[0],A[1],27,27);g.fillStyle=LIMB;g.fill()};
+  const arm=k=>{const A=k==='L'?L:R,s=k==='L'?-1:1;limb(g,s*W*.33,sh,A[0],A[1],P.al||330,k==='L'?bl:br,27);const h=P.held&&P.held[k];if(h){const z=P.grab?pop(.25+.75*(P.grab[k]??1),1.6):1;g.save();g.translate(A[0],A[1]);g.rotate(h[1]||0);if(z!==1)g.scale(z,z);PROPS[h[0]](g,h[2]);g.restore()}ell(g,A[0],A[1],27,27);g.fillStyle=LIMB;g.fill()};
   if(back.includes('L'))arm('L');if(back.includes('R'))arm('R');
   torso(g,P,W,H);
   if(P.sheet)P.sheet(g);

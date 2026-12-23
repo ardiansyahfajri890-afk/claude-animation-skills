@@ -16,12 +16,12 @@ export function makePath(pinch,H){
   const at=q=>{q=clamp(q,0,s[n-1]-.001);let a=0,b=n-1;while(b-a>1){const m=a+b>>1;s[m]<=q?a=m:b=m}const f=(q-s[a])/(s[b]-s[a]),L=(A,j)=>lerp(A[a][j],A[b][j],f);return{x:L(P,0),y:L(P,1),z:L(P,2),tx:L(tan,0),ty:L(tan,1),ux:L(up,0),uy:L(up,1)}};
   return{P,s,tan,up,n,i0,i1,at,s0:s[i0],s1:s[i1],top:Y0+H,sAtX:x=>{for(let i=0;i<n-1;i++)if(P[i+1][0]>=x)return lerp(s[i],s[i+1],clamp((x-P[i][0])/(P[i+1][0]-P[i][0])));return s[n-1]}};
 }
-const RS=8;
+const RS=14;
 export class Track{
   constructor(mats){this.g=new T.Group();this.m=mats;this.key='';this.parts=[0,1,2].map(()=>{const p={};for(const k of['rail','spine']){const me=new T.Mesh(new T.BufferGeometry(),mats[k]);me.castShadow=me.receiveShadow=true;me.frustumCulled=false;p[k]=me;this.g.add(me)}return p});
     this.ties=new T.InstancedMesh(new T.BoxGeometry(.16,.1,1.62),mats.tie,420);this.ties.castShadow=true;this.ties.frustumCulled=false;this.g.add(this.ties);
-    this.web=new T.InstancedMesh(new T.CylinderGeometry(.05,.05,1,5),mats.spine,900);this.web.castShadow=true;this.web.frustumCulled=false;this.g.add(this.web);
-    this.bulbs=new T.InstancedMesh(new T.SphereGeometry(.13,8,6),new T.MeshBasicMaterial(),420);this.bulbs.frustumCulled=false;this.g.add(this.bulbs);
+    this.web=new T.InstancedMesh(new T.CylinderGeometry(.05,.05,1,8),mats.spine,900);this.web.castShadow=true;this.web.frustumCulled=false;this.g.add(this.web);
+    this.bulbs=new T.InstancedMesh(new T.SphereGeometry(.13,12,8),new T.MeshBasicMaterial(),420);this.bulbs.frustumCulled=false;this.g.add(this.bulbs);
     this.trail=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:2}));this.trail.frustumCulled=false;this.g.add(this.trail)}
   tubes(mesh,i0,i1,tubes,dy){const p=this.path,n=i1-i0+1,pos=new Float32Array(n*RS*tubes.length*3),nor=new Float32Array(pos.length),idx=[];let v=0;
     tubes.forEach((t,ti)=>{for(let i=i0;i<=i1;i++){const c=p.P[i],u=p.up[i];for(let j=0;j<RS;j++){const a=j/RS*TAU,ca=Math.cos(a),sa=Math.sin(a);const l=t.l+ca*t.r,h=t.h+sa*t.r;pos[v]=c[0]+u[0]*h;pos[v+1]=c[1]+u[1]*h+dy;pos[v+2]=c[2]+l;nor[v]=u[0]*sa;nor[v+1]=u[1]*sa;nor[v+2]=ca;v+=3}}
