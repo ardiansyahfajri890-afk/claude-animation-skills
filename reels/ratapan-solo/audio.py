@@ -1,0 +1,42 @@
+"""Sound for "Tembok Ratapan Solo": $PY audio.py -> audio/mix.wav. Times come from the spoken words, the same ones story.js uses."""
+import sys,pathlib,re;sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent/"tools"))
+from sound import *
+l=lambda n,i=0:W(f'l{n}',i)
+sob=lambda:np.concatenate([slide(620,430,.22,.05),np.zeros(int(.05*SR)),slide(560,380,.26,.05)])   # cartoon crying
+music([(0,l(4)-.06,'day'),(l(4)-.06,l(4,'setelah'),'work'),(l(4,'setelah'),l(6)-.55,'day'),(l(6)-.55,l(7)-.06,'tense'),(l(7)-.06,l(8)-.06,'work'),(l(8)-.06,l(9)-.06,'soft'),(l(9)-.06,l(11)-.06,'day'),(l(11)-.06,l(14)-.06,'night'),(l(14)-.06,l(15)-.7,'soft'),(l(15)-.7,l(16)-.06,'day'),(l(16)-.06,l(16,'Solo')-.05,'night'),(l(16,'Solo')-.05,DUR-.45,'day')],bpm=112,key=-1)
+# a whoosh on every whip cut: shot starts as printed by stills.sh, kept in audio/cuts.txt
+for t in map(float,(R/"audio/cuts.txt").read_text().split()):whip(t)
+P=lambda x,t,g,pan=0:put(fx,x,t,g,pan)
+P(sob(),.15,.1);P(sob(),.75,.09)
+P(ding(),l(1,'mantan'),.15)
+P(thud(),l(2,'tembok'),.45);P(crunch(),l(2,'tembok'),.2)
+P(pop(),l(3),.2)
+b=l(3,'tembok');P(slide(900,260,.32),b-.32,.08);P(thud(),b,.65);P(clang(520,.7),b+.02,.14)
+v=l(4,'viral');P(spark([84,88,91,96]),v,.12);[P(pop(420+40*i),l(4)+.3+i*.27,.12,(-1)**i*.4)for i in range(8)]
+P(ding(),l(4,'ketujuh'),.16);P(spark([79,84]),l(4,'Joko'),.1)
+P(slide(1000,320,.35),l(4,'diberi')+.0,.06);P(tak(),l(4,'unik'),.25);P(pop(),l(4,'unik')+.12,.25);P(coin(),l(4,'unik')+.16,.12)
+P(thud(.3,90),l(5)+.55,.3);P(pop(),l(5,'Sumber'),.2);P(pop(520),l(5,'Solo'),.2)
+P(pop(300),l(5,'mulai')+.15,.18,-.3);P(pop(380),l(5,'diperbincangkan')+.1,.18,.3)
+P(slide(400,900,.75),l(5,'mengunggah'),.05);P(ding(),l(5,'mengunggah')+.75,.16)
+P(steps(8,.29),l(5,'orang'),.25)
+for i,w in enumerate(('menempelkan','tangan','pagar')):P(clang(620+90*i,.5),l(6,w),.15,(i-1)*.4);P(thud(.2,110),l(6,w),.2)
+P(sob(),l(6,'meratap')-.1,.12);P(water(.7),l(6,'meratap')-.1,.12)
+for i,t in enumerate((l(6,'atau')+.05,l(6,'menyampaikan')+.2,l(6,'kesah')-.12)):P(pop(320+70*i),t,.2,(i-1)*.4)
+[P(tak(),l(7)+i*.13,.07,(-1)**i*.3)for i in range(20)]
+P(cheer(1.3),l(7,'tembok'),.2);P(clap(),l(7,'Solo'),.2);P(spark([84,88,91]),l(7,'Solo'),.1)
+P(boing(),l(8,'plesetan'),.12);P(bell(67,1.6),l(8,'Yerusalem'),.08)
+P(pop(),l(9,'wisata'),.18);P(thud(.4,70),l(9,'religi')+.3,.45);P(fail()[:int(.6*SR)],l(9,'religi')+.32,.05)
+for i in range(5):P(boing(.3,260+30*i),l(9,'bahan')+i*.22,.08,(-1)**i*.4)
+P(cheer(2.2),l(10)+.6,.16)
+c=l(10,'berfoto');P(tak(),c,.35);P(whoosh(.2,1500,9000),c+.02,.25)
+P(steps(5,.28),l(11)-.02+.35,.2);P(ding(),l(11,'Ajudan'),.15);P(pop(),l(11,'AKBP'),.18)
+P(spark([88,93]),l(12,'sudah'),.1)
+P(whoosh(.25),l(13,'mengimbau')-.05,.25);P(sob(),l(13,'agar')+.1,.1);P(sob(),l(13,'agar')+.75,.09);P(pop(260),l(13,'meratap'),.25);P(tak(),l(13,'meratap'),.2)
+P(ding(),l(14,'rumah'),.15);P(thud(.4,70),l(14,'wisata'),.5);P(crunch(),l(14,'wisata')+.1,.15)
+P(spark([79,84,88]),l(15,'kediaman'),.1)
+j=l(15,'julukan');P(whoosh(.45),j-.1,.35);P(thud(),j+.3,.5);P(clang(560,.5),j+.3,.12)
+[P(pop(300+45*i),l(15,'Indonesia')-.2+i*.09,.13,(i%3-1)*.4)for i in range(7)]
+P(boing(.4,240),l(16,'pertanyaannya'),.1);P(pop(300),l(16,'mau'),.18)
+P(sob(),l(16,'tembok')+.05,.1);s=l(16,'Solo')-.05;P(slide(300,900,.3),s,.09);P(boing(),s+.12,.18);P(spark([84,88,91,96]),s+.35,.1)
+P(pop(),l(16,'Solo')+.52,.2)
+ending();finish()
