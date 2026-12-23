@@ -8,9 +8,6 @@ function flatSides(g,rt,rb,n,h){const q=g.toNonIndexed(),P=q.attributes.position
   for(let i=0,e=n*(rt>0&&rb>0?6:3);i<e;i+=3){const cx=P.getX(i)+P.getX(i+1)+P.getX(i+2),cz=P.getZ(i)+P.getZ(i+1)+P.getZ(i+2),f=Math.floor(((Math.atan2(cx,cz)+TAU)%TAU)/TAU*n+1e-6),a=(f+.5)/n*TAU,sa=Math.sin(a),ca=Math.cos(a);
     for(let j=i;j<i+3;j++){U.setX(j,(f+.5+(P.getX(j)*ca-P.getZ(j)*sa)/W)/n);N.setXYZ(j,sa*h/l,sl/l,ca*h/l)}}
   g.setIndex(null);for(const k of['position','normal','uv'])g.setAttribute(k,q.attributes[k])}
-// shadows fade out towards the border of the shadow map, so the border never shows as a straight cut across the ground (first match = directional light)
-{const k='shadowmap_pars_fragment',a='return mix( 1.0, shadow, shadowIntensity );',C=THREE.ShaderChunk[k],i=C.indexOf(a);if(i<C.indexOf('float getShadow(')||i>C.indexOf('float getPointShadow('))throw new Error('three.js changed: shadow fade');
- THREE.ShaderChunk[k]=C.replace(a,'vec2 sEdge=abs(shadowCoord.xy*2.-1.);return mix(1.,shadow,shadowIntensity*(1.-smoothstep(.72,.97,max(sEdge.x,sEdge.y))));')}
 const T={...THREE,
   SphereGeometry:class extends THREE.SphereGeometry{constructor(r=1,a=32,b=16,...k){super(r,seg(a,r,12,40),seg(b,r,8,24),...k)}},
   CylinderGeometry:class extends THREE.CylinderGeometry{constructor(a=1,b=1,h=1,n=32,...k){super(a,b,h,seg(n,Math.max(a,b)),...k);if(n<7&&a!==b&&(k[0]??1)===1&&k.length<2)flatSides(this,a,b,n,h)}},
@@ -154,7 +151,7 @@ export class Stage{
     if(s.update)s.update(o);if(this.extra&&this.extra.update)this.extra.update(o,s);
     // light
     const F=o.focus||[0,4,2],R=o.shadowR||20;const sd=o.sun?V(...o.sun):n>.5?V(.35,1,.62):V(-.62,1.0,.60);sd.normalize();this.sun.shadow.camera.up.crossVectors(sd,V(1,0,0)).normalize();this.sun.target.position.set(...F);this.sun.position.set(...F).addScaledVector(sd,70);const c=this.sun.shadow.camera;c.left=-R;c.right=R;c.top=R;c.bottom=-R;c.near=5;c.far=150;c.updateProjectionMatrix();this.sun.color.set(n>.5?'#86a9ff':'#fff0d2');this.sun.intensity=(o.sunI??1)*(n>.5?1.0:3.5);this.hemi.color.set(n>.5?'#3d62c4':'#a9d2ff');this.hemi.groundColor.set(n>.5?'#141d45':'#6f8a4a');this.hemi.intensity=(o.hemiI??1)*(n>.5?.75:1.6);
-    this.fog.color.set(n>.5?'#0b1c42':'#9fd0ea');this.fog.near=n>.5?30:45;this.fog.far=n>.5?170:260;const Ls=o.lights||[];this.pts.forEach((q,i)=>{const l=Ls[i];q.intensity=l?l[3]:0;if(l){q.position.set(l[0],l[1],l[2]);q.color.set(l[4]||'#ffae5c')}})
+    this.fog.color.set(n>.5?'#0b1c42':'#9fd0ea');this.fog.near=n>.5?30:45;this.fog.far=n>.5?170:260;const Ls=o.lights||[];this.pts.forEach((q,i)=>{const l=Ls[i];q.visible=!!l;q.intensity=l?l[3]:0;if(l){q.position.set(l[0],l[1],l[2]);q.color.set(l[4]||'#ffae5c')}})
   }
   anchor(k){const a=this.cur.anchors&&this.cur.anchors[k];if(!a)throw new Error('set has no anchor '+k);return a}
 }

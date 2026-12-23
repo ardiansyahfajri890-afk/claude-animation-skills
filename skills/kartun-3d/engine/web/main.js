@@ -7,7 +7,7 @@ T.ShaderChunk.premultiplied_alpha_fragment='{vec3 c=max(gl_FragColor.rgb,0.);gl_
 T.ShaderMaterial.prototype.onBeforeCompile=function(s){if(!this.userData.raw&&!s.fragmentShader.includes('premultiplied_alpha_fragment'))s.fragmentShader=s.fragmentShader.replace(/void\s+main\s*\(/,'void main0(')+`\nvoid main(){main0();vec3 c=max(gl_FragColor.rgb,0.);gl_FragColor.rgb=${PACK};}`};
 // once per set: additive glow in this form keeps the brighter of the two instead of adding up; the wide ground is drawn late
 const tame=g=>{if(!g.userData.tame){g.userData.tame=1;g.traverse(o=>{const p=o.geometry&&o.geometry.parameters;if(p&&o.geometry.type==='PlaneGeometry'&&p.width*p.height>5000&&!o.renderOrder)o.renderOrder=5e3;for(const m of[].concat(o.material||[]))if(m.blending===T.AdditiveBlending){m.blending=T.CustomBlending;m.blendEquation=T.MaxEquation;m.premultipliedAlpha=true}})}};
-import {Stage} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj,setCuts} from './overlay.js';import {DUR} from './timing.js';import {clamp} from './util.js';
+import {prepare,nearFirst,depthMap,cellGeo,cut,CELLS} from './fast.js';import {Stage} from './stage.js';import {SETS} from './sets/index.js';import {person,CW,CH,PXM} from './cast.js';import * as ST from './story.js';import {frameOf} from './shot.js';import {captions,setProj,setCuts} from './overlay.js';import {DUR} from './timing.js';import {clamp} from './util.js';
 const {SHOTS,SET}=ST,Q=new URLSearchParams(location.hash.slice(1)),num=(k,d)=>Q.has(k)?+Q.get(k):d;
 const W=1080,H=1920,OW=Math.round(num('w',1440)/18)*18,OH=OW*16/9,K=OW/W,SC=num('s',1),FPS=num('fps',60),SHUT=num('blur',.5)/FPS,w=Math.round(OW*SC),h=Math.round(OH*SC);
 await document.fonts.load('80px ArchivoBlack');
@@ -16,28 +16,27 @@ const sharp=g=>{for(const p of['shadowBlur','shadowOffsetX','shadowOffsetY']){co
 const canvas=(a,b,o)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return[c,c.getContext('2d',o)]};
 const out=document.getElementById('out');out.width=OW;out.height=OH;const g2=sharp(out.getContext('2d',{alpha:false,willReadFrequently:true}));
 const glc=document.createElement('canvas'),R=new T.WebGLRenderer({canvas:glc,antialias:false,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(w,h,false);R.outputColorSpace=T.LinearSRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);
-// near things first, then the ground, the sky last: what is hidden is not worked out at all (a third less work per frame)
-R.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||a.z-b.z||a.id-b.id);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,W/H,.1,900),world=new Stage(scene);world.sky.renderOrder=1e4;world.register(SETS);if(ST.extra){world.extra=ST.extra(world);world.g.add(world.extra.group)}
+R.setOpaqueSort(nearFirst);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,W/H,.1,900),world=new Stage(scene);world.sky.renderOrder=1e4;world.sun.shadow.map=depthMap(R,world.sun.shadow.mapSize.x);world.register(SETS);if(ST.extra){world.extra=ST.extra(world);world.g.add(world.extra.group)}
 const frame=frameOf(SHOTS);setCuts(SHOTS.slice(1).filter(s=>!s.cut).map(s=>s.a));
 // key and src tell the render driver which shots changed since the last render
 window.INFO={w:OW,h:OH,dur:DUR,shots:SHOTS.map((s,i)=>({i:i+1,a:s.a,b:s.b,name:s.name||'',src:String(s.f),key:JSON.stringify([s,!!(SHOTS[i+1]||{}).cut],(k,v)=>typeof v==='function'?String(v):v)})),sets:Object.keys(SETS)};
 // ---- characters: a canvas each, just large enough that one canvas pixel is never bigger than a screen pixel -----
 const SIZES=[384,512,768,1024,1280,1536,1920,2304,2688,3072,3584],pools=new Map(),crowd=new Map();let live=[];
-const geo=new T.PlaneGeometry(CW/PXM,CH/PXM);geo.translate(0,CH/PXM/2-96/PXM,0);
+const geo=new T.PlaneGeometry(CW/PXM,CH/PXM,CELLS,CELLS);geo.translate(0,CH/PXM/2-96/PXM,0);geo.computeBoundingSphere();
 const CARDV='varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',CARDF=(skip,out)=>`uniform sampler2D map;uniform vec3 tint;varying vec2 q;void main(){vec4 t=texture2D(map,q);if(${skip})discard;vec3 c=t.rgb/t.a;c=mix(pow(c*.9478673+.0521327,vec3(2.4)),c*.0773994,vec3(lessThanEqual(c,vec3(.04045))))*tint;gl_FragColor=${out};}`;
 // A card is drawn in two parts: the solid inside like any other object, then the soft edge blended over whatever stands behind it, so two people who
 // overlap never show a bright seam. Alpha 0 in the picture marks "a drawing, not the world" for the contact shadows.
 const mkCard=(n,mip)=>{const[c,g]=canvas(n,n,{willReadFrequently:true}),tx=new T.CanvasTexture(c);tx.premultiplyAlpha=true;tx.anisotropy=4;if(!mip){tx.generateMipmaps=false;tx.minFilter=T.LinearFilter}
   const uniforms={map:{value:tx},tint:{value:new T.Vector3(1,1,1)}},o={uniforms,vertexShader:CARDV,side:2,userData:{raw:1}},me=new T.Group();
-  const core=new T.Mesh(geo,new T.ShaderMaterial({...o,fragmentShader:CARDF('t.a<.9',`vec4(${PACK},0.)`)}));core.renderOrder=-1;core.castShadow=true;Object.assign(core.material,{map:tx,alphaTest:.5});  // three.js copies these two to the shadow material
+  const core=new T.Mesh(cellGeo(geo),new T.ShaderMaterial({...o,fragmentShader:CARDF('t.a<.9',`vec4(${PACK},0.)`)}));core.renderOrder=-1;core.castShadow=true;Object.assign(core.material,{map:tx,alphaTest:.5});  // three.js copies these two to the shadow material
   core.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map:tx,alphaTest:.5,side:2});
-  const rim=new T.Mesh(geo,new T.ShaderMaterial({...o,fragmentShader:CARDF('t.a<.02||t.a>=.9',`vec4(${PACK}*t.a,t.a)`),transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor}));
-  me.add(core,rim);scene.add(me);return{c,g,n,tx,me,core,rim,tint:uniforms.tint.value}};
-const drop=k=>{scene.remove(k.me);k.tx.dispose();k.core.material.dispose();k.rim.material.dispose();k.core.customDepthMaterial.dispose()};
-const draw=(g,n,P)=>{const s=n/CW;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,n,n);g.setTransform(s,0,0,s,n/2,(CH-96)*s);person(g,P)};
+  const rim=new T.Mesh(cellGeo(geo),new T.ShaderMaterial({...o,fragmentShader:CARDF('t.a<.02||t.a>=.9',`vec4(${PACK}*t.a,t.a)`),transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor}));
+  me.add(core,rim);scene.add(me);return{c,g,n,tx,me,core,rim,grow:mip?2:1,tint:uniforms.tint.value}};
+const drop=k=>{scene.remove(k.me);k.tx.dispose();k.core.material.dispose();k.rim.material.dispose();k.core.customDepthMaterial.dispose();k.core.geometry.dispose();k.rim.geometry.dispose()};
+const draw=(g,n,P,add)=>{const s=n/CW;if(!add){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,n,n)}g.setTransform(s,0,0,s,n/2,(CH-96)*s);person(g,P)};
 let tmp;function paint(k,Ps){if(Ps.length===1)draw(k.g,k.n,Ps[0]);else{                               // a fast arm: the average of the poses it passes through
-    if(!tmp||tmp[0].width!==k.n)tmp=canvas(k.n,k.n,{willReadFrequently:true});const g=k.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,k.n,k.n);g.globalCompositeOperation='lighter';g.globalAlpha=1/Ps.length;for(const P of Ps){draw(tmp[1],k.n,P);g.drawImage(tmp[0],0,0)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}k.tx.needsUpdate=true}
+    if(!tmp||tmp[0].width!==k.n)tmp=canvas(k.n,k.n,{willReadFrequently:true});const g=k.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,k.n,k.n);g.globalCompositeOperation='lighter';g.globalAlpha=1/Ps.length;for(const P of Ps){draw(tmp[1],k.n,P);g.drawImage(tmp[0],0,0)}g.globalAlpha=1;g.globalCompositeOperation='source-over'}k.tx.needsUpdate=true;cut(k.core.geometry,k.rim.geometry,(g,n)=>{for(const P of Ps)draw(g,n,P,true)},Ps.length>1,k.grow)}
 const v3=new T.Vector3(),where=c=>{if(c.on){const a=c.at||[0,0,0],o=world.anchor(c.on);o.updateWorldMatrix(true,false);return v3.set(a[0],a[1],a[2]||0).applyMatrix4(o.matrixWorld)}return v3.set(...c.pos)};
 function cards(f,t,sub){for(const k of live)k.me.visible=false;live=[];const used={},twins={};const px=h/2/Math.tan(cam.fov*Math.PI/360);
   for(const c of f.cards){const p=where(c),s=c.s||1,need=px/Math.max(.5,p.distanceTo(cam.position))*s*Math.max(c.sx||1,c.sy||1)*CW/PXM*1.06,n=SIZES.find(z=>z>=need)||SIZES[SIZES.length-1];let k;
@@ -76,7 +75,7 @@ const mW=fsq({t:null,d:0},'uniform sampler2D t;uniform float d;void main(){vec3 
 const qs=new T.Scene(),qm=new T.Mesh(new T.PlaneGeometry(2,2),mC),oc=new T.OrthographicCamera(-1,1,1,-1,0,1);qm.frustumCulled=false;qs.add(qm);
 const pass=(m,rt,u={},clear=true)=>{for(const k in u){const x=m.uniforms[k];if(x.value&&x.value.isVector2)x.value.set(...u[k]);else x.value=u[k]}qm.material=m;R.setRenderTarget(rt);R.autoClear=clear;R.render(qs,oc);R.autoClear=true};
 const blur=(a,b,x,n=1)=>{for(let i=0;i<n;i++){pass(mG,b,{t:a.texture,d:[x/a.width,0]});pass(mG,a,{t:b.texture,d:[0,x/a.height]})}};
-const scenePass=()=>{R.setRenderTarget(main);R.render(scene,cam)};
+const scenePass=()=>{prepare(scene,cam,world.sun);R.setRenderTarget(main);R.render(scene,cam)};
 // ---- open shutter: how far do things travel on screen while it is open? -----
 const cA=new T.PerspectiveCamera(),cB=new T.PerspectiveCamera(),pA=new T.Vector3(),pB=new T.Vector3();
 const aim=(c,f)=>{const k=f.cam;c.fov=k.fov;c.aspect=W/H;c.near=.1;c.far=900;c.position.set(...k.pos);c.up.set(0,1,0);c.lookAt(...k.look);if(k.roll)c.rotateZ(k.roll);c.updateProjectionMatrix();c.updateMatrixWorld()};
@@ -110,5 +109,5 @@ window.renderAt=t=>{const f=frame(t),i=f.shot,whip=f.speed>0;tidy(i);let src=mai
   g2.setTransform(1,0,0,1,0,0);g2.imageSmoothingQuality='high';g2.drawImage(glc,0,0,OW,OH);g2.setTransform(K,0,0,K,0,0);if(!whip)top(g2);captions(g2,t)};
 window.grab=(q=.95)=>out.toDataURL('image/jpeg',q);window.raw=()=>g2.getImageData(0,0,OW,OH).data;window.DUR=DUR;
 // frames first..last as raw pixels to the render server, in order; one is on its way while the next is being drawn
-window.film=async(first,last,url)=>{let sent=null;for(let f=first;f<=last;f++){try{window.renderAt(f/FPS)}catch(e){throw new Error(`at ${(f/FPS).toFixed(2)} s, shot ${frame(f/FPS).shot+1}: ${e.message}`)}const d=new Blob([window.raw()]);await sent;sent=fetch(url,{method:'POST',body:d}).then(r=>{if(!r.ok)throw new Error('frame '+f+' was not accepted')})}await sent};window.ready=true;if(Q.has('dbg'))window.X={T,R,scene,cam,world,main,frame,pose,scenePass,travel,limbs,SHUT,pass,blur,mA,mAB,mB,mC,a1,a2,b1,b2,b3,b4,SET};
+window.film=async(first,last,url)=>{let sent=null;for(let f=first;f<=last;f++){try{window.renderAt(f/FPS)}catch(e){throw new Error(`at ${(f/FPS).toFixed(2)} s, shot ${frame(f/FPS).shot+1}: ${e.message}`)}const d=new Blob([window.raw()]);await sent;sent=fetch(url,{method:'POST',body:d}).then(r=>{if(!r.ok)throw new Error('frame '+f+' was not accepted')})}await sent};window.ready=true;if(Q.has('dbg'))window.X={T,R,scene,cam,world,main,frame,pose,scenePass,travel,limbs,SHUT,pass,blur,mA,mAB,mB,mG,mC,a1,a2,b1,b2,b3,b4,SET};
 if(!navigator.webdriver){const a=document.getElementById('a');let run=false;window.renderAt(0);out.onclick=()=>{run=!run;run?a.play():a.pause();const k=()=>{if(!run)return;window.renderAt(clamp(a.currentTime,0,DUR-.01));requestAnimationFrame(k)};k()}}
